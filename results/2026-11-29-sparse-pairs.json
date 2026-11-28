@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "pair": [
+        3,
+        19
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 32,
+        "role_inputs": 163824,
+        "odd_run_surviving_inputs": 1128,
+        "disjoint_position_triples_before_role_expansion": 2346708,
+        "fingerprint_triples_before_role_expansion": 96,
+        "translated_exception_triples": 0
+      },
+      "solutions": []
+    },
+    {
+      "pair": [
+        19,
+        3
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 636,
+        "role_inputs": 163824,
+        "odd_run_surviving_inputs": 1128,
+        "disjoint_position_triples_before_role_expansion": 1075776,
+        "fingerprint_triples_before_role_expansion": 36504,
+        "translated_exception_triples": 92
+      },
+      "solutions": []
+    }
+  ],
+  "python": "3.12.14",
+  "seconds": 6.613319808999989
+}

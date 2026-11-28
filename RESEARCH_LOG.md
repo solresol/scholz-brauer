@@ -1,5 +1,43 @@
 # Research log
 
+## 2026-11-29 Sydney — the two 47-box branches fail at different stages
+
+For Clift's selected 109 graph at budget 108, neither ordered step pair
+(3,19) nor (19,3) yields an interval tuple. Each orientation has 163,824
+role/offset inputs, of which 1,128 pass both odd-run bounds. Counts below
+are position triples before the six permutations of the remaining roles.
+
+| Steps | Disjoint triples | Fingerprint matches | Exact halves | Halves admitting translated exceptions |
+|---|---:|---:|---:|---:|
+| (3,19) | 2,346,708 | 96 | 32 | 0 |
+| (19,3) | 1,075,776 | 36,504 | 636 | 92 |
+
+The 92 reverse-order survivors show why translating all seven exceptions
+alone cannot close that branch. The existing prescribed nineteen-weight
+shape classifier returned zero tuples across all role assignments and anchors.
+Neither branch reaches signed cap testing. This computational exclusion reduces
+the necessary domain from 228 to 226; the kernel-checked domain remains 278.
+The outer coverage proof for the 78 (8,27) rows remains open.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 47 --max-boxes 47 --count-translates`.
+Python 3.12.14, standard library and existing project modules, 6.61 seconds,
+deterministic (no seed). The common-box count selects both orientations.
+Enumerated positive sorted dissociated sextuples of sum at most 108 containing
+the two steps, every translation from zero through 108 minus that sum, all
+roles and disjoint exception positions in 0..108 subject to both odd-run
+bounds of seven. The scan checks the common-box projection counts and compares
+run-based singleton selection against exact peeling. Full counts are in
+[the result](results/2026-11-29-sparse-pairs.json).
+
+Primary sources inspected 29 November Sydney at
+[0f83058](https://github.com/solresol/scholz-brauer/tree/0f83058a5e2191d106303e98068ba3b71e1506eb):
+[outer domain](https://github.com/solresol/scholz-brauer/blob/0f83058/scripts/experiment_clift109_outer_boxes.py),
+[position and translate tests](https://github.com/solresol/scholz-brauer/blob/0f83058/scripts/experiment_clift109_gap_slice.py),
+[prescribed half classifier](https://github.com/solresol/scholz-brauer/blob/0f83058/scripts/experiment_clift109_sink_classifier.py).
+The linked weekly literature checkpoint is still dated 13 November and is stale.
+This calculation uses no external theorem or published chain data.
+
 ## 2026-11-28 Sydney — isolated points exclude 64 fingerprint matches on (8,27)
 
 After deleting the translated box and the seven exceptions, any point x in
