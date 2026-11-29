@@ -1,5 +1,42 @@
 # Research log
 
+## 2026-11-30 Sydney — translated exceptions exclude both 49-box branches
+
+For Clift's selected 109 graph at budget 108, the ordered pairs (6,27) and
+(27,6) both fail before signed cap testing. Each had 2,825 translated boxes
+before assigning the four free roles and 49 after both odd-run bounds. The
+following counts include the choice of v but precede the six permutations of
+the three remaining roles.
+
+| Ordered steps | Disjoint position triples | Fingerprint matches | Exact halves | Halves containing a translate of the seven exceptions |
+|---|---:|---:|---:|---:|
+| (6,27) | 3,313,518 | 238 | 92 | 0 |
+| (27,6) | 1,921,374 | 3,540 | 2 | 0 |
+
+The run checked singleton parity against exact peeling for every disjoint
+triple. For each recovered half it tried mapping the singleton to each point
+of the half and testing membership of all seven translated points. The full
+prescribed-half checker also returned zero interval solutions. This removes
+two more ordered pairs computationally, leaving 224. The formal domain
+remains 278 and the (8,27) coverage proof remains open.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 49 --max-boxes 49 --count-translates`.
+Python 3.12.14, standard library and project modules, 7.90 seconds, deterministic
+with no seed. Inputs were all positive sorted dissociated sextuples of sum at
+most 108 containing both steps, offsets from zero through 108 minus the sum,
+all 24 free-role assignments, and disjoint exception positions in 0..108.
+Both odd-run bounds were seven. The classifier checked the pre- and post-pruning
+input counts against the stored common-box projection. See the
+[exact output](results/2026-11-30-sparse-pairs.json).
+
+Primary project sources inspected 30 November Sydney at commit 0492369:
+[box generator](https://github.com/solresol/scholz-brauer/blob/0492369/scripts/experiment_clift109_outer_boxes.py),
+[position and translate checks](https://github.com/solresol/scholz-brauer/blob/0492369/scripts/experiment_clift109_gap_slice.py),
+[prescribed half](https://github.com/solresol/scholz-brauer/blob/0492369/scripts/experiment_clift109_sink_classifier.py).
+The latest linked weekly literature handoff is dated 13 November and is stale.
+This calculation uses no external theorem or published chain data.
+
 ## 2026-11-29 Sydney — the two 47-box branches fail at different stages
 
 For Clift's selected 109 graph at budget 108, neither ordered step pair

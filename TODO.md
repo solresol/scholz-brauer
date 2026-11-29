@@ -260,6 +260,9 @@ Fin cases to remove the previous reduction bottleneck.
   translated exceptions. On (19,3), 92 triples pass that test, but no role
   assignment gives the prescribed half. This leaves 226 computational pairs.
   See [pair counts](results/2026-11-29-sparse-pairs.json).
+- [x] Exclude both 49-box pairs computationally. None of the 92 exact halves
+  on (6,27) or two on (27,6) admits a translate of all seven exceptions.
+  This leaves 224 computational pairs. See [counts](results/2026-11-30-sparse-pairs.json).
 - [ ] Prove in Lean that every actual (8,27) interval tuple reaches one of the
   78 tabulated matches (64 isolated rows or 14 translated-exception rows).
   This outer coverage would close the ordered branch in Lean.
@@ -514,11 +517,11 @@ See `results/2026-10-24-critical-families-lean.md`.
 (2) Find a classification of the interval configurations small
 enough for the kernel. The placed-pair/shared-singleton refinement leaves
 278 necessary ordered pairs in Lean, with a further common-box refinement
-to 246 and sparse-branch exclusions to 226 still computational. The prescribed sink half now has at most two
+to 246 and sparse-branch exclusions to 224 still computational. The prescribed sink half now has at most two
 moment-compatible anchors per fixed box-role/exception/half choice; q and
 all three offsets are reconstructed exactly. Carry this into a sound finite
 interval classifier, retaining the full nineteen-weight shape and cap checks.
-Neither the 226 domain nor completeness of the 216 saved fixtures is a Lean theorem.
+Neither the 224 domain nor completeness of the 216 saved fixtures is a Lean theorem.
 With the box pinned at the top, the earlier search
 still has 466,380 E-candidates; the 12509 exclusion needed 263 s for 29,865
 contexts, so a direct replay is unrealistic. A short argument that
