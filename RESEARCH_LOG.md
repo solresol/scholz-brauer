@@ -1,5 +1,50 @@
 # Research log
 
+## 2026-12-01 Sydney — four further ordered pairs fail the interval classifier
+
+On live main at 394c782, 224 computational pairs remained. Exhausting all
+pairs with 50 through 59 translated boxes after both odd-run bounds removes
+four, leaving 220. These are computational exclusions for Clift's selected
+109 graph at budget 108. The kernel-checked necessary domain remains 278.
+
+| Ordered steps | Boxes before / after run bounds | Disjoint triples | Fingerprint matches | Exact halves | Contain a translate of the seven exceptions |
+|---|---:|---:|---:|---:|---:|
+| (4,11) | 15,999 / 50 | 2,014,701 | 1,600 | 6 | 0 |
+| (11,4) | 15,999 / 50 | 1,721,460 | 4,048 | 44 | 4 |
+| (6,11) | 9,868 / 59 | 3,023,787 | 1,518 | 22 | 0 |
+| (11,6) | 9,868 / 59 | 2,709,330 | 9,282 | 318 | 0 |
+
+Counts of triples include the choice of rectangle step v and precede the
+six assignments of the other free roles. In particular, translation alone
+does not exclude (11,4). The prescribed-half classifier tried every role
+assignment and each possible anchor in the recovered half, yielding zero
+interval tuples across all four branches. Caps were not needed.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 50 --max-boxes 59 --count-translates`.
+Python 3.12.14, standard library and repository modules, 11.65 seconds, no
+seed. Inputs were sorted positive dissociated sextuples of sum at most 108,
+all integer offsets from zero through 108 minus the sum, 24 free-role
+assignments and disjoint positions in 0..108. Both odd-run bounds were seven.
+The checker validates the projected counts and compares singleton run parity
+with exact peeling on every disjoint triple. A second run reproduced every
+row of the [output](results/2026-12-01-sparse-pairs.json).
+
+Primary project sources inspected 1 December Sydney at 394c782:
+[box domain](https://github.com/solresol/scholz-brauer/blob/394c782/scripts/experiment_clift109_outer_boxes.py),
+[placement enumeration](https://github.com/solresol/scholz-brauer/blob/394c782/scripts/experiment_clift109_gap_slice.py),
+[prescribed-half check](https://github.com/solresol/scholz-brauer/blob/394c782/scripts/experiment_clift109_sink_classifier.py).
+The linked weekly handoff is still dated 13 November. No external theorem or
+published chain data enters the experiment.
+
+For the open (8,27) Lean branch, the projected count has a specific
+evaluation obstacle: `oddRunCount` uses classical equality on quotient
+classes. `runRoot_eq_iff` identifies these classes on nonnegative supports
+for a positive step. Transporting counts of odd classes to counts of
+distinct integer roots would allow evaluation on a single translated
+support independently of the free-role permutation. The 23-box projection
+and completeness of the row dispatch remain unproved.
+
 ## 2026-11-30 Sydney — translated exceptions exclude both 49-box branches
 
 For Clift's selected 109 graph at budget 108, the ordered pairs (6,27) and
