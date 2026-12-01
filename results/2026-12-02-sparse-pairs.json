@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "pair": [
+        5,
+        11
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 8,
+        "role_inputs": 258024,
+        "odd_run_surviving_inputs": 1752,
+        "disjoint_position_triples_before_role_expansion": 3903588,
+        "fingerprint_triples_before_role_expansion": 2398,
+        "translated_exception_triples": 0
+      },
+      "solutions": []
+    },
+    {
+      "pair": [
+        7,
+        18
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 0,
+        "role_inputs": 126384,
+        "odd_run_surviving_inputs": 2256,
+        "disjoint_position_triples_before_role_expansion": 4242888,
+        "fingerprint_triples_before_role_expansion": 730
+      },
+      "solutions": []
+    },
+    {
+      "pair": [
+        11,
+        5
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 492,
+        "role_inputs": 258024,
+        "odd_run_surviving_inputs": 1752,
+        "disjoint_position_triples_before_role_expansion": 2473848,
+        "fingerprint_triples_before_role_expansion": 15940,
+        "translated_exception_triples": 80
+      },
+      "solutions": []
+    },
+    {
+      "pair": [
+        18,
+        7
+      ],
+      "counts": {
+        "halvable_triples_before_role_expansion": 28,
+        "role_inputs": 126384,
+        "odd_run_surviving_inputs": 2256,
+        "disjoint_position_triples_before_role_expansion": 2437734,
+        "fingerprint_triples_before_role_expansion": 3754,
+        "translated_exception_triples": 0
+      },
+      "solutions": []
+    }
+  ],
+  "python": "3.12.14",
+  "seconds": 14.376514309000001
+}

@@ -1,5 +1,41 @@
 # Research log
 
+## 2026-12-02 Sydney — interval exclusion for the 73- and 94-box pairs
+
+All four ordered pairs with 60 through 99 common boxes after both odd-run
+bounds fail the prescribed interval equation for Clift's selected 109 graph
+at budget 108. The computational necessary domain falls from 220 to 216.
+The formal domain remains 278. No signed cap test was needed on this slice.
+
+| Ordered steps | Boxes before / after run bounds | Disjoint triples | Fingerprint matches | Exact halves | Admit seven translated exceptions |
+|---|---:|---:|---:|---:|---:|
+| (5,11) | 10,751 / 73 | 3,903,588 | 2,398 | 8 | 0 |
+| (11,5) | 10,751 / 73 | 2,473,848 | 15,940 | 492 | 80 |
+| (7,18) | 5,266 / 94 | 4,242,888 | 730 | 0 | 0 |
+| (18,7) | 5,266 / 94 | 2,437,734 | 3,754 | 28 | 0 |
+
+Each triple includes the choice of rectangle step. On (11,5), translation
+alone leaves 80 placements. Testing all six orders of the remaining roles
+and every anchor in the recovered half gives zero interval tuples.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 60 --max-boxes 99 --count-translates`.
+Python 3.12.14, standard library and repository modules, 14.38 seconds,
+deterministic, no seed. Inputs range over sorted positive dissociated
+sextuples of sum at most 108, translations from zero through 108 minus the
+sum, all 24 free-role orders and disjoint positions in 0..108. The bound
+on each odd-run count is seven. The checker compares run parity with exact
+peeling on every triple and verifies projected counts against the common-box
+table. A second run reproduced every [result row](results/2026-12-02-sparse-pairs.json).
+
+Primary project sources inspected on 2 December Sydney at
+[da0934e](https://github.com/solresol/scholz-brauer/tree/da0934e5d26866a6b33bb7c122593eb52b646ea6/scripts):
+`experiment_clift109_outer_boxes.py`, `experiment_clift109_gap_slice.py` and
+`experiment_clift109_sink_classifier.py`. The latest linked literature
+handoff is still dated 13 November. No external theorem or published chain
+data enters this computation. The next formal obligation is executable
+odd-run counting and outer coverage for (8,27).
+
 ## 2026-12-01 Sydney — four further ordered pairs fail the interval classifier
 
 On live main at 394c782, 224 computational pairs remained. Exhausting all

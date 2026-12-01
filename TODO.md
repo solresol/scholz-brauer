@@ -267,6 +267,10 @@ Fin cases to remove the previous reduction bottleneck.
   placements on (11,4) pass translation but fail the prescribed half for all
   roles. This leaves 220 computational pairs and 278 formal candidates.
   See [counts](results/2026-12-01-sparse-pairs.json).
+- [x] Exclude the four 73- and 94-box ordered pairs computationally. Only
+  (11,5) admits a common translate of the seven exceptions, and all 80
+  placements fail the prescribed half. This leaves 216 computational pairs
+  and 278 formal candidates. See [counts](results/2026-12-02-sparse-pairs.json).
 - [ ] Prove in Lean that every actual (8,27) interval tuple reaches one of the
   78 tabulated matches (64 isolated rows or 14 translated-exception rows).
   This outer coverage would close the ordered branch in Lean.
