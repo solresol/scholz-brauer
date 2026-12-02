@@ -1,5 +1,45 @@
 # Research log
 
+## 2026-12-03 Sydney — interval exclusion for six ordered pairs
+
+The next nonempty common-box sizes are 100 and 115. Exhausting the interval
+classifier for both sizes removes six of the 216 computational candidates for
+a 108-doubling labelling of Clift's selected 109 graph. This leaves 210.
+The kernel-checked domain remains 278. On (55,5), 56 placements admit a
+translate of all seven compulsory weights. Across all six orders of the
+remaining roles and every anchor in the recovered half, none gives the
+prescribed half. The other five pairs already fail the translation test.
+No cap classification is needed for these six pairs.
+
+| Ordered steps | Boxes | After both run bounds | Disjoint triples | Exact halves | Admit translate |
+|---|---:|---:|---:|---:|---:|
+| (5, 9) | 14226 | 100 | 5537766 | 34 | 0 |
+| (5, 55) | 2648 | 100 | 6782256 | 192 | 0 |
+| (6, 9) | 4484 | 115 | 6812988 | 4 | 0 |
+| (9, 5) | 14226 | 100 | 4275726 | 550 | 0 |
+| (9, 6) | 4484 | 115 | 5724342 | 0 | 0 |
+| (55, 5) | 2648 | 100 | 2826720 | 442 | 56 |
+
+Triples count the rectangle-step choice before expanding the six other role
+orders. Dimensions are sorted positive dissociated sextuples with sum at
+most 108. Translations range from zero through 108 minus that sum. Each box
+has 24 free-role orders. Both odd-run counts must be at most seven. All
+disjoint placements lie in 0..108. Exact peeling and singleton run parity
+are compared on every triple, and each recovered half passes the residue
+fingerprint. Projected box counts agree with the saved common-box table.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 100 --max-boxes 120 --count-translates`.
+Python 3.12.14, standard library and repository modules, 32.88 seconds,
+deterministic, no seed. A second run reproduced all six rows. See the [result rows](results/2026-12-03-sparse-pairs.json).
+Primary sources inspected 2 December 2026 UTC at
+[28c5bc5](https://github.com/solresol/scholz-brauer/tree/28c5bc51104be5d964c467fb39d357815bd4bb58/scripts)
+include the outer-box generator, gap-slice enumerator and sink classifier.
+The latest linked weekly literature handoff is stale (13 November).
+This experiment uses no external theorem or published chain data. The next
+formal obligation is outer coverage for (8,27), starting with the projected
+boxes and their role permutations.
+
 ## 2026-12-02 Sydney — interval exclusion for the 73- and 94-box pairs
 
 All four ordered pairs with 60 through 99 common boxes after both odd-run
