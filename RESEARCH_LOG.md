@@ -1,5 +1,40 @@
 # Research log
 
+## 2026-12-04 Sydney — interval exclusion for four ordered pairs
+
+At budget 108 on Clift's selected 109 graph, all four ordered step pairs
+in the next two common-box sizes fail the interval equation. For (5,7)
+exact halving already fails. For the other three pairs, every recovered
+half fails to contain a common translate of the seven compulsory weights.
+This reduces the computational necessary domain from 210 to 206. The
+kernel-checked domain is still 278. No cap test was needed on this slice.
+
+| Ordered steps | Boxes before run bounds | After both bounds | Disjoint triples | Exactly halvable | Admit translate |
+|---|---:|---:|---:|---:|---:|
+| (4,18) | 16694 | 134 | 9721998 | 134 | 0 |
+| (18,4) | 16694 | 134 | 4194216 | 4 | 0 |
+| (5,7) | 12160 | 146 | 5767008 | 0 | 0 |
+| (7,5) | 12160 | 146 | 5054166 | 56 | 0 |
+
+The enumeration covers positive dissociated sextuples of sum at most 108,
+every translation from zero to 108 minus the sum, and all 24 assignments of
+the four free dimensions. Both odd-run counts must be at most seven.
+Triples include the choice of rectangle step before expanding the remaining
+six role orders. The checker compares singleton parity with exact peeling
+on every disjoint triple, checks the residue fingerprint on every exact
+half and checks projected box counts against the saved common-box table.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 121 --max-boxes 146 --count-translates`.
+Python 3.12.14, standard library and repository modules, 19.13 seconds,
+deterministic with no seed. See the [result rows](results/2026-12-04-sparse-pairs.json).
+The [primary classifier sources](https://github.com/solresol/scholz-brauer/tree/112fa986ecc01643251d4c622c9a5172d270f4eb/scripts)
+and [common-box input](https://github.com/solresol/scholz-brauer/blob/112fa986ecc01643251d4c622c9a5172d270f4eb/results/2026-11-13-common-box.json)
+were inspected on 3 December UTC. The latest linked weekly literature
+handoff is dated 13 November and is stale. No external theorem or published
+chain data enters this computation. The next computational slice is the
+160-box pair in both orders. Formal outer coverage for (8,27) remains open.
+
 ## 2026-12-03 Sydney — interval exclusion for six ordered pairs
 
 The next nonempty common-box sizes are 100 and 115. Exhausting the interval

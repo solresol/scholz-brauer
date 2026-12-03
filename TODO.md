@@ -275,6 +275,10 @@ Fin cases to remove the previous reduction bottleneck.
   (55,5) passes the seven-weight translation test, and its 56 placements fail
   the prescribed half. This leaves 210 computational pairs and 278 formal
   candidates. See [counts](results/2026-12-03-sparse-pairs.json).
+- [x] Exclude the four 134- and 146-box ordered pairs computationally. None
+  of their 194 exactly halvable placements admits the seven compulsory weights
+  under one translation. This leaves 206 computational and 278 formal pairs.
+  See [counts](results/2026-12-04-sparse-pairs.json).
 - [ ] Prove in Lean that every actual (8,27) interval tuple reaches one of the
   78 tabulated matches (64 isolated rows or 14 translated-exception rows).
   This outer coverage would close the ordered branch in Lean.
