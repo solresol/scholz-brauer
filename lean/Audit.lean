@@ -551,3 +551,14 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.zbranch_has_neighbor
 #print axioms ScholzBrauer.Clift109.isolated827_no_half
 #print axioms ScholzBrauer.Clift109.isolated827_no_interval
+
+#print axioms ScholzBrauer.Clift109.subsetMask_bit
+#print axioms ScholzBrauer.Clift109.freeDimensions_complete
+#print axioms ScholzBrauer.Clift109.packing827_counts
+#print axioms ScholzBrauer.Clift109.projected827_checked
+#print axioms ScholzBrauer.Clift109.projected827_role_counts
+#print axioms ScholzBrauer.Clift109.projected827_coverage
+#print axioms ScholzBrauer.Clift109.projected827_of_budget
+#print axioms ScholzBrauer.Clift109.sparse827_interval_excluded
+#print axioms ScholzBrauer.Clift109.card_projectedStepPairs
+#print axioms ScholzBrauer.Clift109.projected_pairs_of_budget

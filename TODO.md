@@ -279,9 +279,15 @@ Fin cases to remove the previous reduction bottleneck.
   of their 194 exactly halvable placements admits the seven compulsory weights
   under one translation. This leaves 206 computational and 278 formal pairs.
   See [counts](results/2026-12-04-sparse-pairs.json).
-- [ ] Prove in Lean that every actual (8,27) interval tuple reaches one of the
-  78 tabulated matches (64 isolated rows or 14 translated-exception rows).
-  This outer coverage would close the ordered branch in Lean.
+- [x] Close the ordered (8,27) interval branch in Lean. Every actual tuple
+  reaches one of 23 projected boxes with its four free roles preserved by a
+  permutation. The signed fingerprint covers the 64 isolated rows and the
+  14 translated-exception rows. Applying their exclusions gives a necessary
+  domain of 277 ordered pairs for every budget-108 labelling
+  (`projected_pairs_of_budget`). The computational domain is 206.
+- [ ] Formalize the next two-box ordered branch (8,18). Check the projected
+  boxes and exclude their positions under all free-role assignments. The
+  reverse order (18,8) has its own sink classifier.
 - [ ] Construct the first unrestricted tiling from run parity alone. Use the
   filtered position list to kernel-check the remaining outer branches, then
   test the prescribed half and signed caps on survivors.
@@ -326,8 +332,8 @@ Fin cases to remove the previous reduction bottleneck.
   sets; the count and 263,256 translations remain computational. This proves
   input coverage, without classifying the outer interval/cap outputs. See
   [17 November result](results/2026-11-17-outer-boxes.md).
-- [ ] Combine the kernel-checked 278-pair necessary domain, computational
-  246-pair common-box refinement and actual
+- [ ] Combine the kernel-checked 277-pair necessary domain, computational
+  206-pair interval refinement and actual
   exceptional positions with box dissociation, both odd-run restrictions,
   twelve critical families and 64 orientations to finish interval/cap
   classification. Neither feasibility nor min(u,d1)=1 follows from these

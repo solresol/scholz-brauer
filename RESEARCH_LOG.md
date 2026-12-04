@@ -1,5 +1,72 @@
 # Research log
 
+## 2026-12-05 Sydney — Lean excludes the ordered (8,27) branch
+
+Every budget-108 labelling of Clift's selected 109 graph must now have its
+ordered halving steps in a kernel-checked set of **277** pairs. The proof
+removes (8,27) from the previous 278. The computational domain is still
+206 because the November interval scan had already removed this pair.
+The exact graph minimum of 109 doublings remains a computational result.
+
+The fixed steps consume 35 units of the box span. The Lean generator
+extends their subset-sum support by four increasing positive dimensions
+of total at most 73 and considers every translation from zero through
+the remaining budget. It generates 423 dimension lists and 2,824
+dimension/translation pairs. A rejected box contains, in its complement,
+27 distinct points with no two separated by the tested step. Nineteen
+pairs can cover at most 19 of these points, and the seven exceptions
+cover at most seven more. Testing both steps leaves the following boxes.
+
+| Four sorted free dimensions | Translations |
+|---|---|
+| 1, 5, 10, 48 | 1–8 |
+| 1, 5, 11, 48 | 0, 1, 2, 6, 7, 8 |
+| 1, 5, 11, 54 | 0, 1, 2 |
+| 1, 6, 11, 48 | 0, 1, 2, 5, 6, 7 |
+
+Lean checks all 23 rows and 24 distinct permutations per row. The
+coverage theorem carries the actual dimension roles through the sort.
+For each possible rectangle step, the existing signed residue equation
+fixes the digit of the singleton after the rectangle and pair starts are
+chosen. A bounded kernel check inverts that digit on all of 0..108.
+Requiring seven distinct positions outside the translated box puts every
+actual placement in the existing tables. The 64 isolated rows fail
+unrestricted pairing. The 14 rows with unrestricted halves fail the
+seven compulsory translated weights for every remaining role order.
+This closes the branch before caps. The proof uses no JavaScript result
+or assumed row coverage.
+
+Primary project sources inspected on 5 December Sydney at
+[cc962d5](https://github.com/solresol/scholz-brauer/tree/cc962d529224836a7eebf370358684f6a19659d9/lean/ScholzBrauer)
+include the outer box constraints, the two nineteen-pair factorizations,
+the signed sink fingerprint, singleton parity, and the isolated and
+translated-exception certificates. The latest linked weekly literature
+handoff is still [13 November](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+On 5 December Sydney both the undated [Clift page](https://www.additionchains.com/ScholzBrauer.html)
+and [graph diagram](https://www.additionchains.com/LargeNonHansen.png) matched
+the SHA-256 values in the [source record](data/2026-10-08-clift109-source.json).
+All eleven parent pairs in `selectedSteps` match the archived graph, including
+8 = 4 + 4. The mathematical exclusion follows from those fixed graph equations.
+
+Verification used Lean 4.27.0, mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`, and Python 3.12.14.
+The saved environment's startup check passed. From `lean/`, `lake build`
+passed all 1,194 jobs in 119.16 seconds using the installed pinned binaries
+and the environment's resource guard. The independent replay
+`python3 scripts/check_clift109_sparse827_rows.py` matched all 64 isolated
+rows and all 14 unrestricted halves in 3.77 seconds. All checks are
+deterministic. The branch check uses no seed or new dependency.
+
+The complete repository suite, `python3 scripts/verify_integration.py
+--output /tmp/sb5integration.json`, passed in 320.69 seconds, including
+`lake env lean Audit.lean` in 37.64 seconds. All 516 audit entries
+passed. The ten new entries depend only on the standard Lean axioms
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The next formal target is (8,18), with two projected boxes in the
+[computed outer domain](results/2026-11-13-common-box.json). The next
+computational slice is (5,18) and (18,5), with 160 projected boxes each.
+
 ## 2026-12-04 Sydney — interval exclusion for four ordered pairs
 
 At budget 108 on Clift's selected 109 graph, all four ordered step pairs

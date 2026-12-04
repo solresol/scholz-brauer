@@ -11,7 +11,7 @@ branches and certifying their interval/cap outputs remain separate obligations. 
 
 namespace ScholzBrauer.CliftLabelling
 
-private theorem length_mul_le_sum (lower : ℕ) (ds : List ℕ)
+theorem length_mul_le_sum (lower : ℕ) (ds : List ℕ)
     (h : ∀ d ∈ ds, lower ≤ d) : lower * ds.length ≤ ds.sum := by
   induction ds with
   | nil => simp
