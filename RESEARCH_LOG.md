@@ -1,5 +1,37 @@
 # Research log
 
+## 2026-12-06 Sydney — interval exclusion for both 160-box orders
+
+For budget 108 on Clift’s selected 109 graph, the exact interval scan removes
+(5,18) and (18,5) from the 206 computational candidates. This leaves 204.
+The Lean necessary domain still contains 277 pairs.
+
+| Ordered steps | Boxes | Both run bounds | Disjoint triples | Match fingerprint | Exact halves | Admit translate |
+|---|---:|---:|---:|---:|---:|---:|
+| (5,18) | 7,108 | 160 | 8,453,484 | 1,642 | 0 | 0 |
+| (18,5) | 7,108 | 160 | 4,353,414 | 28,256 | 38 | 0 |
+
+The inputs cover sorted positive dissociated sextuples of sum at most 108,
+all translations from zero to the unused span, and all 24 free-role orders.
+The two odd-run bounds are seven. Triples count rectangle, pair and singleton
+positions and the rectangle-step choice before the six remaining permutations.
+The classifier compares singleton run parity against exact peeling on every
+disjoint triple. In the reverse order every recovered half fails the necessary
+common translation of the seven weights. Neither order reaches the caps.
+
+Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 160 --max-boxes 160 --count-translates`.
+Python 3.12.14, standard library and repository modules, 14.61 seconds,
+deterministic with no seed. See the [result rows](results/2026-12-06-sparse-pairs.json).
+The [classifier sources](https://github.com/solresol/scholz-brauer/tree/8aa57e3012ab0f0be876935cfbf98b3de95703af/scripts)
+and [projected input](https://github.com/solresol/scholz-brauer/blob/8aa57e3012ab0f0be876935cfbf98b3de95703af/results/2026-11-13-common-box.json)
+were inspected on 5 December UTC. The undated [Clift page](https://www.additionchains.com/ScholzBrauer.html)
+and [graph diagram](https://www.additionchains.com/LargeNonHansen.png) matched
+both archived [source hashes](data/2026-10-08-clift109-source.json) on that date.
+The weekly handoff linked in TODO is still dated 13 November and is stale.
+No external theorem enters the computation. The next computational slice is
+(4,29) and (29,4), with 179 boxes each. The next Lean target is (8,18).
+
 ## 2026-12-05 Sydney — Lean excludes the ordered (8,27) branch
 
 Every budget-108 labelling of Clift's selected 109 graph must now have its

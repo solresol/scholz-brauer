@@ -285,6 +285,11 @@ Fin cases to remove the previous reduction bottleneck.
   14 translated-exception rows. Applying their exclusions gives a necessary
   domain of 277 ordered pairs for every budget-108 labelling
   (`projected_pairs_of_budget`). The computational domain is 206.
+- [x] Exclude both 160-box orders computationally. Exact halving fails for
+  (5,18). For (18,5), none of the 38 exact halves contains a common translate
+  of the seven compulsory weights. This leaves 204 computational candidates.
+  See [counts](results/2026-12-06-sparse-pairs.json). The next computational
+  slice is (4,29) and (29,4), with 179 boxes per order.
 - [ ] Formalize the next two-box ordered branch (8,18). Check the projected
   boxes and exclude their positions under all free-role assignments. The
   reverse order (18,8) has its own sink classifier.
@@ -333,7 +338,7 @@ Fin cases to remove the previous reduction bottleneck.
   input coverage, without classifying the outer interval/cap outputs. See
   [17 November result](results/2026-11-17-outer-boxes.md).
 - [ ] Combine the kernel-checked 277-pair necessary domain, computational
-  206-pair interval refinement and actual
+  204-pair interval refinement and actual
   exceptional positions with box dissociation, both odd-run restrictions,
   twelve critical families and 64 orientations to finish interval/cap
   classification. Neither feasibility nor min(u,d1)=1 follows from these
