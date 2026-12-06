@@ -1,5 +1,85 @@
 # Research log
 
+## 2026-12-07 Sydney — rectangle capacity for both orders of {8,18}
+
+Lean excludes (8,18) and (18,8) for every budget-108 labelling of Clift's
+selected 109 graph. The kernel-checked necessary domain goes from 277 to
+275 ordered pairs. Both orders had already been excluded computationally.
+A separate exact computation excludes the two 179-box orders, (4,29) and
+(29,4), reducing the computational necessary domain from 204 to 202.
+The exact minimum of 109 doublings for this graph remains computational.
+
+**Kernel argument.** For arbitrary natural steps, `projectedBoxes_coverage`
+takes an interval tuple with nonnegative box coordinates to a sorted
+free-dimension list and translation, preserving all four roles by a
+permutation. It reuses the dissociated-box generator and the two independent
+set tests derived from the nineteen-pair decompositions. For (8,18), the
+kernel reduces the resulting list to exactly two rows.
+Both have free dimensions [2,5,32,41], with translations 0 and 2.
+The reverse projection follows from symmetry of the subset sums and the
+two box tests. The subsequent rectangle test uses each order separately.
+
+Fix one of these boxes and the four sink rectangle weights. The remaining
+weights must be nineteen pairs separated by the sink step and three
+exceptions. A set with no two points separated by that step uses at most
+one point per pair, hence at most 22 points. In each order, on both boxes,
+for every one of the four rectangle dimensions and all 109 possible starts,
+Lean checks a set of at least 23 such points outside the box and rectangle.
+The rectangle test covers all assignments of the three remaining roles
+because these roles do not affect either occupied support or the capacity.
+This excludes the interval before the exceptional pair, singleton, anchors,
+orientations or caps have to be enumerated. `rectangle_pairs_of_budget`
+transports the exclusion to the original graph equations and cap budget.
+
+**Exact computation.** The input is every positive dissociated sextuple of
+sum at most 108 containing 4 and 29, every translation from 0 to the
+unused span, and all 24 free-role orders. Of 3,327 translated boxes per
+order, 179 pass both seven-odd-run bounds. Position triples count rectangle
+dimension and rectangle, pair and singleton starts before the remaining six
+role permutations. The checker compares singleton parity to exact peeling
+on every disjoint triple and checks the signed fingerprint on each exact half.
+
+| Ordered steps | Disjoint triples | Match fingerprint | Exact halves | Admit seven-weight translate | Interval solutions |
+|---|---:|---:|---:|---:|---:|
+| (4,29) | 7,849,023 | 358 | 358 | 64 | 0 |
+| (29,4) | 6,071,442 | 13,200 | 0 | 0 | 0 |
+
+On (4,29), the prescribed half fails for all remaining free-role assignments,
+including the 64 placements which admit a translate. Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 179 --max-boxes 179 --count-translates`.
+Python 3.12.14, standard library and repository modules, 11.79 seconds,
+exact integer arithmetic, deterministic with no seed. The
+[result rows](results/2026-12-07-sparse-pairs.json) give both orders.
+Replaying the dated exclusions against the nonempty common-box domain
+leaves exactly 202 distinct ordered pairs.
+
+**Sources.** The weekly handoff linked in TODO is still the
+[13 November checkpoint](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+It is stale. No external theorem supplies an exclusion here. On 6 December
+UTC the undated [Clift page](https://www.additionchains.com/ScholzBrauer.html)
+and [diagram](https://www.additionchains.com/LargeNonHansen.png) matched
+the two SHA-256 values in the [archived source record](data/2026-10-08-clift109-source.json).
+All eleven diagram parent choices matched `selectedSteps`, including 8 = 4 + 4.
+The [classifier and checkers](https://github.com/solresol/scholz-brauer/tree/2726e3b5f257b610802eb3b87295555c4dbdbe29/scripts)
+and [common-box input](https://github.com/solresol/scholz-brauer/blob/2726e3b5f257b610802eb3b87295555c4dbdbe29/results/2026-11-13-common-box.json)
+were inspected at this revision on the same date.
+
+**Verification.** The shared startup check passed. The guarded build used
+the installed Lean 4.27.0 binaries, two threads and pinned mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`. From `lean/`, `lake build`
+passed all 1,195 jobs in 111.20 seconds. The new module took 105 seconds.
+The existing `python3 scripts/check_clift109_sparse827_rows.py` replay
+matched the 64 isolated rows and 14 unrestricted halves in 5.67 seconds.
+The full `python3 scripts/verify_integration.py --output /tmp/sb-dec7-integration.json`
+suite passed in 236.44 seconds, including `lake env lean Audit.lean`
+in 27.49 seconds. All 525 theorem audits passed. The nine new entries
+use only standard Lean axioms.
+
+The next formal target is the smallest empty common-box projection, (6,18)
+and (18,6). Both orders have 360 packing boxes before the odd-run tests.
+The next exact interval slice is (9,55) and (55,9), with 180 common boxes
+each. The full budget-108 exclusion and cap classification remain open in Lean.
+
 ## 2026-12-06 Sydney — interval exclusion for both 160-box orders
 
 For budget 108 on Clift’s selected 109 graph, the exact interval scan removes

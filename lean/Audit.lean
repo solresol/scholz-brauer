@@ -562,3 +562,13 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.sparse827_interval_excluded
 #print axioms ScholzBrauer.Clift109.card_projectedStepPairs
 #print axioms ScholzBrauer.Clift109.projected_pairs_of_budget
+
+#print axioms ScholzBrauer.Clift109.obstruction_impossible
+#print axioms ScholzBrauer.Clift109.projected_full_roles
+#print axioms ScholzBrauer.Clift109.projectedBoxes_coverage
+#print axioms ScholzBrauer.Clift109.interval_rectangle_capacity
+#print axioms ScholzBrauer.Clift109.projectedBoxes_swap
+#print axioms ScholzBrauer.Clift109.projected818_checked
+#print axioms ScholzBrauer.Clift109.sparse818_interval_excluded
+#print axioms ScholzBrauer.Clift109.card_rectangleStepPairs
+#print axioms ScholzBrauer.Clift109.rectangle_pairs_of_budget

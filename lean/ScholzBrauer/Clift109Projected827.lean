@@ -69,11 +69,15 @@ theorem freeDimensions_complete (fixed ds : List ℕ) (lower budget : ℕ)
     simp only [show lower + (d-lower) = d by omega, disjointMask_of_nodup _ _ hnd, if_true]
     exact List.mem_map.mpr ⟨ds, ht, rfl⟩
 
-def projected827Dimensions := freeDimensions 4 1 73 (subsetMask [8,27])
+def projectedDimensions (u d : ℕ) := freeDimensions 4 1 (108 - (u+d)) (subsetMask [u,d])
+
+def projected827Dimensions := projectedDimensions 8 27
 
 /-- Sorted free dimensions and the shared translation. -/
-def packing827Boxes : List (List ℕ × ℕ) :=
-  projected827Dimensions.flatMap fun ds => (List.range (74 - ds.sum)).map (ds, ·)
+def packingBoxes (u d : ℕ) : List (List ℕ × ℕ) :=
+  (projectedDimensions u d).flatMap fun ds => (List.range (109 - (u+d) - ds.sum)).map (ds, ·)
+
+def packing827Boxes := packingBoxes 8 27
 
 /-- Greedily select the first point of every remaining run, and remove it and
 its successor. Seven rounds suffice for the steps 8 and 27 in 0..108.
@@ -122,16 +126,17 @@ private theorem hasBits_sound (k width m : ℕ) (hm : m < 2^width)
     exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih m' (hle.trans_lt hm) h.2)
       (Finset.card_lt_card hstrict))
 
-/-- A size-27 independent set in the interval outside the box obstructs
-nineteen pairs of the given step plus seven exceptions. -/
-private def obstructs (box d : ℕ) : Bool :=
-  let pts := alternatingPoints d 7 ((2^109-1) ^^^ box)
-  pts < 2^109 && pts &&& box == 0 && pts &&& (pts <<< d) == 0 && hasBits 27 pts
+/-- Check an independent set larger than the residual capacity in 0..108. -/
+def obstructs (box d capacity : ℕ) : Bool :=
+  let pts := alternatingPoints d 7 ((2^109-1) ^^^ ((2^109-1) &&& box))
+  pts < 2^109 && pts &&& box == 0 && pts &&& (pts <<< d) == 0 && hasBits (capacity+1) pts
 
-def projected827Boxes : List (List ℕ × ℕ) :=
-  packing827Boxes.filter fun (ds,t) =>
-    let box := subsetMask (ds ++ [8,27]) <<< t
-    !(obstructs box 27 || obstructs box 8)
+def projectedBoxes (u d : ℕ) : List (List ℕ × ℕ) :=
+  (packingBoxes u d).filter fun (ds,t) =>
+    let box := subsetMask (ds ++ [u,d]) <<< t
+    !(obstructs box d 26 || obstructs box u 26)
+
+def projected827Boxes := projectedBoxes 8 27
 
 private theorem zSS_nat (ds : List ℕ) :
     zSS (ds.map Int.ofNat) = (subsetSums ds).map Int.ofNat := by
@@ -160,19 +165,18 @@ private theorem disjoint_bits {a b : ℕ} (h : a &&& b = 0) (i : ℕ) :
   have hh := congrArg (fun n : ℕ => n.testBit i) h
   simp [Nat.testBit_and, ha, hb] at hh
 
-/-- At most one end of each of the nineteen pairs belongs to an independent
-set, and the seven exceptional points contribute at most seven further hits. -/
-private theorem obstruction_impossible (ds : List ℕ) (t d : ℕ) (a e : Multiset ℤ)
-    (ha : a.card = 19) (he : e.card = 7)
-    (hi : zshift (zSS (ds.map Int.ofNat)) t + (zbranch a d + e) =
-      (Multiset.range 109).map Int.ofNat) :
-    obstructs (subsetMask ds <<< t) d = false := by
+/-- An independent set outside the occupied weights can use at most one
+point per translated pair, plus one per remaining exception. -/
+theorem obstruction_impossible (box d capacity : ℕ) (occupied a e : Multiset ℤ)
+    (hmask : ∀ i : ℕ, (i : ℤ) ∈ occupied → box.testBit i = true)
+    (hcap : a.card + e.card ≤ capacity)
+    (hi : occupied + (zbranch a d + e) = (Multiset.range 109).map Int.ofNat) :
+    obstructs box d capacity = false := by
   apply Bool.eq_false_iff.mpr
   intro bad
-  let box := subsetMask ds <<< t
-  let pts := alternatingPoints d 7 ((2^109-1) ^^^ box)
+  let pts := alternatingPoints d 7 ((2^109-1) ^^^ ((2^109-1) &&& box))
   change (decide (pts < 2^109) && (pts &&& box == 0) &&
-    (pts &&& (pts <<< d) == 0) && hasBits 27 pts) = true at bad
+    (pts &&& (pts <<< d) == 0) && hasBits (capacity+1) pts) = true at bad
   simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at bad
   obtain ⟨⟨⟨hwidth, hout⟩, hind⟩, hmany⟩ := bad
   let P := fun x : ℤ => 0 ≤ x ∧ pts.testBit x.toNat = true
@@ -186,7 +190,7 @@ private theorem obstruction_impossible (ds : List ℕ) (t d : ℕ) (a e : Multis
     Multiset.filter_map ..
   have hle : a.filter (fun x => P (x+d)) ≤ a.filter (fun x => ¬ P x) :=
     Multiset.monotone_filter_right _ (fun x => hsep x)
-  have hpair : ((zbranch a d + e).filter P).card ≤ 26 := by
+  have hpair : ((zbranch a d + e).filter P).card ≤ capacity := by
     simp only [zbranch, Multiset.filter_add, hshift, Multiset.card_add, Multiset.card_map]
     have he' := Multiset.card_le_card (Multiset.filter_le P e)
     have ha' := congrArg Multiset.card (Multiset.filter_add_not P a)
@@ -204,12 +208,12 @@ private theorem obstruction_impossible (ds : List ℕ) (t d : ℕ) (a e : Multis
       Multiset.mem_map.mpr ⟨i, Multiset.mem_range.mpr hi'', rfl⟩
     rw [← hi, Multiset.mem_add] at hr
     have hnb := disjoint_bits hout i hbit
-    exact Multiset.mem_filter.mpr ⟨hr.resolve_left (fun h => hnb ((translatedMask_bit ds t i).mpr h)),
+    exact Multiset.mem_filter.mpr ⟨hr.resolve_left (fun h => hnb (hmask i h)),
       Int.natCast_nonneg _, by simpa using hbit⟩
   have hsize := (Multiset.card_le_card hmarks).trans hpair
-  change ((marked 109 pts).val.map Int.ofNat).card ≤ 26 at hsize
+  change ((marked 109 pts).val.map Int.ofNat).card ≤ capacity at hsize
   rw [Multiset.card_map] at hsize
-  exact (Nat.not_succ_le_self 26) ((hasBits_sound 27 109 pts hwidth hmany).trans hsize)
+  exact (Nat.not_succ_le_self capacity) ((hasBits_sound (capacity+1) 109 pts hwidth hmany).trans hsize)
 
 /-- The surviving rows list the four free dimensions in increasing order. -/
 def sparse827ProjectedRows : List (List ℕ × ℕ) :=
@@ -255,12 +259,74 @@ theorem projected827_role_counts :
   simp only [List.length_permutations, List.nodup_permutations_iff]
   decide +kernel
 
+theorem projected_full_roles (c : GaugeCoordinates) (ds : List ℕ)
+    (hp : [c.d3,c.d2,c.w,c.v].Perm (ds.map Int.ofNat)) {u d : ℤ} (hu : c.u = u) (hd : c.d1 = d) :
+    [c.d3,c.d2,c.d1,c.w,c.v,c.u].Perm (ds.map Int.ofNat ++ [u,d]) := by
+  rw [hu, hd]
+  exact (((List.perm_append_singleton d [c.w,c.v,u]).symm.cons c.d2).cons c.d3).trans
+    (hp.append_right [u,d])
+
+/-- Every actual interval tuple reaches a projected row with its free roles preserved. -/
+theorem projectedBoxes_coverage (c : GaugeCoordinates) {u d : ℕ} (hu : c.u = u) (hd : c.d1 = d)
+    (hv : 0 ≤ c.v) (hw : 0 ≤ c.w) (hd2 : 0 ≤ c.d2) (hd3 : 0 ≤ c.d3) (ht : 0 ≤ c.t)
+    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
+    ∃ row ∈ projectedBoxes u d, [c.d3, c.d2, c.w, c.v].Perm (row.1.map Int.ofNat) ∧
+      c.t = (row.2 : ℤ) := by
+  let free := [c.d3.toNat, c.d2.toNat, c.w.toNat, c.v.toNat]
+  let ds := free.mergeSort (· ≤ ·)
+  let t := c.t.toNat
+  have hp : free.Perm ds := (List.mergeSort_perm ..).symm
+  have hroles : [c.d3, c.d2, c.w, c.v].Perm (ds.map Int.ofNat) := by
+    simpa [free, hv, hw, hd2, hd3] using hp.map Int.ofNat
+  have ht' : (t : ℤ) = c.t := Int.toNat_of_nonneg ht
+  have hbox : coordinateBox c = zshift (zSS ((ds ++ [u,d]).map Int.ofNat)) t := by
+    rw [coordinateBox, ht', hu, hd]
+    congr 1
+    apply zSS_perm
+    rw [List.map_append]
+    simpa only [hu,hd] using projected_full_roles c ds hroles hu hd
+  have hboxle : coordinateBox c ≤ (Multiset.range 109).map Int.ofNat := by
+    rw [← hi]
+    exact Multiset.le_add_right _ _
+  have hnd := Multiset.nodup_of_le hboxle ((Multiset.nodup_range 109).map Int.ofNat_injective)
+  rw [hbox, zSS_nat] at hnd hboxle
+  have hds := Multiset.Nodup.of_map Int.ofNat (Multiset.Nodup.of_map _ hnd)
+  have hmax : (((ds ++ [u,d]).sum + t : ℕ) : ℤ) ∈ (Multiset.range 109).map Int.ofNat := by
+    apply Multiset.mem_of_le hboxle
+    exact Multiset.mem_map.mpr ⟨_, Multiset.mem_map.mpr ⟨_, sum_mem_subsetSums _, rfl⟩,
+      by simp⟩
+  obtain ⟨j, hj, he⟩ := Multiset.mem_map.mp hmax
+  have hj' := Multiset.mem_range.mp hj
+  have hsum : ds.sum + t + u + d ≤ 108 := by
+    change (j : ℤ) = (((ds ++ [u,d]).sum + t : ℕ) : ℤ) at he
+    apply Int.ofNat_inj.mp at he
+    simp only [List.sum_append, List.sum_cons, List.sum_nil] at he
+    omega
+  have hpos := positive_of_subsetSums_nodup _ hds
+  have hnodup := (List.nodup_append.mp (nodup_of_subsetSums_nodup _ hds)).1
+  have hs : ds.Pairwise (· < ·) := ((List.pairwise_mergeSort' (· ≤ ·) free).and hnodup).imp
+    (fun h => lt_of_le_of_ne h.1 h.2)
+  have hn' : (subsetSums (ds.reverse ++ [u,d])).Nodup := by
+    rw [subsetSums_perm ((List.reverse_perm ds).append_right [u,d])]
+    exact hds
+  have hdim := freeDimensions_complete [u,d] ds 1 (108 - (u+d))
+    (fun x hx => hpos x (List.mem_append_left _ hx)) hs (by omega) hn'
+  have hlen : ds.length = 4 := hp.length_eq.symm
+  rw [hlen] at hdim
+  have hpack : (ds,t) ∈ packingBoxes u d := List.mem_flatMap.mpr
+    ⟨_, hdim, List.mem_map.mpr ⟨t, List.mem_range.mpr (by omega), rfl⟩⟩
+  rw [coordinateWeights, hbox] at hi
+  let box := zshift (zSS ((ds ++ [u,d]).map Int.ofNat)) t
+  have hm (i : ℕ) (h : (i : ℤ) ∈ box) := (translatedMask_bit (ds ++ [u,d]) t i).mpr h
+  have h1 := obstruction_impossible _ d 26 box (sinkHalf c) (sinkExceptions c) hm
+    (by rw [card_sinkHalf, card_sinkExceptions]) (by rwa [remainder_sink_factor, hd] at hi)
+  have h2 := obstruction_impossible _ u 26 box (sourceHalf c) (zshift (rem5 c) c.A3) hm
+    (by rw [card_sourceHalf, card_sourceExceptions]) (by rwa [remainder_source_factor, hu] at hi)
+  exact ⟨(ds,t), List.mem_filter.mpr ⟨hpack, by simp [h1,h2]⟩, hroles, ht'.symm⟩
+
 theorem projected827_full_roles (c : GaugeCoordinates) (ds : List ℕ)
     (hp : [c.d3,c.d2,c.w,c.v].Perm (ds.map Int.ofNat)) (hu : c.u = 8) (hd : c.d1 = 27) :
-    [c.d3,c.d2,c.d1,c.w,c.v,c.u].Perm (ds.map Int.ofNat ++ [8,27]) := by
-  rw [hu, hd]
-  exact (((List.perm_append_singleton (27 : ℤ) [c.w,c.v,8]).symm.cons c.d2).cons c.d3).trans
-    (hp.append_right [8,27])
+    [c.d3,c.d2,c.d1,c.w,c.v,c.u].Perm (ds.map Int.ofNat ++ [8,27]) := projected_full_roles c ds hp hu hd
 
 /-- Every interval tuple with nonnegative box coordinates at (8,27) reaches
 a projected row. The permutation records the actual assignment of all four
@@ -270,55 +336,7 @@ theorem projected827_coverage (c : GaugeCoordinates) (hu : c.u = 8) (hd : c.d1 =
     (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
     ∃ row ∈ projected827Boxes, [c.d3, c.d2, c.w, c.v].Perm (row.1.map Int.ofNat) ∧
       c.t = (row.2 : ℤ) := by
-  let free := [c.d3.toNat, c.d2.toNat, c.w.toNat, c.v.toNat]
-  let ds := free.mergeSort (· ≤ ·)
-  let t := c.t.toNat
-  have hp : free.Perm ds := (List.mergeSort_perm ..).symm
-  have hroles : [c.d3, c.d2, c.w, c.v].Perm (ds.map Int.ofNat) := by
-    simpa [free, hv, hw, hd2, hd3] using hp.map Int.ofNat
-  have ht' : (t : ℤ) = c.t := Int.toNat_of_nonneg ht
-  have hbox : coordinateBox c = zshift (zSS ((ds ++ [8,27]).map Int.ofNat)) t := by
-    rw [coordinateBox, ht', hu, hd]
-    congr 1
-    apply zSS_perm
-    rw [List.map_append]
-    simpa only [hu,hd] using projected827_full_roles c ds hroles hu hd
-  have hboxle : coordinateBox c ≤ (Multiset.range 109).map Int.ofNat := by
-    rw [← hi]
-    exact Multiset.le_add_right _ _
-  have hnd := Multiset.nodup_of_le hboxle ((Multiset.nodup_range 109).map Int.ofNat_injective)
-  rw [hbox, zSS_nat] at hnd hboxle
-  have hds := Multiset.Nodup.of_map Int.ofNat (Multiset.Nodup.of_map _ hnd)
-  have hmax : (((ds ++ [8,27]).sum + t : ℕ) : ℤ) ∈ (Multiset.range 109).map Int.ofNat := by
-    apply Multiset.mem_of_le hboxle
-    exact Multiset.mem_map.mpr ⟨_, Multiset.mem_map.mpr ⟨_, sum_mem_subsetSums _, rfl⟩,
-      by simp⟩
-  obtain ⟨j, hj, he⟩ := Multiset.mem_map.mp hmax
-  have hj' := Multiset.mem_range.mp hj
-  have hsum : ds.sum + t ≤ 73 := by
-    change (j : ℤ) = (((ds ++ [8,27]).sum + t : ℕ) : ℤ) at he
-    apply Int.ofNat_inj.mp at he
-    simp only [List.sum_append, List.sum_cons, List.sum_nil] at he
-    omega
-  have hpos := positive_of_subsetSums_nodup _ hds
-  have hnodup := (List.nodup_append.mp (nodup_of_subsetSums_nodup _ hds)).1
-  have hs : ds.Pairwise (· < ·) := ((List.pairwise_mergeSort' (· ≤ ·) free).and hnodup).imp
-    (fun h => lt_of_le_of_ne h.1 h.2)
-  have hn' : (subsetSums (ds.reverse ++ [8,27])).Nodup := by
-    rw [subsetSums_perm ((List.reverse_perm ds).append_right [8,27])]
-    exact hds
-  have hdim := freeDimensions_complete [8,27] ds 1 73
-    (fun x hx => hpos x (List.mem_append_left _ hx)) hs (by omega) hn'
-  have hlen : ds.length = 4 := hp.length_eq.symm
-  rw [hlen] at hdim
-  have hpack : (ds,t) ∈ packing827Boxes := List.mem_flatMap.mpr
-    ⟨_, hdim, List.mem_map.mpr ⟨_, List.mem_range.mpr (by omega), rfl⟩⟩
-  rw [coordinateWeights, hbox] at hi
-  have h1 := obstruction_impossible (ds ++ [8,27]) t 27 (sinkHalf c) (sinkExceptions c)
-    (card_sinkHalf c) (card_sinkExceptions c) (by rwa [remainder_sink_factor, hd] at hi)
-  have h2 := obstruction_impossible (ds ++ [8,27]) t 8 (sourceHalf c) (zshift (rem5 c) c.A3)
-    (card_sourceHalf c) (card_sourceExceptions c) (by rwa [remainder_source_factor, hu] at hi)
-  exact ⟨(ds,t), List.mem_filter.mpr ⟨hpack, by simp [h1,h2]⟩, hroles, ht'.symm⟩
+  exact projectedBoxes_coverage c (u := 8) (d := 27) hu hd hv hw hd2 hd3 ht hi
 
 /-- The minimum coordinates of every original budget-108 labelling satisfy
 the nonnegativity and interval hypotheses of the projected classification. -/

@@ -288,11 +288,23 @@ Fin cases to remove the previous reduction bottleneck.
 - [x] Exclude both 160-box orders computationally. Exact halving fails for
   (5,18). For (18,5), none of the 38 exact halves contains a common translate
   of the seven compulsory weights. This leaves 204 computational candidates.
-  See [counts](results/2026-12-06-sparse-pairs.json). The next computational
-  slice is (4,29) and (29,4), with 179 boxes per order.
-- [ ] Formalize the next two-box ordered branch (8,18). Check the projected
-  boxes and exclude their positions under all free-role assignments. The
-  reverse order (18,8) has its own sink classifier.
+  See [counts](results/2026-12-06-sparse-pairs.json).
+- [x] Exclude (4,29) and (29,4) computationally, with 179 boxes per order.
+  On (4,29), 64 placements admit a seven-weight translate but all fail the
+  prescribed half. On (29,4), exact halving fails. This leaves 202 computational
+  candidates. See [counts](results/2026-12-07-sparse-pairs.json).
+- [x] Exclude both two-box orders (8,18) and (18,8) in Lean. The box
+  projection preserves the four free roles and is symmetric in the fixed
+  steps. For each order separately, all rectangle placements leave a set of
+  at least 23 points with no two differing by the sink step. The nineteen pairs
+  and three remaining exceptions can cover at most 22 of them.
+  `rectangle_pairs_of_budget` gives a necessary domain of 275 ordered pairs.
+- [ ] Kernel-check the empty common-box projections, starting with (6,18)
+  and (18,6), which have 360 packing boxes each. Use `projectedBoxes_coverage`
+  and `projectedBoxes_swap` to transport an empty projection to both orders.
+  For nonempty projections, apply the rectangle bound before classifying
+  the exceptional pair and singleton. The next computational interval slice
+  is (9,55) and (55,9), with 180 common boxes per order.
 - [ ] Construct the first unrestricted tiling from run parity alone. Use the
   filtered position list to kernel-check the remaining outer branches, then
   test the prescribed half and signed caps on survivors.
