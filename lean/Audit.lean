@@ -572,3 +572,8 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.sparse818_interval_excluded
 #print axioms ScholzBrauer.Clift109.card_rectangleStepPairs
 #print axioms ScholzBrauer.Clift109.rectangle_pairs_of_budget
+
+#print axioms ScholzBrauer.Clift109.empty_projections_checked
+#print axioms ScholzBrauer.Clift109.interval_nonempty_projections
+#print axioms ScholzBrauer.Clift109.card_commonBoxStepPairs
+#print axioms ScholzBrauer.Clift109.common_box_pairs_of_budget

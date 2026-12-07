@@ -299,12 +299,20 @@ Fin cases to remove the previous reduction bottleneck.
   at least 23 points with no two differing by the sink step. The nineteen pairs
   and three remaining exceptions can cover at most 22 of them.
   `rectangle_pairs_of_budget` gives a necessary domain of 275 ordered pairs.
-- [ ] Kernel-check the empty common-box projections, starting with (6,18)
-  and (18,6), which have 360 packing boxes each. Use `projectedBoxes_coverage`
-  and `projectedBoxes_swap` to transport an empty projection to both orders.
+- [x] Kernel-check the eight smallest empty common-box projections, beginning
+  with (6,18). Projection symmetry and interval coverage exclude both orders
+  of each pair. `common_box_pairs_of_budget` leaves 259 formal candidates.
+- [x] Exclude (9,55) and (55,9) computationally. They have 180 common boxes
+  each. None of their 1,526 exact halves contains a common translate of the
+  seven exceptions. This leaves 200 computational candidates.
+  See [counts](results/2026-12-08-sparse-pairs.json).
+- [ ] Certify the other eight unordered pairs ruled out by the computational
+  odd-run test, starting with (9,14) and (14,9), with 3,551 packing boxes
+  per order. For (1,5), the existing seven-round independent-set search
+  finds too few points on free dimensions [2,9,18,38] at translation 1.
   For nonempty projections, apply the rectangle bound before classifying
   the exceptional pair and singleton. The next computational interval slice
-  is (9,55) and (55,9), with 180 common boxes per order.
+  is (29,56) and (56,29), with 182 common boxes per order.
 - [ ] Construct the first unrestricted tiling from run parity alone. Use the
   filtered position list to kernel-check the remaining outer branches, then
   test the prescribed half and signed caps on survivors.

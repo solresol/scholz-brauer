@@ -1,5 +1,114 @@
 # Research log
 
+## 2026-12-08 Sydney — eight empty projections exclude sixteen ordered pairs
+
+For Clift’s selected 109 graph, the formal necessary domain for a labelling
+of budget at most 108 falls from 275 to 259 ordered halving-step pairs.
+In a separate exact interval calculation the computational domain falls from
+202 to 200. The minimum of 109 doublings for this graph remains an exact
+computational result. The full lower bound and cap classification remain open
+in Lean.
+
+**Empty projections.** Each fixed pair determines two of the six positive
+dimensions of a dissociated subset-sum box. The other four are sorted during
+enumeration. Their sum together with the fixed steps is at most 108, and the
+translation ranges from zero through the remaining span. For either step,
+the 45 points outside the box must be covered by nineteen pairs at that step
+and seven exceptions. A set of 27 of those points with no two separated by
+the step makes that covering impossible.
+
+| Fixed steps (either order) | Packing boxes per order before the tests |
+|---|---:|
+| 6, 18 | 360 |
+| 18, 27 | 465 |
+| 18, 28 | 491 |
+| 18, 54 | 624 |
+| 9, 27 | 1,143 |
+| 3, 9 | 1,216 |
+| 11, 55 | 1,318 |
+| 11, 27 | 1,553 |
+
+The packing counts are from the [independent enumeration](results/2026-11-13-common-box.json).
+Lean evaluates `projectedBoxes` to the empty list on each representative.
+`projectedBoxes_swap` transfers emptiness to the reverse order.
+`projectedBoxes_coverage` supplies a row for every actual interval and
+retains the permutation identifying the four free roles. Thus emptiness
+excludes every role order and translation. `common_box_pairs_of_budget`
+applies this argument to the original selected-step equations, outgoing caps,
+endpoint and budget. `card_commonBoxStepPairs` certifies the 259 count.
+These sixteen orders had already failed the computational common-box test.
+
+**Exact interval slice.** Starting at the same [common-box input](results/2026-11-13-common-box.json),
+the existing classifier exhausts both orders with 180 common boxes. Each order
+has 1,252 packing boxes, 30,048 inputs after expanding the four free roles,
+and 4,320 role inputs after the two odd-run tests. Rectangle dimension and
+exception positions are counted before the final six role assignments.
+
+| Ordered steps | Disjoint triples | Signed fingerprint matches | Exact halves | Halves admitting all seven translated exceptions |
+|---|---:|---:|---:|---:|
+| (9,55) | 7,254,156 | 586 | 586 | 0 |
+| (55,9) | 5,774,340 | 7,146 | 940 | 0 |
+
+The singleton parity checker agrees with exact peeling on every disjoint
+triple. Every recovered half fails a necessary condition for the prescribed
+nineteen weights, so neither order admits an interval tuple. Reproduce with
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 180 --max-boxes 180 --count-translates`.
+Python 3.12.14, standard library and existing repository modules, exact integer
+arithmetic, deterministic without a seed, 18.09 seconds. The [result rows](results/2026-12-08-sparse-pairs.json)
+and prior dated interval exclusions remove 46 distinct ordered pairs from
+the 246 nonempty common-box candidates, leaving 200.
+
+**A limit of the seven-round test.** For steps (1,5), free dimensions
+[2,9,18,38] and translation 1, the current projected list contains the row.
+Yet the complement has 27 independent points at step 1. These two kernel
+checks reproduce the obstacle. They passed in 4.01 seconds with
+`lake env lean` on the following file using the same pins.
+
+```lean
+import ScholzBrauer.Clift109Projected827
+open ScholzBrauer.Clift109
+
+example : ([2,9,18,38],1) ∈ projectedBoxes 1 5 := by
+  apply List.mem_filter.mpr
+  constructor <;> decide +kernel
+
+example :
+    let m := subsetMask ([2,9,18,38] ++ [1,5]) <<< 1
+    let pts := [0,5,14,23,32,37,43,52,61,70,75,77,79,81,83,85,87,89,91,93,
+                95,97,99,101,103,105,107]
+    pts.length = 27 ∧ pts.Nodup ∧ ∀ i ∈ pts, i < 109 ∧ m.testBit i = false ∧ i+1 ∉ pts := by
+  decide +kernel
+```
+
+This supplies a specific row that a stronger independent-set test must
+reject to certify the computational (1,5) exclusion.
+
+**Source check.** Current main at the start of the run was
+[`1c301f8`](https://github.com/solresol/scholz-brauer/tree/1c301f8b1102ae5a629cdd540403389ddf0a7297).
+On 7 December UTC / 8 December Sydney the undated [Clift page](https://www.additionchains.com/ScholzBrauer.html)
+and [selected diagram](https://www.additionchains.com/LargeNonHansen.png)
+matched both SHA-256 hashes in the [source record](data/2026-10-08-clift109-source.json).
+The diagram gives the eleven selected parent pairs in `Clift109.lean`,
+including the two edges from 4 to 8. The proof uses those graph equations.
+The [13 November literature handoff](results/2026-11-06-literature-review.md#13-november-2026-checkpoint)
+is still the latest one linked in TODO and is stale. No external theorem was
+used for these exclusions.
+
+**Verification.** The saved environment startup check passed. The guarded
+build used the installed Lean 4.27.0 and mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900` with two threads. From `lean/`,
+`lake build` passed all 1,196 jobs in 129.14 seconds, including 121 seconds
+for the new proof module. The full repository check
+`python3 scripts/verify_integration.py --output /tmp/sb-dec8-integration.json`
+passed in 330.22 seconds. The `lake env lean Audit.lean` step took 39.20
+seconds. All 529 audited theorems passed the axiom allowlist. Of the four
+new theorems, the empty-projection evaluation uses only `propext`. The other
+three use `propext`, `Classical.choice` and `Quot.sound`.
+
+**Next.** The smallest remaining computationally empty common-box case is
+(9,14) and its reverse, with 3,551 packing boxes per order. The next exact
+interval slice is (29,56) and its reverse, with 182 common boxes per order.
+
 ## 2026-12-07 Sydney — rectangle capacity for both orders of {8,18}
 
 Lean excludes (8,18) and (18,8) for every budget-108 labelling of Clift's

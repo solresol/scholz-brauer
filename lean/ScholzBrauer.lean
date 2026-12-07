@@ -47,3 +47,4 @@ import ScholzBrauer.Clift109TranslatedExceptions
 import ScholzBrauer.Clift109Isolated
 import ScholzBrauer.Clift109Exclude827
 import ScholzBrauer.Clift109Rectangle
+import ScholzBrauer.Clift109EmptyProjections
