@@ -1,5 +1,174 @@
 # Research log
 
+## 2026-12-09 Sydney — interval transposition and the remaining empty projections
+
+For Clift’s selected 109 graph, the Lean necessary domain for a labelling
+with at most 108 doublings falls from 259 to **238 ordered halving-step
+pairs**. Transposition reduces the interval classification to **119
+increasing representatives**. The separate exact computations below reduce
+their necessary domain from 200 to **196 ordered pairs**. The minimum of
+109 doublings for this graph remains computational. Cap feasibility for
+all surviving interval configurations remains open in Lean.
+
+**Interval symmetry.** In the 45-weight remainder the row shapes are a
+rectangle with steps (u,v), a pair at u and a singleton, starting at
+A1, A2 and A3. The column shapes are a rectangle with steps (d1,d2),
+a pair at d1 and a singleton, starting at 0, q and p. Each row shape
+combines with each column shape except for the pair-by-pair product.
+This gives 7·7 − 2·2 = 45 weights, with multiplicities. Transposing the
+two factors swaps u with d1 and v with d2, keeps w, d3 and t, and sends
+
+    (p,q,A1,A2,A3) ↦ (A3−A1, A2−A1, A1, A1+q, A1+p).
+
+Lean proves the transformation is an involution and preserves the entire
+109-weight multiset at arbitrary signed coordinates. A computational
+cross-check permutes the 216 saved configurations in 108 two-cycles.
+Keeping the two box-only dimensions fixed preserves the saved convention
+w < d3. Exclusions of the interval equation transfer in either direction.
+The original graph’s oriented cap inequalities still apply to each
+surviving tuple in its original roles.
+
+**Kernel exclusions.** The eight remaining empty common-box projections
+are exhausted over all six positive dissociated dimensions of total at most
+108 and every translation from 0 through the unused span.
+
+| Steps, either order | Packing boxes per order |
+|---|---:|
+| 9,14 | 3,551 |
+| 14,18 | 4,032 |
+| 9,11 | 4,367 |
+| 8,14 | 6,342 |
+| 2,14 | 8,942 |
+| 1,3 | 9,649 |
+| 2,6 | 13,022 |
+| 1,5 | 30,231 |
+
+Packing counts come from the [common-box enumeration](results/2026-11-13-common-box.json).
+For either step the 45-point complement must be nineteen pairs and seven
+exceptions, so 27 independent points exclude a box. At positive step d a
+run has length at most ⌊108/d⌋+1. The checker now allows ⌊⌊108/d⌋/2⌋+1
+rounds of consuming successive pairs and stops early on an empty mask.
+It checks the resulting independent set directly. This resolves the prior
+(1,5) example. The kernel checks translations in blocks of 96 sorted
+free-dimension lists and then checks the entire remaining suffix. The
+block split follows from list concatenation. The existing projection
+coverage retains the permutation of the four free roles. These sixteen
+ordered exclusions give the intermediate cardinality 243.
+
+For (7,9) and (8,11), Lean checks the projections onto eight explicit
+translated boxes per direction. For each box it checks all four rectangle
+dimensions and all 109 starts. In every case the residual independent
+set exceeds the capacity of nineteen pairs and three exceptions.
+Transposition excludes (9,7) and (11,8), and transfers the existing
+(8,27) exclusion to (27,8). The final theorem `interval_pairs_of_budget`
+uses the original selected-step equations, endpoint and cap budget.
+The increasing-representative theorem applies to the interval equation.
+
+**Exact interval slice.** Both (29,56) orders have 182 packing boxes and
+all 182 pass both odd-run tests. There are 4,368 assignments per order
+after expanding the four free roles. Placement counts below precede the
+last six role permutations.
+
+| Ordered steps | Disjoint triples | Fingerprint matches | Exact halves | Admit a seven-weight translate | Interval solutions |
+|---|---:|---:|---:|---:|---:|
+| (29,56) | 8,703,942 | 260 | 260 | 0 | 0 |
+| (56,29) | 5,854,641 | 962 | 962 | 218 | 0 |
+
+Run `timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 182 --max-boxes 182 --count-translates`.
+The [saved run](results/2026-12-09-sparse-pairs.json) took 13.75 s. A second
+run reproduced every count and both empty solution lists in 15.84 s. The
+checker compares singleton run parity with exact peeling for every placement
+and tests the complete prescribed half for every residual role assignment.
+
+**A shared rectangle dimension blocks (6,8).** The two rectangle tests
+must hold on the same translated box.
+The sink rectangle has dimensions u and v, the source rectangle d1 and d2.
+Their free dimensions v and d2 must be different because the six box
+dimensions have distinct subset sums. Deleting either actual rectangle
+leaves nineteen pairs at its corresponding halving step plus three
+exceptions, hence at most three odd runs.
+
+The [experiment](scripts/experiment_clift109_joint_rectangles.py) counts
+161,457 common boxes over all 123 unordered nonempty directions. It finds
+distinct rectangle roles for 111 directions and checks a positive placement
+set directly for each. It independently replays every box of the twelve
+excluded directions with explicit point sets, leaving 222 orders at this
+stage. Of these twelve exclusions, eleven already occurred in the earlier
+interval slices. Reproduce the saved scan with
+`timeout 240 python3 scripts/experiment_clift109_joint_rectangles.py`
+(10.55 s).
+
+For (6,8) the experiment checks all 2,471 dimension lists containing 6
+and 8 and all 23,401 translated boxes. Of the 690 common boxes, 58 pass the sink rectangle test,
+290 pass the source test, and 36 pass both. **Every one of the 36 forces
+the same free dimension on both sides.** Reversing the steps exchanges
+the two counts. Every admissible rectangle lies inside the complement.
+The bit-mask and explicit point-set implementations agree on the entire
+set of (dimension, start) placements on each side of every common box.
+Packing and common-box counts agree with the independent November
+enumeration. Both implementations also retain the actual starts and
+dimensions on both sides of each of the 216 saved interval fixtures.
+
+Run `timeout 120 python3 scripts/experiment_clift109_joint_rectangles.py 6 8`
+(4.54 s) and repeat with `8 6` (5.69 s). The [result](results/2026-12-09-joint-rectangles.json)
+and both 182-box interval exclusions remove four distinct orders from the
+previous 200. All Python runs used 3.12.14, standard library and existing
+repository modules, exact integers and no random seed.
+
+**Sources and checkout.** The clean `work` branch matched the authorized
+origin. Fetch and a fast-forward-only merge confirmed live main at
+[7a4dcb7](https://github.com/solresol/scholz-brauer/tree/7a4dcb72236b41261dd889b969ba81062e5c701f).
+On 8 December UTC / 9 December Sydney, the undated
+[Clift page](https://www.additionchains.com/ScholzBrauer.html) and
+[selected graph diagram](https://www.additionchains.com/LargeNonHansen.png)
+matched both SHA-256 hashes in the [source record](data/2026-10-08-clift109-source.json).
+The eleven selected parent pairs match Lean, including 8=4+4. The
+[13 November weekly handoff](results/2026-11-06-literature-review.md#13-november-2026-checkpoint)
+is stale. These results use the graph data and the repository’s own
+reductions. No external impossibility theorem enters the argument.
+
+**Verification.** The published startup check passed. The guarded builds
+used the installed Lean 4.27.0, mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`, and two threads. The eight
+larger empty projections took 827 s in `Clift109ProjectionBlocks`. An
+overlapping full-build attempt hit the 12 GiB group guard. Checking the
+expensive targets sequentially kept the same limits. From `lean/`, use
+`lake build ScholzBrauer.Clift109ProjectionBlocks`, then
+`lake build ScholzBrauer.Clift109RectangleCases`, then `lake build`.
+The rectangle target took 270.25 s, including both eight-box checks. The
+full library build completed all 1,199 jobs in 217.18 s.
+The full `python3 scripts/verify_integration.py --output /tmp/sb-dec9-integration.json`
+run passed all 30 commands in 259.35 s, including replay of the 3,456
+graph cases and their computational minimum of 109. The transitive
+`lake env lean Audit.lean` check took 30.95 s. All 541 declarations
+passed the allowlist of `propext`, `Classical.choice` and `Quot.sound`,
+including the new interval, cardinality and representative theorems.
+
+**Next.** At (11,7), a width-one rectangle starting at 5 passes the
+capacity test on an actual projected box, but both contain weight 16.
+This kernel check took 5.01 s with `lake env lean` on the following file.
+
+```lean
+import ScholzBrauer.Clift109Rectangle
+open ScholzBrauer.Clift109
+
+example :
+    ([1,14,28,44],1) ∈ projectedBoxes 11 7 ∧
+    obstructs (boxRectangleMask 11 7 ([1,14,28,44],1) 1 5) 7 22 = false ∧
+    ((subsetMask [1,14,28,44,11,7]) <<< 1).testBit 16 = true ∧
+    ((subsetMask [1,11]) <<< 5).testBit 16 = true := by
+  constructor
+  · apply List.mem_filter.mpr
+    constructor <;> decide +kernel
+  · decide +kernel
+```
+
+Combine rectangle containment in the complement with the capacity test
+for the 16-box projection. Transposition can then cover (7,11). The
+21-box case {6,14} and the two-sided role check for {6,8} are further
+Lean targets. The next exact interval slice is (3,27) and its reverse,
+with 185 common boxes per order.
+
 ## 2026-12-08 Sydney — eight empty projections exclude sixteen ordered pairs
 
 For Clift’s selected 109 graph, the formal necessary domain for a labelling

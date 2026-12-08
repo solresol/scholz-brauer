@@ -1,0 +1,189 @@
+{
+  "unordered_inputs": 123,
+  "common_boxes": 161457,
+  "replayed_exclusions": [
+    {
+      "steps": [
+        1,
+        7
+      ],
+      "counts": {
+        "dimension_lists": 1419,
+        "packing_boxes": 10667,
+        "common_boxes": 26,
+        "sink_boxes": 8,
+        "source_boxes": 0,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        5,
+        7
+      ],
+      "counts": {
+        "dimension_lists": 1409,
+        "packing_boxes": 12160,
+        "common_boxes": 146,
+        "sink_boxes": 12,
+        "source_boxes": 22,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        5,
+        18
+      ],
+      "counts": {
+        "dimension_lists": 715,
+        "packing_boxes": 7108,
+        "common_boxes": 160,
+        "sink_boxes": 8,
+        "source_boxes": 46,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        6,
+        8
+      ],
+      "counts": {
+        "dimension_lists": 2471,
+        "packing_boxes": 23401,
+        "common_boxes": 690,
+        "sink_boxes": 58,
+        "source_boxes": 290,
+        "both_boxes": 36,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        6,
+        9
+      ],
+      "counts": {
+        "dimension_lists": 631,
+        "packing_boxes": 4484,
+        "common_boxes": 115,
+        "sink_boxes": 8,
+        "source_boxes": 22,
+        "both_boxes": 4,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        6,
+        14
+      ],
+      "counts": {
+        "dimension_lists": 890,
+        "packing_boxes": 6339,
+        "common_boxes": 21,
+        "sink_boxes": 0,
+        "source_boxes": 4,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        7,
+        9
+      ],
+      "counts": {
+        "dimension_lists": 1135,
+        "packing_boxes": 9028,
+        "common_boxes": 8,
+        "sink_boxes": 0,
+        "source_boxes": 2,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        7,
+        11
+      ],
+      "counts": {
+        "dimension_lists": 921,
+        "packing_boxes": 6634,
+        "common_boxes": 16,
+        "sink_boxes": 2,
+        "source_boxes": 0,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        7,
+        18
+      ],
+      "counts": {
+        "dimension_lists": 552,
+        "packing_boxes": 5266,
+        "common_boxes": 94,
+        "sink_boxes": 0,
+        "source_boxes": 34,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        8,
+        11
+      ],
+      "counts": {
+        "dimension_lists": 925,
+        "packing_boxes": 7365,
+        "common_boxes": 8,
+        "sink_boxes": 0,
+        "source_boxes": 2,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        8,
+        18
+      ],
+      "counts": {
+        "dimension_lists": 1072,
+        "packing_boxes": 11134,
+        "common_boxes": 2,
+        "sink_boxes": 0,
+        "source_boxes": 0,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    },
+    {
+      "steps": [
+        8,
+        27
+      ],
+      "counts": {
+        "dimension_lists": 423,
+        "packing_boxes": 2824,
+        "common_boxes": 23,
+        "sink_boxes": 1,
+        "source_boxes": 0,
+        "both_boxes": 0,
+        "distinct_role_boxes": 0
+      }
+    }
+  ],
+  "retained_ordered": 222,
+  "python": "3.12.14",
+  "seconds": 10.54582499900016
+}

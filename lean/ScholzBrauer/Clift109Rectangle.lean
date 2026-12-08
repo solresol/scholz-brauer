@@ -69,12 +69,24 @@ theorem projected818_checked : projectedBoxes 8 18 = rows818 ∧ projectedBoxes 
   rw [projectedBoxes_swap 18 8, and_self]
   decide +kernel
 
-private def allRectanglesObstruct (u d : ℕ) : Bool :=
-  rows818.all fun row => row.1.all fun v => (List.range 109).all fun r =>
+def allRectanglesObstruct (u d : ℕ) (rows : List (List ℕ × ℕ)) : Bool :=
+  rows.all fun row => row.1.all fun v => (List.range 109).all fun r =>
     obstructs (boxRectangleMask u d row v r) d 22
 
 private theorem rectangles818_checked :
-    allRectanglesObstruct 8 18 = true ∧ allRectanglesObstruct 18 8 = true := by decide +kernel
+    allRectanglesObstruct 8 18 rows818 = true ∧ allRectanglesObstruct 18 8 rows818 = true := by decide +kernel
+
+theorem interval_rectangles_survive (c : GaugeCoordinates) {u d : ℕ}
+    (hu : c.u = u) (hd : c.d1 = d) (hv : 0 ≤ c.v) (hw : 0 ≤ c.w)
+    (hd2 : 0 ≤ c.d2) (hd3 : 0 ≤ c.d3) (ht : 0 ≤ c.t)
+    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
+    allRectanglesObstruct u d (projectedBoxes u d) = false := by
+  apply Bool.eq_false_iff.mpr
+  intro h
+  obtain ⟨row, hrow, hp, ht'⟩ := projectedBoxes_coverage c hu hd hv hw hd2 hd3 ht hi
+  obtain ⟨v,hv',r,hr,_,_,hok⟩ := interval_rectangle_capacity c hu hd row hp ht' hi
+  simp only [allRectanglesObstruct, List.all_eq_true] at h
+  exact Bool.noConfusion ((h row hrow v hv' r hr).symm.trans hok)
 
 /-- Both orders project onto the same two boxes, but each has its own
 rectangle and sink steps. Each of the four possible rectangle dimensions
@@ -84,16 +96,12 @@ theorem sparse818_interval_excluded (c : GaugeCoordinates) {u d : ℕ}
     (hv : 0 ≤ c.v) (hw : 0 ≤ c.w) (hd2 : 0 ≤ c.d2) (hd3 : 0 ≤ c.d3) (ht : 0 ≤ c.t) :
     coordinateWeights c ≠ (Multiset.range 109).map Int.ofNat := by
   intro hi
-  obtain ⟨row, hrow, hp, ht'⟩ := projectedBoxes_coverage c hu hd hv hw hd2 hd3 ht hi
-  obtain ⟨v,hv',r,hr,_,_,hok⟩ := interval_rectangle_capacity c hu hd row hp ht' hi
-  have hcheck : projectedBoxes u d = rows818 ∧ allRectanglesObstruct u d = true := by
-    rcases hsteps with h|h <;> cases h
-    · exact ⟨projected818_checked.1, rectangles818_checked.1⟩
-    · exact ⟨projected818_checked.2, rectangles818_checked.2⟩
-  rw [hcheck.1] at hrow
-  have hb := hcheck.2
-  simp only [allRectanglesObstruct, List.all_eq_true] at hb
-  exact Bool.noConfusion ((hb row hrow v hv' r hr).symm.trans hok)
+  have h := interval_rectangles_survive c hu hd hv hw hd2 hd3 ht hi
+  rcases hsteps with hsteps|hsteps <;> cases hsteps
+  · rw [projected818_checked.1, rectangles818_checked.1] at h
+    contradiction
+  · rw [projected818_checked.2, rectangles818_checked.2] at h
+    contradiction
 
 def rectangleStepPairs := (projectedStepPairs.erase (8,18)).erase (18,8)
 

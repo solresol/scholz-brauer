@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-11-21 UTC / 22 November (Sunday, Australia/Sydney).
+Updated 2026-12-08 UTC / 9 December (Wednesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -31,7 +31,7 @@ does not repair shared state. The earlier missing-receipt failure remains in
 the research log as historical evidence.
 
 Latest weekly handoff: [13 November literature checkpoint](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
-No new validated result changes the current reductions. The two August
+The linked handoff is stale as of 9 December. Its two August
 multi-step-optimization copies have different hypotheses and do not supply an
 unrestricted proof; the earlier counting and sigma/tau/star-chain limitations
 remain. Continue the twelve-family non-Hansen reductions without inferring a
@@ -301,18 +301,31 @@ Fin cases to remove the previous reduction bottleneck.
   `rectangle_pairs_of_budget` gives a necessary domain of 275 ordered pairs.
 - [x] Kernel-check the eight smallest empty common-box projections, beginning
   with (6,18). Projection symmetry and interval coverage exclude both orders
-  of each pair. `common_box_pairs_of_budget` leaves 259 formal candidates.
+  of each pair. This first batch left 259 formal candidates.
 - [x] Exclude (9,55) and (55,9) computationally. They have 180 common boxes
   each. None of their 1,526 exact halves contains a common translate of the
   seven exceptions. This leaves 200 computational candidates.
   See [counts](results/2026-12-08-sparse-pairs.json).
-- [ ] Certify the other eight unordered pairs ruled out by the computational
-  odd-run test, starting with (9,14) and (14,9), with 3,551 packing boxes
-  per order. For (1,5), the existing seven-round independent-set search
-  finds too few points on free dimensions [2,9,18,38] at translation 1.
-  For nonempty projections, apply the rectangle bound before classifying
-  the exceptional pair and singleton. The next computational interval slice
-  is (29,56) and (56,29), with 182 common boxes per order.
+- [x] Certify all eight remaining empty projections, including (9,14) and the
+  longer step-one runs at (1,5). Both orders of each pair are excluded.
+  The full common-box reduction leaves 243 formal candidates.
+- [x] Prove an involution preserving all 109 normalized interval weights.
+  It exchanges the two halving steps and rectangle roles. Use it to transfer
+  the (8,27) proof to (27,8) and the eight-box rectangle exclusions for
+  (7,9) and (8,11) to their reverses. `interval_pairs_of_budget` leaves
+  238 ordered pairs. `interval_representative` reduces interval classification
+  to 119 increasing representatives. Apply caps in the original roles.
+- [x] Exclude both (29,56) orders by exact interval classification. Exclude
+  both (6,8) orders because all 36 boxes admitting both rectangles require
+  the same free dimension for the two roles. The combined
+  computational necessary domain has 196 ordered pairs.
+  See the [interval counts](results/2026-12-09-sparse-pairs.json) and
+  [joint rectangle counts](results/2026-12-09-joint-rectangles.json).
+- [ ] Certify the next 16-box case {7,11}. At (11,7), enforce actual rectangle
+  containment in the box complement along with residual capacity, then use
+  transposition. The 21-box case {6,14} is also open. For {6,8}, certify both
+  rectangle roles on the same box and use their distinct dimensions. The next
+  exact interval slice has 185 common boxes per order at (3,27) and (27,3).
 - [ ] Construct the first unrestricted tiling from run parity alone. Use the
   filtered position list to kernel-check the remaining outer branches, then
   test the prescribed half and signed caps on survivors.
@@ -562,13 +575,15 @@ The normalized weight equation alone does not establish cap feasibility.
 Do not repeat orientation reconstruction or remainder normalization.
 See `results/2026-10-24-critical-families-lean.md`.
 (2) Find a classification of the interval configurations small
-enough for the kernel. The placed-pair/shared-singleton refinement leaves
-278 necessary ordered pairs in Lean, with a further common-box refinement
-to 246 and sparse-branch exclusions to 224 still computational. The prescribed sink half now has at most two
+enough for the kernel. The common-box and rectangle exclusions now
+leave 238 necessary ordered pairs in Lean, covering 119 increasing interval
+representatives. The separate exact computations leave 196 ordered pairs.
+The prescribed sink half now has at most two
 moment-compatible anchors per fixed box-role/exception/half choice; q and
 all three offsets are reconstructed exactly. Carry this into a sound finite
 interval classifier, retaining the full nineteen-weight shape and cap checks.
-Neither the 224 domain nor completeness of the 216 saved fixtures is a Lean theorem.
+Formal coverage of the 196-pair domain and completeness of the 216 saved
+fixtures remain open.
 With the box pinned at the top, the earlier search
 still has 466,380 E-candidates; the 12509 exclusion needed 263 s for 29,865
 contexts, so a direct replay is unrealistic. A short argument that

@@ -80,7 +80,7 @@ def packingBoxes (u d : ℕ) : List (List ℕ × ℕ) :=
 def packing827Boxes := packingBoxes 8 27
 
 /-- Greedily select the first point of every remaining run, and remove it and
-its successor. Seven rounds suffice for the steps 8 and 27 in 0..108.
+its successor. Stop early when no points remain.
 Sound rejection below checks the resulting independent set directly. -/
 private def alternatingPoints (d : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
@@ -126,9 +126,14 @@ private theorem hasBits_sound (k width m : ℕ) (hm : m < 2^width)
     exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih m' (hle.trans_lt hm) h.2)
       (Finset.card_lt_card hstrict))
 
+/-- At a positive step, a run in 0..108 has length at most ⌊108/d⌋ + 1.
+Each round consumes its first two points (one for a singleton). -/
+private def complementPoints (box d : ℕ) : ℕ :=
+  alternatingPoints d (108 / d / 2 + 1) ((2^109-1) ^^^ ((2^109-1) &&& box))
+
 /-- Check an independent set larger than the residual capacity in 0..108. -/
 def obstructs (box d capacity : ℕ) : Bool :=
-  let pts := alternatingPoints d 7 ((2^109-1) ^^^ ((2^109-1) &&& box))
+  let pts := complementPoints box d
   pts < 2^109 && pts &&& box == 0 && pts &&& (pts <<< d) == 0 && hasBits (capacity+1) pts
 
 def projectedBoxes (u d : ℕ) : List (List ℕ × ℕ) :=
@@ -174,7 +179,7 @@ theorem obstruction_impossible (box d capacity : ℕ) (occupied a e : Multiset �
     obstructs box d capacity = false := by
   apply Bool.eq_false_iff.mpr
   intro bad
-  let pts := alternatingPoints d 7 ((2^109-1) ^^^ ((2^109-1) &&& box))
+  let pts := complementPoints box d
   change (decide (pts < 2^109) && (pts &&& box == 0) &&
     (pts &&& (pts <<< d) == 0) && hasBits (capacity+1) pts) = true at bad
   simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at bad

@@ -573,7 +573,20 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.card_rectangleStepPairs
 #print axioms ScholzBrauer.Clift109.rectangle_pairs_of_budget
 
+#print axioms ScholzBrauer.Clift109.large_empty_projections_checked
 #print axioms ScholzBrauer.Clift109.empty_projections_checked
 #print axioms ScholzBrauer.Clift109.interval_nonempty_projections
 #print axioms ScholzBrauer.Clift109.card_commonBoxStepPairs
 #print axioms ScholzBrauer.Clift109.common_box_pairs_of_budget
+
+#print axioms ScholzBrauer.Clift109.transposeInterval_involutive
+#print axioms ScholzBrauer.Clift109.coordinateWeights_transpose
+#print axioms ScholzBrauer.Clift109.interval_rectangles_survive
+#print axioms ScholzBrauer.Clift109.eight_box_rectangles_checked
+#print axioms ScholzBrauer.Clift109.interval_avoids_eight_box_directions
+#print axioms ScholzBrauer.Clift109.sparse278_interval_excluded
+#print axioms ScholzBrauer.Clift109.card_intervalStepPairs
+#print axioms ScholzBrauer.Clift109.interval_pairs_of_budget
+#print axioms ScholzBrauer.Clift109.card_intervalStepRepresentatives
+#print axioms ScholzBrauer.Clift109.interval_representatives_increasing
+#print axioms ScholzBrauer.Clift109.interval_representative
