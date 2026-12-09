@@ -590,3 +590,17 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.card_intervalStepRepresentatives
 #print axioms ScholzBrauer.Clift109.interval_representatives_increasing
 #print axioms ScholzBrauer.Clift109.interval_representative
+
+#print axioms ScholzBrauer.Clift109.interval_rectangle_fit_capacity
+#print axioms ScholzBrauer.Clift109.interval_admits_rectangle_width
+#print axioms ScholzBrauer.Clift109.interval_avoids_contained_rectangle_directions
+#print axioms ScholzBrauer.Clift109.card_containedRectangleStepPairs
+#print axioms ScholzBrauer.Clift109.contained_rectangle_pairs_of_budget
+#print axioms ScholzBrauer.Clift109.card_containedRectangleRepresentatives
+#print axioms ScholzBrauer.Clift109.contained_rectangle_representative
+#print axioms ScholzBrauer.Clift109.coordinateRemainder_blocks
+#print axioms ScholzBrauer.Clift109.interval_remainder_blocks
+#print axioms ScholzBrauer.Clift109.blockStarts_bit
+#print axioms ScholzBrauer.Clift109.coordinateWeights_swapBoxOnly
+#print axioms ScholzBrauer.Clift109.capObstructed_impossible
+#print axioms ScholzBrauer.Clift109.interval_fixture_caps_excluded

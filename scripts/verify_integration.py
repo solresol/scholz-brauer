@@ -179,6 +179,10 @@ def main():
                                    "results/2026-10-18-clift109-box-exclusion.json"]))
     if clift109_box["minimum_doublings"] != 109 or clift109_box["cases"] != 3456:
         raise ValueError("Clift 109 certificate summary changed")
+    # Reconstruct all interval rows by disjoint blocks and independently reproduce
+    # the fitted linear bounds checked symbolically in Lean.
+    run([sys.executable, "scripts/experiment_clift109_remainder_blocks.py"])
+    run([sys.executable, "scripts/check_clift109_fixture_bounds.py"])
     # Saved chain-9 (5784689) exclusion evidence of both independent searches:
     # job-tree totals, fresh small reruns, brute-force comparison and replayed
     # chain-9 jobs; the full searches are separate research runs.

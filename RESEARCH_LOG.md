@@ -1,5 +1,158 @@
 # Research log
 
+## 2026-12-10 Sydney — rectangle containment, remainder blocks and cap bounds
+
+The Lean interval exclusion now covers **{7,11}, {6,14}, {1,7} and
+{7,18} in both orders**. The budget theorem leaves **230 ordered steps**
+and the transposition theorem leaves **115 increasing interval cases**.
+The new cap theorem excludes an original budget-108 labelling whenever its
+minimum coordinates belong to the 216 saved tuples, in either assignment
+of the two box-only roles. The missing step in the selected-109 proof is
+kernel-checked coverage of this list. The minimum of 109 doublings for
+this graph remains an exact computational result.
+
+**Why containment matters.** The earlier width-one rectangle starting at
+5 in the (11,7) branch meets its box at 16. In an actual interval, nodup
+of the 109 weights makes the two support masks disjoint, and the largest
+rectangle point is at most 108. Lean checks these properties together
+with the existing residual capacity of nineteen pairs and three exceptions.
+Every actual free role and every start in 0..108 is covered. The
+projection and contained-rectangle tests give these four exclusions.
+
+| Sink rectangle side, halving step | Packing boxes | Common boxes | Common boxes admitting a contained rectangle with residual capacity |
+|---|---:|---:|---:|
+| 11, 7 | 6,634 | 16 | 0 |
+| 6, 14 | 6,339 | 21 | 0 |
+| 7, 1 | 10,667 | 26 | 0 |
+| 7, 18 | 5,266 | 94 | 0 |
+
+The packing counts come from the [common-box enumeration](results/2026-11-13-common-box.json).
+The kernel verifies each complete list of surviving free-dimension/offset
+pairs and tests its rectangle roles. Transposition transfers the four
+interval exclusions to their reverses. The ordered cap theorem uses the
+original selected steps, endpoint and sum of caps.
+
+**A smaller interval search.** In the normalized coordinates let
+SS(D) denote all subset sums of D with multiplicity. The 45 weights
+outside the 64-point box split into eight translated subset-sum blocks.
+
+| Start | Dimensions | Points |
+|---|---|---:|
+| A1 | u, v, d1, d2 | 16 |
+| A1+q | u, v, d1 | 8 |
+| A2 | u, d1, d2 | 8 |
+| A1+p | u, v | 4 |
+| A2+p | u | 2 |
+| A3 | d1, d2 | 4 |
+| A3+q | d1 | 2 |
+| A3+p | none | 1 |
+
+Lean proves the multiset identity and disjointness in an interval. It also
+proves that swapping w and d3 preserves the entire weight multiset. For
+a mask M, intersecting M with M shifted right by s retains starts with
+both endpoints present. Repeating this for the dimensions gives exactly
+the starts of translates of SS(D). The experiment places the 16 and
+two disjoint 8s first. This determines A1, A2 and q. Of the remaining
+13 points, a rectangle start determines p, and the other rectangle start
+determines A3. The final pair and singleton must exhaust the residual
+set. Negative p and q are allowed.
+
+The [block replay](scripts/experiment_clift109_remainder_blocks.py)
+starts with all 31,048 sorted dissociated six-dimension lists of sum at
+most 108 and all 263,256 translations in 0..108. It tests both ordered
+halving steps against the seven-odd-run bounds, then all 12 assignments
+of v and d2 among the four free dimensions. The two unassigned dimensions
+enter the interval only through the box and are stored as w < d3. The
+search starts from the dimension bounds alone and reads the fixtures
+only to compare the final list. The original 109-weight equation passed
+for every output. All twelve coordinates of all 216 rows matched the
+October independent searches and the new Lean literals.
+
+| Ordered steps | Solutions with w < d3 |
+|---|---:|
+| (1,51) | 72 |
+| (51,1) | 72 |
+| (1,58) | 36 |
+| (58,1) | 36 |
+
+At (6,8), 690 common boxes admit 2,330 role assignments with a 16-point
+block. For 1,750 assignments both 8s fit outside the same 16, but none
+admits disjoint 8s. This supplies a short finite target for the next
+kernel check. The [complete run](results/2026-12-10-remainder-blocks.json)
+took 28.58 seconds with `timeout 300 python3 scripts/experiment_clift109_remainder_blocks.py`.
+A separate full run reproduced the stage counts and all solutions in
+27.04 seconds. Direct set tests also agreed with the bit starts on all
+256 subsets of 0..7 and all 64 choices of at most three distinct steps
+from 1..7 (16,384 comparisons). Python 3.12.14, standard library and repository modules,
+exact integers, no random seed.
+
+The [185-box slice](results/2026-12-10-sparse-pairs.json) independently
+checked both (3,27) orders over 3,366 packing boxes and 80,784 role inputs
+per order. The 420 and 120 exact halves, respectively, admitted zero
+seven-weight translates. The earlier incremental computational domain
+therefore moves from 196 to **194**. The full block search recovers the
+four actual interval directions directly. Run
+`timeout 300 python3 scripts/experiment_clift109_sparse_pairs.py --min-boxes 185 --max-boxes 185 --count-translates`
+(19.06 seconds, repeat 18.55 seconds). Further pair-by-pair Python
+interval scans are superseded by the full replay.
+
+**Cap exclusion conditional on interval coverage.** A signed edge
+functional gives a lower bound on the cap sum if its coefficients
+balance at every interior vertex and its positive coefficients at each
+tail sum to at most one. The first condition cancels the potential,
+and the second bounds the positive terms by the cap at that tail.
+Nonnegative edge labels bound the remaining terms. From the 3,456 saved
+graph cases the existing min-cost solver yields 527 distinct optimal
+coefficient vectors. Greedily choosing a vector covering the most
+remaining cases at threshold 109 gives 46 forms in the twelve signed
+coordinates. Run `timeout 120 python3 scripts/check_clift109_fixture_bounds.py`
+(2.74 seconds, same Python and no seed). This verifies balance, capacity,
+and equality of the dual and saved optimum for every case, then compares
+the 46 formulas with the Lean table.
+
+Lean proves each form is at most the sum of caps under the graph's
+nonnegativity and edge upper bounds. Sorting the two inputs of
+each equal-parent step at 2, 4 and 8 preserves those inequalities and
+all twelve minimum coordinates. The remaining three signs are checked
+in all eight combinations for each listed tuple and for its w/d3 swap.
+This covers all 64 original orientations. The theorem
+`interval_fixture_caps_excluded` applies to arbitrary original natural
+labels and caps with one of those minimum readouts. The list's interval
+coverage and the computation that originally found the forms are separate
+from the kernel proof of these inequalities.
+
+**Sources and checkout.** The clean local branch advanced by verified
+fast-forward to [54831a7](https://github.com/solresol/scholz-brauer/tree/54831a78b3cdd22b94196a9067b1e36a33f85fb7).
+On 9 December UTC / 10 December Sydney the undated
+[Clift page](https://www.additionchains.com/ScholzBrauer.html) and
+[selected graph diagram](https://www.additionchains.com/LargeNonHansen.png)
+matched both SHA-256 values in the [source record](data/2026-10-08-clift109-source.json).
+The eleven parent pairs match `selectedSteps`, including 8=4+4. The
+[13 November literature handoff](results/2026-11-06-literature-review.md#13-november-2026-checkpoint)
+is stale. This work uses the selected graph and the repository reductions.
+
+**Verification.** The published startup gate passed. The guarded runs
+used the installed Lean 4.27.0 and mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900` with two threads.
+From `lean/`, the sequential `lake build ScholzBrauer.Clift109RectangleContainment`
+and `lake build ScholzBrauer.Clift109EmptyProjections` targets checked
+the rectangle theorem (104 s), its four projections (271 s) and the new
+domain (286 s). The remainder-block and fixture-cap modules took 3 s
+and 40 s respectively. The full `lake build` passed all 1,203 jobs
+in 6.15 s with the compiled modules in place.
+Running `python3 scripts/verify_integration.py --output /tmp/sb10-integration.json`
+passed all 32 commands in 284.81 s, including the independent block replay,
+the 3,456 graph certificates and the 46 cap forms. The transitive
+`lake env lean Audit.lean` check took 31.60 s. All 554 declarations
+passed the allowlist of `propext`, `Classical.choice` and `Quot.sound`,
+including the new interval and cap theorems.
+
+**Next.** Use disjointness of the three large blocks to certify {6,8}.
+Then prove coverage of the 216 tuples up to the two box-only roles across
+the remaining interval representatives. That coverage would discharge
+the membership hypothesis of `interval_fixture_caps_excluded` for the
+original selected graph.
+
 ## 2026-12-09 Sydney — interval transposition and the remaining empty projections
 
 For Clift’s selected 109 graph, the Lean necessary domain for a labelling

@@ -264,7 +264,7 @@ def budget108(L):
     return gauge(L, g), None, path
 
 
-def min_cost(L, fixed=None):
+def min_cost(L, fixed=None, *, include_edge_coefficients=False):
     """Exact minimum cap sum over all nonnegative gauges with g fixed on `fixed`.
 
     Primal: minimise sum_u (top_u - g_u) subject to g_tail - g_head <= s0 and
@@ -272,8 +272,12 @@ def min_cost(L, fixed=None):
     the free g nodes and Z and unit demands at the top nodes; fixed g nodes are
     merged into Z with adjusted arc costs. Successive shortest paths give the
     flow; residual potentials give a primal labelling with the same value.
+    With no fixed gauges, the optional signed edge coefficients give a linear
+    lower bound on the cap sum of every endpoint-fixed gauge of L.
     """
     fixed = dict(fixed or {})
+    if fixed and include_edge_coefficients:
+        raise ValueError('unrestricted edge bounds require free interior gauges')
     fixed_val = {'Z': 0}
     for v, val in fixed.items():
         fixed_val[v] = val
@@ -292,20 +296,24 @@ def min_cost(L, fixed=None):
 
     def arc(a, b, cap, cost):
         ia, ib = idx[a], idx[b]
-        graph[ia].append([ib, cap, cost, len(graph[ib])])
+        forward = [ib, cap, cost, len(graph[ib])]
+        graph[ia].append(forward)
         graph[ib].append([ia, 0, -cost, len(graph[ia]) - 1])
+        return forward
 
     big = 10 ** 9
     shifted = [(gn(PAR[v][k]), gn(v), L[v][k] + off(v) - off(PAR[v][k]), None)
                for v, k in EDGES]
     if bellman_ford(shifted, ['Z'] + free)[1] is not None:
         return None  # the fixed gauges force a negative shift
+    edge_arcs = []
     for v, k in EDGES:
         t, s0 = PAR[v][k], L[v][k]
         # x_t - x_v <= s0 with fixed parts moved into the constant
-        arc(gn(t), gn(v), big, s0 + off(v) - off(t))
+        lower = arc(gn(t), gn(v), big, s0 + off(v) - off(t))
         # x_v - P_t <= -s0
-        arc(gn(v), ('P', t), big, -s0 - off(v))
+        upper = arc(gn(v), ('P', t), big, -s0 - off(v))
+        edge_arcs.append((lower, upper))
     arc('S', 'Z', 1 + len(fixed), 0)
     for v in free:
         arc('S', v, 1, 0)
@@ -355,6 +363,10 @@ def min_cost(L, fixed=None):
     require(all(s >= 0 for pr in M.values() for s in pr), 'negative optimal shift')
     value = constant - total
     require(cost_of(M) == value, 'primal and dual values differ')
+    if include_edge_coefficients:
+        # Both initial capacities are big. The difference of residual capacities
+        # is upper flow minus lower flow, the coefficient of this edge shift.
+        return value, M, tuple(lower[1] - upper[1] for lower, upper in edge_arcs)
     return value, M
 
 

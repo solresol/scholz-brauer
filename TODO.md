@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-08 UTC / 9 December (Wednesday, Australia/Sydney).
+Updated 2026-12-09 UTC / 10 December (Thursday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -31,7 +31,7 @@ does not repair shared state. The earlier missing-receipt failure remains in
 the research log as historical evidence.
 
 Latest weekly handoff: [13 November literature checkpoint](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
-The linked handoff is stale as of 9 December. Its two August
+The linked handoff is stale as of 10 December. Its two August
 multi-step-optimization copies have different hypotheses and do not supply an
 unrestricted proof; the earlier counting and sigma/tau/star-chain limitations
 remain. Continue the twelve-family non-Hansen reductions without inferring a
@@ -321,14 +321,27 @@ Fin cases to remove the previous reduction bottleneck.
   computational necessary domain has 196 ordered pairs.
   See the [interval counts](results/2026-12-09-sparse-pairs.json) and
   [joint rectangle counts](results/2026-12-09-joint-rectangles.json).
-- [ ] Certify the next 16-box case {7,11}. At (11,7), enforce actual rectangle
-  containment in the box complement along with residual capacity, then use
-  transposition. The 21-box case {6,14} is also open. For {6,8}, certify both
-  rectangle roles on the same box and use their distinct dimensions. The next
-  exact interval slice has 185 common boxes per order at (3,27) and (27,3).
-- [ ] Construct the first unrestricted tiling from run parity alone. Use the
-  filtered position list to kernel-check the remaining outer branches, then
-  test the prescribed half and signed caps on survivors.
+- [x] Kernel-check containment and residual capacity for the actual sink
+  rectangle. Exclude both orders of {7,11}, {6,14}, {1,7} and {7,18},
+  leaving 230 ordered pairs and 115 increasing interval representatives.
+- [x] Check the exact 185-box slice in both (3,27) orders, leaving 194
+  pairs in the incremental computational filter. A separate full search
+  places the 16-point block and both 8-point blocks first. It recovers all
+  216 interval tuples with w < d3 from the dimension bounds and finds four
+  ordered step directions. This supersedes further pair-by-pair Python scans.
+  See the [complete replay](results/2026-12-10-remainder-blocks.json) and
+  [185-box slice](results/2026-12-10-sparse-pairs.json).
+- [x] Prove the eight-block multiset decomposition and the bit-mask
+  criterion for all starts of a translated subset-sum block.
+- [x] Exclude a natural cap budget of 108 in Lean for every one of the 216
+  listed tuples under either assignment of w and d3. Sorting the parallel
+  inputs keeps their common caps and minimum readout. The remaining eight
+  sign choices are covered by 46 symbolic inequalities.
+- [ ] Prove that every budget-108 interval reaches one of the listed tuples
+  or its w/d3 swap. First certify the disjoint 16+8+8 placement test on the
+  690 common boxes at {6,8}. On the surviving directions, recover q and
+  A2 from the two 8s, then p and A3 from the last 13 points. Compose
+  coverage with `interval_fixture_caps_excluded` in the original graph roles.
 - [x] Kernel-check reconstruction of the prescribed sink half: its first
   moment recovers q from the actual exception positions and A3, with a
   necessary anchor residue modulo 5. Prove that first and second moments
@@ -370,32 +383,13 @@ Fin cases to remove the previous reduction bottleneck.
   sets; the count and 263,256 translations remain computational. This proves
   input coverage, without classifying the outer interval/cap outputs. See
   [17 November result](results/2026-11-17-outer-boxes.md).
-- [ ] Combine the kernel-checked 277-pair necessary domain, computational
-  204-pair interval refinement and actual
-  exceptional positions with box dissociation, both odd-run restrictions,
-  twelve critical families and 64 orientations to finish interval/cap
-  classification. Neither feasibility nor min(u,d1)=1 follows from these
-  necessary restrictions. Keep the top-pinned box branch separate from the
-  branch missing 8, which visits 5,7,15. See
-  [2 November result](results/2026-11-02-residues-lean.md) and the current
-  [alternating reduction](results/2026-11-10-alternating-domain.md). The two
-  directional halves in the alternating test need not be compatible with a common
-  box or the other coordinates. Even a common box and the actual exceptions
-  of one coordinate tuple permit unrelated halves: retain the prescribed
-  `sourceHalf c` and `sinkHalf c`, alongside critical-path/cap constraints.
-  The proved `sinkIntervalAnchors` classifier now checks the full prescribed
-  shape and has an exact fixed-input iff with at most two anchors.
-  `sinkPositionChoices` now covers ALL actual positions at each fixed box;
-  one complete ordered box-role subclass is also cap-excluded. The exact
-  `dissociatedDimensions`/`outerPairRolesAt` domain now has proved OUTER input
-  coverage. Kernel-check its remaining pruned branches and interval-classifier
-  outputs, then apply oriented critical/cap constraints. The 48 saved box-role
-  inputs do not certify the outputs on this full domain. Saved exact odd-run
-  counts imply 7,749,936 ordered role inputs before interval classification,
-  or 984,480 in the top-pinned branch; these counts remain computational.
-  Saturated-residue pruning is inactive
-  when fewer than seven odd residues occur. The 32 common-box removals remain
-  computational if used.
+- [ ] Complete the interval output classification on the proved outer domain.
+  The 230 ordered steps, both odd-run tests, signed fingerprints and twelve
+  critical families remain available. The block decomposition and
+  `blockStarts_bit` support a direct search preserving all 45 weights.
+  The existing sink-position/half classifier is a second route for any
+  surviving branch. Apply the checked fixture cap theorem once its membership
+  hypothesis is established. See the [block counts](results/2026-12-10-remainder-blocks.json).
 
 - [x] Recheck and validate Clift's `[1,2,4,8,9,13,16,29]`, including unique
   parent pairs and exclusion of every Hansen marking (also kernel checked).
@@ -574,25 +568,13 @@ identification with the Python experiment's particular gauge is not asserted.
 The normalized weight equation alone does not establish cap feasibility.
 Do not repeat orientation reconstruction or remainder normalization.
 See `results/2026-10-24-critical-families-lean.md`.
-(2) Find a classification of the interval configurations small
-enough for the kernel. The common-box and rectangle exclusions now
-leave 238 necessary ordered pairs in Lean, covering 119 increasing interval
-representatives. The separate exact computations leave 196 ordered pairs.
-The prescribed sink half now has at most two
-moment-compatible anchors per fixed box-role/exception/half choice; q and
-all three offsets are reconstructed exactly. Carry this into a sound finite
-interval classifier, retaining the full nineteen-weight shape and cap checks.
-Formal coverage of the 196-pair domain and completeness of the 216 saved
-fixtures remain open.
-With the box pinned at the top, the earlier search
-still has 466,380 E-candidates; the 12509 exclusion needed 263 s for 29,865
-contexts, so a direct replay is unrealistic. A short argument that
-min(u,d1)=1 would be a natural next lemma, but remains unproved. Both exact
-halving reductions and the at-most-seven-odd-runs pruning now have Lean proofs,
-including parity of the odd-run counts. Use these together with the critical
-families to obtain a stronger interval restriction before attempting the
-remaining enumeration. Do not rerun halving correctness, odd-run counting or
-simply replay the large candidate space.
+(2) Prove complete interval coverage of the 216 tuples up to their two
+box-only roles. There are 115 increasing interval representatives after the
+latest Lean exclusions. The full 16+8+8 search independently reproduces the
+four actual ordered step directions and all 216 tuples computationally.
+Use the exact multiset factorization, translated block starts and the
+remaining thirteen weights to make the search kernel-checkable. The cap
+exclusion for all listed rows and both box-only role assignments is proved.
 (3) Apply the box/halving method
 to other non-Hansen parent graphs. Do not repeat the completed enumeration
 or raise unrestricted solver timeouts.

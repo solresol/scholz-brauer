@@ -1,0 +1,80 @@
+{
+  "sorted_dimension_lists": 31048,
+  "translated_boxes": 263256,
+  "stages": {
+    "common_boxes": {
+      "total": 403272,
+      "ordered_directions": 476
+    },
+    "roles_with_16": {
+      "total": 1895452,
+      "ordered_directions": 466
+    },
+    "roles_with_both_octets": {
+      "total": 1282640,
+      "ordered_directions": 436
+    },
+    "roles_with_disjoint_octets": {
+      "total": 706992,
+      "ordered_directions": 306
+    },
+    "solutions": {
+      "total": 216,
+      "ordered_directions": 4
+    }
+  },
+  "roadmap_cases": {
+    "(7, 11)": {
+      "common_boxes": 16,
+      "roles_with_16": 8,
+      "roles_with_both_octets": 0,
+      "roles_with_disjoint_octets": 0
+    },
+    "(6, 14)": {
+      "common_boxes": 21,
+      "roles_with_16": 46,
+      "roles_with_both_octets": 22,
+      "roles_with_disjoint_octets": 0
+    },
+    "(6, 8)": {
+      "common_boxes": 690,
+      "roles_with_16": 2330,
+      "roles_with_both_octets": 1750,
+      "roles_with_disjoint_octets": 0
+    }
+  },
+  "ordered_solution_counts": [
+    {
+      "steps": [
+        1,
+        51
+      ],
+      "count": 72
+    },
+    {
+      "steps": [
+        1,
+        58
+      ],
+      "count": 36
+    },
+    {
+      "steps": [
+        51,
+        1
+      ],
+      "count": 72
+    },
+    {
+      "steps": [
+        58,
+        1
+      ],
+      "count": 36
+    }
+  ],
+  "matched_coordinates": 216,
+  "reference_sha256": "dca9a0be146137c95e6f251cdfd8f44abaf84364b4d026d2af0a628f8f875241",
+  "python": "3.12.14",
+  "seconds": 28.577491673000168
+}

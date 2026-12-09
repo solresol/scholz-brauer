@@ -1,4 +1,5 @@
 import ScholzBrauer.Clift109RectangleCases
+import ScholzBrauer.Clift109RectangleContainment
 import ScholzBrauer.Clift109ProjectionBlocks
 
 namespace ScholzBrauer.Clift109
@@ -98,13 +99,55 @@ theorem card_intervalStepRepresentatives : intervalStepRepresentatives.card = 11
 theorem interval_representatives_increasing :
     ∀ p ∈ intervalStepRepresentatives, p.1 < p.2 := by decide +kernel
 
-theorem interval_representative (c : GaugeCoordinates) (hp : (c.u,c.d1) ∈ intervalStepPairs) :
-    ∃ b ∈ [c, transposeInterval c], (b.u,b.d1) ∈ intervalStepRepresentatives ∧
+private theorem representative_in_image (c : GaugeCoordinates) {pairs : Finset (ℤ × ℤ)}
+    (hp : (c.u,c.d1) ∈ pairs) :
+    ∃ b ∈ [c, transposeInterval c], (b.u,b.d1) ∈ pairs.image (fun p => (min p.1 p.2, max p.1 p.2)) ∧
       coordinateWeights b = coordinateWeights c := by
   have hm := Finset.mem_image_of_mem (fun p : ℤ × ℤ => (min p.1 p.2, max p.1 p.2)) hp
   rcases le_total c.u c.d1 with h|h
   · exact ⟨c, by simp, by simpa only [min_eq_left h, max_eq_right h] using hm, rfl⟩
   · exact ⟨transposeInterval c, by simp, by simpa only [min_eq_right h, max_eq_left h] using hm,
       coordinateWeights_transpose c⟩
+
+theorem interval_representative (c : GaugeCoordinates) (hp : (c.u,c.d1) ∈ intervalStepPairs) :
+    ∃ b ∈ [c, transposeInterval c], (b.u,b.d1) ∈ intervalStepRepresentatives ∧
+      coordinateWeights b = coordinateWeights c := representative_in_image c hp
+
+/-- Necessary ordered steps after testing that a contained rectangle leaves
+room for the prescribed nineteen pairs. -/
+def containedRectangleStepPairs : Finset (ℤ × ℤ) :=
+  intervalStepPairs.filter fun p =>
+    (p.1.toNat,p.2.toNat) ∉ containedRectangleDirections ∧
+    (p.2.toNat,p.1.toNat) ∉ containedRectangleDirections
+
+theorem card_containedRectangleStepPairs : containedRectangleStepPairs.card = 230 := by decide +kernel
+
+theorem contained_rectangle_pairs_of_budget (B a b cap : ℕ → ℕ) (h1 : B 1 = 1)
+    (hsteps : ∀ s ∈ selectedSteps,
+      B s.1 * 2 ^ a (s.1 + s.2) + B s.2 * 2 ^ b (s.1 + s.2) = B (s.1 + s.2))
+    (hcap : ∀ s ∈ selectedSteps, a (s.1 + s.2) ≤ cap s.1 ∧ b (s.1 + s.2) ≤ cap s.2)
+    (h109 : B 109 = 2 ^ 109 - 1)
+    (hbudget : cap 1 + cap 2 + cap 4 + cap 5 + cap 7 + cap 8 + cap 15 +
+      cap 23 + cap 28 + cap 51 + cap 58 ≤ 108) :
+    let c := minimumCoordinates (fun i => a i) (fun i => b i)
+    (c.u,c.d1) ∈ containedRectangleStepPairs := by
+  intro c
+  refine Finset.mem_filter.mpr ⟨interval_pairs_of_budget B a b cap h1 hsteps hcap h109 hbudget, ?_⟩
+  apply interval_avoids_contained_rectangle_directions c
+    (Int.toNat_of_nonneg (abs_nonneg _)).symm (Int.toNat_of_nonneg (abs_nonneg _)).symm
+    (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) _
+    (normalized_interval_of_budget B a b cap h1 hsteps hcap h109 hbudget)
+  dsimp [c, minimumCoordinates]
+  positivity
+
+def containedRectangleRepresentatives :=
+  containedRectangleStepPairs.image (fun p => (min p.1 p.2, max p.1 p.2))
+
+theorem card_containedRectangleRepresentatives : containedRectangleRepresentatives.card = 115 := by
+  decide +kernel
+
+theorem contained_rectangle_representative (c : GaugeCoordinates) (hp : (c.u,c.d1) ∈ containedRectangleStepPairs) :
+    ∃ b ∈ [c, transposeInterval c], (b.u,b.d1) ∈ containedRectangleRepresentatives ∧
+      coordinateWeights b = coordinateWeights c := representative_in_image c hp
 
 end ScholzBrauer.Clift109

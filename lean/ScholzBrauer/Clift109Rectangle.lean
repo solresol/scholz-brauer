@@ -7,15 +7,20 @@ weights at the actual rectangle start. -/
 def boxRectangleMask (u d : ℕ) (row : List ℕ × ℕ) (v r : ℕ) : ℕ :=
   (subsetMask (row.1 ++ [u,d]) <<< row.2) ||| (subsetMask [v,u] <<< r)
 
-/-- After the four rectangle weights are accounted for, the remaining
-weights consist of nineteen translated pairs, one exceptional pair and a
-singleton. Hence at most 22 can be independent at the sink step. -/
-theorem interval_rectangle_capacity (c : GaugeCoordinates) {u d : ℕ}
+/-- A rectangle fits precisely when its largest point is in the interval and
+its four positions avoid the translated box. -/
+def rectangleFits (u d : ℕ) (row : List ℕ × ℕ) (v r : ℕ) : Bool :=
+  r + u + v < 109 &&
+    (subsetMask (row.1 ++ [u,d]) <<< row.2) &&& (subsetMask [v,u] <<< r) == 0
+
+/-- The actual rectangle lies in the interval and avoids the box by nodup.
+Removing both leaves nineteen pairs and three exceptions. -/
+theorem interval_rectangle_fit_capacity (c : GaugeCoordinates) {u d : ℕ}
     (hu : c.u = u) (hd : c.d1 = d) (row : List ℕ × ℕ)
     (hp : [c.d3,c.d2,c.w,c.v].Perm (row.1.map Int.ofNat)) (ht : c.t = (row.2 : ℤ))
     (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
     ∃ v ∈ row.1, ∃ r ∈ List.range 109, c.v = (v : ℤ) ∧ c.A1+c.p = (r : ℤ) ∧
-      obstructs (boxRectangleMask u d row v r) d 22 = false := by
+      rectangleFits u d row v r = true ∧ obstructs (boxRectangleMask u d row v r) d 22 = false := by
   obtain ⟨v, hv, hvc⟩ := List.mem_map.mp (hp.mem_iff.mp (show c.v ∈ [c.d3,c.d2,c.w,c.v] by simp))
   let rect := sinkRectangle c (c.A1+c.p)
   let e := sinkPair c (c.A2+c.p) + {c.A3+c.p}
@@ -37,13 +42,45 @@ theorem interval_rectangle_capacity (c : GaugeCoordinates) {u d : ℕ}
     simp only [rect, sinkRectangle, ← hrc, hu, ← hvc, List.map_cons, List.map_nil, zSS]
     rw [← zbranch_shift, ← zbranch_shift]
     simp [zshift]
-  apply obstruction_impossible _ _ _ (coordinateBox c + rect) (sinkHalf c) e _ _ hpart
-  · intro i hi'
-    rw [boxRectangleMask, Nat.testBit_or, Bool.or_eq_true]
-    rcases Multiset.mem_add.mp hi' with h | h
-    · exact .inl ((translatedMask_bit _ _ _).mpr (hbox ▸ h))
-    · exact .inr ((translatedMask_bit _ _ _).mpr (hrect ▸ h))
-  · simp [e, card_sinkHalf, sinkPair, zbranch, zshift]
+  constructor
+  · have hnd := (Multiset.nodup_range 109).map Int.ofNat_injective
+    rw [← hpart] at hnd
+    have hdis := (Multiset.nodup_add.mp (Multiset.nodup_add.mp hnd).1).2.2
+    have hmax : ((r + u + v : ℕ) : ℤ) ∈ rect := by
+      simp [rect, sinkRectangle, zbranch, zshift, hu, ← hvc, ← hrc]
+    have hin : ((r + u + v : ℕ) : ℤ) ∈ (Multiset.range 109).map Int.ofNat := by
+      rw [← hpart]
+      exact Multiset.mem_add.mpr (.inl (Multiset.mem_add.mpr (.inr hmax)))
+    obtain ⟨j,hj,he⟩ := Multiset.mem_map.mp hin
+    have hlt : r + u + v < 109 := Int.ofNat_inj.mp he ▸ Multiset.mem_range.mp hj
+    simp only [rectangleFits, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+    refine ⟨hlt, Nat.eq_of_testBit_eq fun i => ?_⟩
+    rw [Nat.zero_testBit]
+    apply Bool.eq_false_iff.mpr
+    intro h
+    simp only [Nat.testBit_and, Bool.and_eq_true] at h
+    obtain ⟨hb,hr'⟩ := h
+    apply Multiset.disjoint_left.mp hdis (hbox ▸ (translatedMask_bit _ _ _).mp hb)
+    exact hrect ▸ (translatedMask_bit _ _ _).mp hr'
+  · apply obstruction_impossible _ _ _ (coordinateBox c + rect) (sinkHalf c) e _ _ hpart
+    · intro i hi'
+      rw [boxRectangleMask, Nat.testBit_or, Bool.or_eq_true]
+      rcases Multiset.mem_add.mp hi' with h | h
+      · exact .inl ((translatedMask_bit _ _ _).mpr (hbox ▸ h))
+      · exact .inr ((translatedMask_bit _ _ _).mpr (hrect ▸ h))
+    · simp [e, card_sinkHalf, sinkPair, zbranch, zshift]
+
+/-- After the four rectangle weights are accounted for, the remaining
+weights consist of nineteen translated pairs, one exceptional pair and a
+singleton. Hence at most 22 can be independent at the sink step. -/
+theorem interval_rectangle_capacity (c : GaugeCoordinates) {u d : ℕ}
+    (hu : c.u = u) (hd : c.d1 = d) (row : List ℕ × ℕ)
+    (hp : [c.d3,c.d2,c.w,c.v].Perm (row.1.map Int.ofNat)) (ht : c.t = (row.2 : ℤ))
+    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
+    ∃ v ∈ row.1, ∃ r ∈ List.range 109, c.v = (v : ℤ) ∧ c.A1+c.p = (r : ℤ) ∧
+      obstructs (boxRectangleMask u d row v r) d 22 = false := by
+  obtain ⟨v,hv,r,hr,hv',hr',_,hc⟩ := interval_rectangle_fit_capacity c hu hd row hp ht hi
+  exact ⟨v,hv,r,hr,hv',hr',hc⟩
 
 /-- Swapping the two fixed steps preserves the sorted boxes and both
 independent-set tests. Rectangle tests still depend on the ordered steps. -/

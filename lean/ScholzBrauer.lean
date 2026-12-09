@@ -48,3 +48,5 @@ import ScholzBrauer.Clift109Isolated
 import ScholzBrauer.Clift109Exclude827
 import ScholzBrauer.Clift109Rectangle
 import ScholzBrauer.Clift109EmptyProjections
+import ScholzBrauer.Clift109RemainderBlocks
+import ScholzBrauer.Clift109FixtureCaps
