@@ -1,0 +1,23 @@
+{
+  "common_boxes": 690,
+  "stages": {
+    "eight_tiles": {
+      "boxes": 557,
+      "packings": 11344
+    },
+    "rectangle": {
+      "boxes": 516,
+      "packings": 5400
+    },
+    "one_pair": {
+      "boxes": 516,
+      "packings": 4834
+    },
+    "both_pairs": {
+      "boxes": 0,
+      "packings": 0
+    }
+  },
+  "python": "3.12.14",
+  "seconds": 4.594279901999997
+}

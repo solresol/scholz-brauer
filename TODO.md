@@ -339,7 +339,10 @@ Fin cases to remove the previous reduction bottleneck.
   sign choices are covered by 46 symbolic inequalities.
 - [ ] Prove that every budget-108 interval reaches one of the listed tuples
   or its w/d3 swap. First certify the disjoint 16+8+8 placement test on the
-  690 common boxes at {6,8}. On the surviving directions, recover q and
+  690 common boxes at {6,8}. The [shared-tile replay](results/2026-12-11-shared-tiles.json)
+  finds 516 boxes admitting a rectangle and one axis pair among eight disjoint
+  tile starts; the pair along the other axis is essential in this relaxation.
+  On the surviving directions, recover q and
   A2 from the two 8s, then p and A3 from the last 13 points. Compose
   coverage with `interval_fixture_caps_excluded` in the original graph roles.
 - [x] Kernel-check reconstruction of the prescribed sink half: its first

@@ -1,5 +1,49 @@
 # Research log
 
+## 2026-12-11 Sydney — how much of the {6,8} block shape is necessary?
+
+The disjoint 16+8+8 coverage obligation admits a smaller geometric description.
+At {6,8} each large block is a union of translates of the common tile
+{0,6,8,14}. Among the eight tile starts, the 16 needs a translated rectangle
+with dimensions v,d2. The two octets need a v-pair and a d2-pair disjoint from
+that rectangle and from each other. This follows by expanding the subset sums
+in [the block identity](lean/ScholzBrauer/Clift109RemainderBlocks.lean).
+Exchanging the free roles exchanges the axes and the two pairs, so checking
+all six unordered pairs from the four free dimensions covers all twelve role
+assignments for this test.
+
+The [exact replay](results/2026-12-11-shared-tiles.json) resolves whether
+tile cardinality, or even the rectangle plus one pair, suffices to reject
+the 690 common boxes. Eight disjoint tiles fit in 557 boxes, in 11,344
+packings. A free-role rectangle fits among their starts in 516 boxes (5,400
+packings). Requiring an additional disjoint pair along either rectangle axis
+still admits all 516 boxes (4,834 packings). Requiring both pairs along their
+respective axes admits zero. Counts of packings distinguish different sets
+of eight starts within a box, and count each such set once per stage across
+all choices of axes. Thus the final pair condition matters even when the
+other 32-point containment constraints are retained in this relaxation.
+
+Reproduction from the repository root:
+`timeout 90 python3 scripts/experiment_clift109_shared_tiles.py`. Python
+3.12.14, standard library and the repository's existing mask, dimension and
+block helpers, 4.59 s, deterministic with no seed. Inputs are all six sorted
+positive dissociated dimensions of sum at most 108 containing 6 and 8, all
+translations from zero through 108 minus that sum, and at most seven odd runs
+in each direction. A conflict edge means two explicitly shifted tile masks
+intersect. Increasing-start recursion enumerates disjoint eight-subsets.
+A second enumeration used descending starts, explicit point-set intersections,
+and all three partitions of four remaining starts into pairs. All four box
+and packing counts matched. The independent direct 16+8+8 replay on current main also reports zero for
+this slice. Both computations concern interval geometry only.
+
+Sources accessed 11 December Sydney at
+[project revision cf62811](https://github.com/solresol/scholz-brauer/tree/cf62811057670bf51ebd68ae417755de2933b686).
+The 13 November literature handoff remains stale. This test uses only project
+definitions and derives its input from dimension bounds. It uses no external
+chain data. The next formal obligation remains soundness and kernel evaluation
+of the disjoint block test on the 690 boxes. Formal counts remain 230 ordered
+pairs and 115 increasing representatives.
+
 ## 2026-12-10 Sydney — rectangle containment, remainder blocks and cap bounds
 
 The Lean interval exclusion now covers **{7,11}, {6,14}, {1,7} and
