@@ -1,5 +1,37 @@
 # Research log
 
+## 2026-12-11 UTC — can octet capacity replace disjoint placement at {6,8}?
+
+No. Fix a legal 16-point block. For each octet shape, take the union of
+all its legal translates in the remaining points and their intersection
+(the points forced by that shape). Two disjoint octets require at least
+16 points in the combined union, and the two forced sets must be disjoint.
+The [bounded exact replay](results/2026-12-11-octet-capacity.json) finds
+1,019 core placements satisfying both tests, although every pair of actual
+octet translates overlaps. Thus these two necessary statistics cannot
+replace the disjoint-placement check in the Lean coverage obligation.
+
+The domain is all six distinct positive dissociated dimensions of sum at
+most 108 containing 6 and 8, every translation from 0 to 108 minus the sum,
+and at most seven odd runs in both directions. All six unordered choices
+of two free axes are tried. Swapping the axes swaps the octets and preserves
+both tests. There are 690 boxes, 2,948 (box, axes, core-start) placements,
+and 1,629 placements admitting each octet separately. For example, take
+dimensions (1,4,6,8,16,32), translation 0, axes 1 and 4 and core start
+64. The octets have 11 and 9 possible starts, their union has 27 points,
+and no point is forced by both. All 99 pairs overlap. The replay checks
+all start pairs for every eligible placement and cross-checks the union
+mask by explicitly accumulating translates.
+
+Command from the repository root: `timeout 90 python3 scripts/experiment_clift109_octet_capacity.py`.
+Python 3.12.14, standard library and existing dimension, mask, support and
+start enumerators, 4.73 seconds, deterministic with no seed. The primary
+inputs are the [project block definitions at c05cf13](https://github.com/solresol/scholz-brauer/blob/c05cf1311f766eec0f0954e8ca16c2058dbad16f/lean/ScholzBrauer/Clift109RemainderBlocks.lean),
+accessed 2026-12-11. The 13 November weekly handoff remains stale. No
+external theorem or published chain data enters this test. It establishes
+a limitation of the relaxation only. Formal counts remain 230 ordered
+pairs and 115 increasing representatives.
+
 ## 2026-12-11 Sydney — how much of the {6,8} block shape is necessary?
 
 The disjoint 16+8+8 coverage obligation admits a smaller geometric description.

@@ -342,6 +342,9 @@ Fin cases to remove the previous reduction bottleneck.
   690 common boxes at {6,8}. The [shared-tile replay](results/2026-12-11-shared-tiles.json)
   finds 516 boxes admitting a rectangle and one axis pair among eight disjoint
   tile starts; the pair along the other axis is essential in this relaxation.
+  The [octet-capacity replay](results/2026-12-11-octet-capacity.json) leaves
+  1,019 core placements after checking joint union size and forced points.
+  Retain the mutual disjointness test when certifying this slice.
   On the surviving directions, recover q and
   A2 from the two 8s, then p and A3 from the last 13 points. Compose
   coverage with `interval_fixture_caps_excluded` in the original graph roles.
