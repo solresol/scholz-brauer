@@ -1,6 +1,6 @@
 # Weekly human-literature checkpoint — 6 November 2026 UTC
 
-Latest checkpoint: [13 November 2026](#13-november-2026-checkpoint).
+Latest checkpoint: [12 December 2026 Sydney](#12-december-2026-sydney-checkpoint).
 
 Scheduled 23:00 UTC / 7 November Sydney. Sources accessed **6 November UTC**;
 previous successful review [30 October](2026-10-30-literature-review.md).
@@ -126,3 +126,61 @@ new journal theorem was located. Coverage is bounded, not an absence or novelty
 claim. Next overlap: **6 November UTC**. Only this existing literature record
 changes; no enumeration, Lean build, shared startup execution, dependency/runtime,
 schedule or user-machine work was performed.
+
+## 12 December 2026 Sydney checkpoint
+
+Sources accessed 11 December UTC, after the 5 December Sydney review. The
+overlap from 27 November UTC recovered a preprint absent from this project's
+literature records. Read the roadmap and exact replays on live main
+[`9e6794d`](https://github.com/solresol/scholz-brauer/commit/9e6794d5fc43c0c26264eb7aa166a8ecfd3fb552).
+
+### Exact search near the binary length
+
+Piotr Masierak's *Effective Stabilization of Shortest Addition Chains under
+Repeated Doubling* is still **v1, 27 November 2026 UTC**. It gives an exact
+algorithm for unrestricted increasing addition chains from 1 to a single
+integer `n≥1`. Given a budget `k≥floor(log₂ n)`, Theorem 2.1 sets
+`σ=k−floor(log₂ n)` and `D=1+floor(log₂ n)`. It decides whether
+`ell(n)≤k` and constructs a witness in
+`2^{O((σ+1)²)} poly(D+log(k+2))` bit operations. For a list of the `w`
+occupied bit positions, it replaces the polynomial factor by
+`poly(w log(D+1)+log(k+2))` and returns a compressed witness. The proof
+bounds departures from immediate doubling by `4σ`, then enumerates parent
+choices and relative shifts and checks an integral difference-constraint
+schedule. Supplement S2 describes a negative cycle or dual-flow certificate
+for a fixed case. A full lower bound requires coverage of the enumerated
+cases. [Version and submission history](https://arxiv.org/abs/2611.37265v1) ·
+[Theorem 2.1](https://arxiv.org/html/2611.37265v1#S2) ·
+[Supplement S1](https://arxiv.org/html/2611.37265v1#as1_S1) ·
+[Supplement S2](https://arxiv.org/html/2611.37265v1#as1_S2).
+
+Theorem 3.1 gives an explicit finite horizon for first reaching excess at
+most `a≥0` along `2^t n`. Theorem 5.1's sharper `k≤floor(log₂ m)−8`
+for a drop into excess four at shift `k≥1` from an odd base `m` assumes
+completeness of the published classifications through four small steps.
+The preprint supplies mathematical proofs and describes computations
+separately. The author discloses AI assistance developing verification
+code and examining computations. No author code or catalogue coverage
+was independently replayed. [Theorems 3.1 and 5.1 and disclosure](https://arxiv.org/html/2611.37265v1).
+
+The search and local certificate format give an independent method to
+consider for exact optimality checks on sparse, low-excess source exponents.
+For the Mersenne endpoint `2^n−1` at the Scholz budget, the excess is
+`ell(n)` and all `n` bits are occupied. The bound gives no practical
+runtime guarantee there and no universal Scholz proof. It also provides no
+coverage certificate for Clift's prescribed graph and its disjoint block
+constraints. Continue the Lean coverage of the `{6,8}` slice. The current
+formal domain remains 230 ordered pairs, or 115 increasing representatives.
+The 690-box disjoint-block result is exact computational evidence, and the
+octet-capacity relaxation admits spurious core placements. Sections 2 and
+S1–S2 are worth reading for future independent optimality certificates.
+The full preprint can wait while the current fixed-graph proof is in progress.
+
+The arXiv API's two standing queries returned 34/34 title records and
+38/38 broader records. The preprint above was the only relevant overlap hit.
+A supplementary Hansen/Clift/Brauer/Mersenne query returned 1/1 with no
+overlap update. Journal and author-source searches covered Cambridge, SIAM,
+Springer, Elsevier and HAL. Fiege et al.'s December preprint deals with
+constant hardware circuits with shifts and subtraction. Its hardness
+results concern a different operation set and prescribed target sets.
+[Shift-addition/subtraction preprint](https://arxiv.org/abs/2612.02080v1).
