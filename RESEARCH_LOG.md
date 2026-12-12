@@ -1,5 +1,34 @@
 # Research log
 
+## 2026-12-12 UTC — which shared-tile offsets are indispensable at {6,8}?
+
+Write each legal octet as two translates of the tile T={0,6,8,14}.
+Tile starts x and y collide exactly when |x-y| belongs to {0,2,6,8,14},
+by enumerating T−T. For octets anchored at b and c the four differences
+come from {b,b+v} against {c,c+d2}. This gives a collision test with four
+absolute differences, and no uniform proper subset of the five offsets
+works on the actual finite domain.
+
+The [replay](results/2026-12-12-tile-offsets.json) checks all 690 translated
+boxes and 2,948 legal core placements. Of the 17,094 pairs of individually
+legal octets, respectively 6,918, 220, 1,878, 4,024 and 176 have the indicated
+offset as their *only* collision offset. Every pair also intersects under
+direct translated-support bit masks. This certifies minimality within this
+class of offset tests computationally. The Lean obligation is still to
+transport actual placements to a finite checker and certify its coverage.
+
+Reproduce from the repository root with
+`timeout 90 python3 scripts/experiment_clift109_tile_offsets.py`.
+Python 3.12.14, standard library and existing project enumerators, 7.57 s,
+deterministic, no seed. Inputs are every sorted dissociated positive
+six-tuple of sum at most 108 containing 6 and 8, every translation from
+zero through 108 minus the sum, at most seven odd runs in each direction,
+and all six unordered free-axis pairs. Swapping axes swaps the octets
+and preserves absolute differences. The primary block definitions were
+read on 12 December at [53b13b5](https://github.com/solresol/scholz-brauer/blob/53b13b5f638470c61b08989d82af3fcd7ac1c6dc/lean/ScholzBrauer/Clift109RemainderBlocks.lean).
+The 12 December weekly handoff was reviewed. No external theorem or chain
+dataset enters the computation. Formal counts remain 230 and 115.
+
 ## 2026-12-11 UTC — can octet capacity replace disjoint placement at {6,8}?
 
 No. Fix a legal 16-point block. For each octet shape, take the union of

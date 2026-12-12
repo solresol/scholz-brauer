@@ -30,12 +30,9 @@ reusing the prepared runtime after its separate repair. This research invocation
 does not repair shared state. The earlier missing-receipt failure remains in
 the research log as historical evidence.
 
-Latest weekly handoff: [13 November literature checkpoint](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
-The linked handoff is stale as of 10 December. Its two August
-multi-step-optimization copies have different hypotheses and do not supply an
-unrestricted proof; the earlier counting and sigma/tau/star-chain limitations
-remain. Continue the twelve-family non-Hansen reductions without inferring a
-universal lift.
+Latest weekly handoff: [12 December literature checkpoint](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+Continue the fixed-graph coverage proof. The handoff records Masierak v1
+for future work on shortest-chain search.
 
 ## Verified foundation
 
@@ -344,7 +341,9 @@ Fin cases to remove the previous reduction bottleneck.
   tile starts; the pair along the other axis is essential in this relaxation.
   The [octet-capacity replay](results/2026-12-11-octet-capacity.json) leaves
   1,019 core placements after checking joint union size and forced points.
-  Retain the mutual disjointness test when certifying this slice.
+  For the mutual disjointness test, compare the four tile-start differences
+  against {0,2,6,8,14}. Each offset is individually necessary on this
+  domain ([exact collision patterns](results/2026-12-12-tile-offsets.json)).
   On the surviving directions, recover q and
   A2 from the two 8s, then p and A3 from the last 13 points. Compose
   coverage with `interval_fixture_caps_excluded` in the original graph roles.
