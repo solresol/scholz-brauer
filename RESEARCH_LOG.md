@@ -1,5 +1,34 @@
 # Research log
 
+## 2026-12-13 UTC — a single odd-run bound suffices for the {6,8} placement test
+
+Before either odd-run filter, exactly eight of 23,401 translated boxes admit
+three pairwise disjoint large blocks. All eight have nine odd 8-runs in the
+box complement. Four have seven odd 6-runs and four have nine. Thus the
+step-8 bound of seven alone excludes all eight computationally. The step-6
+bound alone admits explicit witnesses. This suggests a smaller *output*
+certificate: prove placement implies one of eight boxes, then check their
+8-runs. Kernel cost for that larger input domain is unmeasured.
+
+[Replay and all eight witnesses](results/2026-12-13-tile-run-bounds.json).
+Run `timeout 120 python3 scripts/experiment_clift109_68_run_bounds.py`
+from the repo root. Python 3.12.14, standard library and existing enumerators,
+4.54 seconds, deterministic, no seed. Inputs are sorted dissociated positive
+six-tuples containing 6 and 8, sum at most 108, every translation from zero
+through 108 minus that sum, and all six unordered free-axis pairs. Exchanging
+the two free axes exchanges octets and preserves the core. The decision for
+each box stops at its first placement, recorded as [v,d2,core start,left octet
+start,right octet start]. Independent explicit subset sums checked all eight
+witnesses cover 32 distinct complement points and direct walks reproduced
+their two run counts. The eight rows count boxes, not all anchor assignments.
+
+Reviewed the 12 December weekly handoff. No external theorem or published
+chain data enters this test. Primary sources inspected 13 December at
+[6f81130, Lean block definitions](https://github.com/solresol/scholz-brauer/blob/6f81130a0884fb0daa3b26a598f98ec04ec22dc6/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+and the [dimension generator](https://github.com/solresol/scholz-brauer/blob/6f81130a0884fb0daa3b26a598f98ec04ec22dc6/scripts/experiment_clift109_outer_boxes.py).
+The environment readiness gate passed. Formal coverage and the 230 ordered
+pair count are unchanged.
+
 ## 2026-12-12 UTC — which shared-tile offsets are indispensable at {6,8}?
 
 Write each legal octet as two translates of the tile T={0,6,8,14}.

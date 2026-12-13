@@ -344,6 +344,10 @@ Fin cases to remove the previous reduction bottleneck.
   For the mutual disjointness test, compare the four tile-start differences
   against {0,2,6,8,14}. Each offset is individually necessary on this
   domain ([exact collision patterns](results/2026-12-12-tile-offsets.json)).
+  Alternatively, certify placement before odd-run filtering: only eight of
+  23,401 boxes admit the three disjoint large blocks, and all eight have
+  nine odd 8-runs ([witnesses and exact replay](results/2026-12-13-tile-run-bounds.json)).
+  This route needs only the step-8 run bound after placement coverage.
   On the surviving directions, recover q and
   A2 from the two 8s, then p and A3 from the last 13 points. Compose
   coverage with `interval_fixture_caps_excluded` in the original graph roles.
