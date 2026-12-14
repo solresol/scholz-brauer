@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-09 UTC / 10 December (Thursday, Australia/Sydney).
+Updated 2026-12-14 UTC / 15 December (Tuesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -334,23 +334,20 @@ Fin cases to remove the previous reduction bottleneck.
   listed tuples under either assignment of w and d3. Sorting the parallel
   inputs keeps their common caps and minimum readout. The remaining eight
   sign choices are covered by 46 symbolic inequalities.
-- [ ] Prove that every budget-108 interval reaches one of the listed tuples
-  or its w/d3 swap. First certify the disjoint 16+8+8 placement test on the
-  690 common boxes at {6,8}. The [shared-tile replay](results/2026-12-11-shared-tiles.json)
-  finds 516 boxes admitting a rectangle and one axis pair among eight disjoint
-  tile starts; the pair along the other axis is essential in this relaxation.
-  The [octet-capacity replay](results/2026-12-11-octet-capacity.json) leaves
-  1,019 core placements after checking joint union size and forced points.
-  For the mutual disjointness test, compare the four tile-start differences
-  against {0,2,6,8,14}. Each offset is individually necessary on this
-  domain ([exact collision patterns](results/2026-12-12-tile-offsets.json)).
-  Alternatively, certify placement before odd-run filtering: only eight of
-  23,401 boxes admit the three disjoint large blocks, and all eight have
-  nine odd 8-runs ([witnesses and exact replay](results/2026-12-13-tile-run-bounds.json)).
-  This route needs only the step-8 run bound after placement coverage.
-  On the surviving directions, recover q and
-  A2 from the two 8s, then p and A3 from the last 13 points. Compose
-  coverage with `interval_fixture_caps_excluded` in the original graph roles.
+- [x] Certify the disjoint 16+8+8 placement test on the common boxes at
+  {6,8}. The checker covers every sorted prefix and translation, and tests
+  every ordered choice of the two octet axes. The interval decomposition
+  supplies actual starts. Transposition excludes the reverse order.
+  The formal domain now has 228 ordered pairs and 114 increasing representatives.
+  See [coverage and transport](lean/ScholzBrauer/Clift109Placement68.lean)
+  and the [budget theorem](lean/ScholzBrauer/Clift109PlacementDomain.lean).
+- [ ] Prove that every budget-108 interval reaches one of the 216 listed
+  tuples or its w/d3 swap. Extend the disjoint-block coverage to the
+  remaining directions and classify the residual 13 points where placements
+  survive. Recover q and A2 from the two octets, then p and A3 from the
+  residual blocks. Compose coverage with `interval_fixture_caps_excluded`
+  in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
+  gives the target for this step.
 - [x] Kernel-check reconstruction of the prescribed sink half: its first
   moment recovers q from the actual exception positions and A3, with a
   necessary anchor residue modulo 5. Prove that first and second moments

@@ -1,5 +1,57 @@
 # Research log
 
+## 2026-12-14 UTC — kernel exclusion of both orders of {6,8}
+
+A normalized interval on Clift's selected 109 graph cannot have steps
+`(u,d1) = (6,8)` or `(8,6)`. The proof takes the actual three large blocks
+from the multiset decomposition. The absence of repeated weights lets us
+remove the box, the 16-point core, and the first octet in order by XOR.
+At each removal the residual bit mask represents exactly the remaining
+multiset. Consequently the actual anchors are marked by `blockStarts`,
+including the second octet after both preceding blocks have been removed.
+
+For fixed steps 6 and 8 the four sorted free axes have total at most 94.
+For each prefix x,y, the checker extends the suffix with `freeDimensions`
+and tests all translations from 0 through 94 minus the free-axis sum.
+It uses both existing independent-set obstructions at capacity 26. On
+every surviving row it tests every ordered pair of distinct free axes
+in the two octet roles. The other two roles affect only the common box.
+The proof routes every actual projected row into a batch by its first
+axis and the quotient of its second axis by four. Interval transposition
+then handles the opposite step order.
+
+The 12 December weekly handoff was reviewed. No external theorem or
+published chain table is used. Primary definitions inspected 14 December
+2026 at [6080801, projected domain and coverage](https://github.com/solresol/scholz-brauer/blob/60808010da0f396374f58364c8f4b5fb5d6bcf46/lean/ScholzBrauer/Clift109Projected827.lean)
+and [6080801, multiset decomposition and marked starts](https://github.com/solresol/scholz-brauer/blob/60808010da0f396374f58364c8f4b5fb5d6bcf46/lean/ScholzBrauer/Clift109RemainderBlocks.lean).
+The new proof evaluates the complete projected domain directly. An
+independent rerun of `timeout 120 python3 scripts/experiment_clift109_68_run_bounds.py`
+reproduced all eight previously recorded placement witnesses among 23,401
+boxes before run filtering, with zero passing the step-8 bound (2.82 s,
+Python 3.12.14, deterministic, no seed). The kernel proof does not assume
+those rows or their count.
+
+The published startup gate passed. With pinned Lean 4.27.0 and mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`, a single reduction over
+the whole projected list reached the 12 GiB memory guard and established
+no result. The batched `lake build ScholzBrauer.Clift109Placement68`
+kernel-checked the certificate and interval transport in 244 s.
+The two orders reduce the formal necessary domain from 230 ordered pairs
+to 228, and from 115 increasing representatives to 114. The budget theorem
+transports the exclusion back to the original graph. The 216 cap fixtures
+still require exhaustive interval coverage across the remaining directions.
+The fixed graph's exact computational minimum remains 109.
+
+The first downstream build compiled two older certificates concurrently and
+hit the same group guard. Rebuilding the dependencies serially succeeded.
+`lake build ScholzBrauer.Clift109PlacementDomain` checked the new domain
+module in 73 s, and the full `lake build` passed all 1,205 jobs.
+`python3 scripts/verify_integration.py --output /tmp/sb68-integration.json`
+passed all 32 commands in 287.25 s. Its `lake env lean Audit.lean` check
+took 33.10 s and validated all 562 declarations against the allowlist.
+The new interval exclusions and budget-domain theorem depend only on
+`propext`, `Classical.choice`, and `Quot.sound`.
+
 ## 2026-12-13 UTC — a single odd-run bound suffices for the {6,8} placement test
 
 Before either odd-run filter, exactly eight of 23,401 translated boxes admit

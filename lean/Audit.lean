@@ -604,3 +604,11 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.coordinateWeights_swapBoxOnly
 #print axioms ScholzBrauer.Clift109.capObstructed_impossible
 #print axioms ScholzBrauer.Clift109.interval_fixture_caps_excluded
+#print axioms ScholzBrauer.Clift109.anyBlockStart_complete
+#print axioms ScholzBrauer.Clift109.places68_of_starts
+#print axioms ScholzBrauer.Clift109.projected68_no_placement
+#print axioms ScholzBrauer.Clift109.interval68_excluded
+#print axioms ScholzBrauer.Clift109.interval86_excluded
+#print axioms ScholzBrauer.Clift109.card_largeBlockStepPairs
+#print axioms ScholzBrauer.Clift109.large_block_pairs_of_budget
+#print axioms ScholzBrauer.Clift109.card_largeBlockRepresentatives
