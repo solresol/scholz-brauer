@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-14 UTC / 15 December (Tuesday, Australia/Sydney).
+Updated 2026-12-15 UTC / 16 December (Wednesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -345,7 +345,10 @@ Fin cases to remove the previous reduction bottleneck.
   tuples or its w/d3 swap. Extend the disjoint-block coverage to the
   remaining directions and classify the residual 13 points where placements
   survive. Recover q and A2 from the two octets, then p and A3 from the
-  residual blocks. Compose coverage with `interval_fixture_caps_excluded`
+  residual blocks. Kernel-check the
+  [two-candidate residual reconstruction](scripts/experiment_clift109_residual_anchors.py).
+  The sum fixes the singleton and the least other point determines one of
+  two signed anchors. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
   gives the target for this step.
 - [x] Kernel-check reconstruction of the prescribed sink half: its first
@@ -575,7 +578,7 @@ The normalized weight equation alone does not establish cap feasibility.
 Do not repeat orientation reconstruction or remainder normalization.
 See `results/2026-10-24-critical-families-lean.md`.
 (2) Prove complete interval coverage of the 216 tuples up to their two
-box-only roles. There are 115 increasing interval representatives after the
+box-only roles. There are 114 increasing interval representatives after the
 latest Lean exclusions. The full 16+8+8 search independently reproduces the
 four actual ordered step directions and all 216 tuples computationally.
 Use the exact multiset factorization, translated block starts and the

@@ -1,5 +1,48 @@
 # Research log
 
+## 2026-12-15 UTC / 16 December Sydney — recovering the residual singleton
+
+After disjoint placement of the 16+8+8 blocks, the 13-point residual
+multiset R has the form (L+p) + (D+A3) + {s}, where s = p+A3 and
+addition between blocks denotes multiset union. The fixed six-entry
+templates are L = [A1,A1+u,A1+v,A1+u+v,A2,A2+u] and
+D = [0,d1,d2,d1+d2,q,q+d1]. Hence sum(R)-sum(L)-sum(D) = 7s.
+Reject a nonintegral quotient or a quotient absent from R. Remove the
+singleton once and take m, the minimum of the other twelve points.
+Either p = m-min(L) or p = s-m+min(D), since one translated template
+attains m. For each distinct candidate set A3 = s-p and compare the
+entire reconstructed multiset with R. This needs no scan over anchors
+and permits negative offsets. The argument assumes an actual disjoint
+placement and alone supplies no coverage of the large blocks.
+
+The deterministic Python experiment tested every ordered large-block
+placement for (1,51), (51,1), (1,58), (58,1) after both odd-run bounds.
+It enumerated dissociated six-axis boxes of span at most 108, all
+translations 0 through 108 minus span, and every ordered choice of
+v,d2 among the other four axes (w<d3). Of 16,674 ordered translated
+boxes before run filtering, the block search produced 66,764 placements.
+The singleton test kept 1,988, giving 3,976 candidate anchor pairs.
+Exact multiset equality recovered all 216 distinct Lean fixtures.
+Every placement, including each empty output, agreed with the prior
+exhaustive residual-anchor checker. These four directions were chosen
+from the earlier computational classification. This test does not
+establish exclusion of other directions or change the formal domain.
+
+Run `timeout 300 python3 scripts/experiment_clift109_residual_anchors.py`
+from the repository root (Python 3.12.14, standard library and existing
+repository modules, 4.88 s, no seed). See the
+[recorded counts](results/2026-12-15-residual-anchors.json).
+The original all-direction classifier also reproduced every field of its
+10 December report except elapsed time (42.11 s with
+`timeout 120 python3 scripts/experiment_clift109_remainder_blocks.py`).
+The published startup gate passed. The 12 December literature handoff
+was reviewed. No published chain table or external theorem is required.
+Primary sources inspected 15 December UTC at revision a79b334 were the
+[small-block multiset definition](https://github.com/solresol/scholz-brauer/blob/a79b334eacc8c96ad76754b012f53c90cb67d35d/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+and the [independent residual scan](https://github.com/solresol/scholz-brauer/blob/a79b334eacc8c96ad76754b012f53c90cb67d35d/scripts/experiment_clift109_remainder_blocks.py).
+Next prove the singleton and minimum identities in Lean and dispatch
+the two candidates by exact multiset equality.
+
 ## 2026-12-14 UTC — kernel exclusion of both orders of {6,8}
 
 A normalized interval on Clift's selected 109 graph cannot have steps

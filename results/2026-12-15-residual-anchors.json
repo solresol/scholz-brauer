@@ -1,0 +1,27 @@
+{
+  "directions": [
+    [
+      1,
+      51
+    ],
+    [
+      1,
+      58
+    ],
+    [
+      51,
+      1
+    ],
+    [
+      58,
+      1
+    ]
+  ],
+  "ordered_boxes": 16674,
+  "large_placements": 66764,
+  "singleton_pass": 1988,
+  "candidates": 3976,
+  "fixture_matches": 216,
+  "python": "3.12.14",
+  "seconds": 4.87782516499999
+}

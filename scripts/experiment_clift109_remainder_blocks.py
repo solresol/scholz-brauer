@@ -49,7 +49,7 @@ def finish(points, u, v, d1, d2, a1, a2, q):
                 yield p, q, a1, a2, a3
 
 
-def classify(points, u, v, d1, d2, counts):
+def classify(points, u, v, d1, d2, counts, complete=finish):
     """For one role assignment, recover the three large blocks and then all anchors."""
     shared = (u, d1)
     core = shared + (v, d2)
@@ -71,7 +71,7 @@ def classify(points, u, v, d1, d2, counts):
             for a1_plus_q in bits(starts(after_a2, q_block)):
                 with_disjoint_octets = True
                 remaining_thirteen = after_a2 ^ (support(q_block) << a1_plus_q)
-                yield from finish(remaining_thirteen, u, v, d1, d2, a1, a2, a1_plus_q - a1)
+                yield from complete(remaining_thirteen, u, v, d1, d2, a1, a2, a1_plus_q - a1)
     counts['roles_with_both_octets'] += with_octets
     counts['roles_with_disjoint_octets'] += with_disjoint_octets
 
