@@ -599,6 +599,11 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.card_containedRectangleRepresentatives
 #print axioms ScholzBrauer.Clift109.contained_rectangle_representative
 #print axioms ScholzBrauer.Clift109.coordinateRemainder_blocks
+#print axioms ScholzBrauer.Clift109.residual_singleton_sum
+#print axioms ScholzBrauer.Clift109.residual_least_candidates
+#print axioms ScholzBrauer.Clift109.residualAnchorPairs_sound
+#print axioms ScholzBrauer.Clift109.interval_residualAnchorPairs
+#print axioms ScholzBrauer.Clift109.residualAnchorPairs_complete
 #print axioms ScholzBrauer.Clift109.interval_remainder_blocks
 #print axioms ScholzBrauer.Clift109.blockStarts_bit
 #print axioms ScholzBrauer.Clift109.coordinateWeights_swapBoxOnly

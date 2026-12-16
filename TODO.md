@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-15 UTC / 16 December (Wednesday, Australia/Sydney).
+Updated 2026-12-16 UTC / 17 December (Thursday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -343,14 +343,15 @@ Fin cases to remove the previous reduction bottleneck.
   and the [budget theorem](lean/ScholzBrauer/Clift109PlacementDomain.lean).
 - [ ] Prove that every budget-108 interval reaches one of the 216 listed
   tuples or its w/d3 swap. Extend the disjoint-block coverage to the
-  remaining directions and classify the residual 13 points where placements
-  survive. Recover q and A2 from the two octets, then p and A3 from the
-  residual blocks. Kernel-check the
-  [two-candidate residual reconstruction](scripts/experiment_clift109_residual_anchors.py).
-  The sum fixes the singleton and the least other point determines one of
-  two signed anchors. Compose coverage with `interval_fixture_caps_excluded`
+  remaining directions. Recover q and A2 from the two octet starts,
+  run the verified residual checker, and dispatch each output to a fixture
+  or its swap. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
   gives the target for this step.
+- [x] Kernel-check reconstruction of p and A3 from the residual 13 weights.
+  `interval_residualAnchorPairs` covers the actual anchors of every normalized
+  interval after the common box and three actual large blocks are removed.
+  The checker filters its two candidates by exact multiset equality.
 - [x] Kernel-check reconstruction of the prescribed sink half: its first
   moment recovers q from the actual exception positions and A3, with a
   necessary anchor residue modulo 5. Prove that first and second moments

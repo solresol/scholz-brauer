@@ -1,5 +1,38 @@
 # Research log
 
+## 2026-12-16 UTC / 17 December Sydney — kernel recovery of both residual anchors
+
+For a normalized interval on Clift's selected 109 graph, subtract the common box
+and the three actual large blocks (16+8+8) as multisets. The resulting 13
+weights determine at most two candidates for the signed pair (p,A3).
+`interval_residualAnchorPairs` proves that the executable checker returns the
+actual pair. Its soundness theorem proves that each returned pair reconstructs
+the entire supplied residual with multiplicities.
+
+Writing R for the residual, subtract
+4A1 + 2A2 + 3u + 2v + 3d1 + 2d2 + 2q from its sum. The result is
+exactly 7s with s = A3+p. Erase one occurrence of s. When u,v,d1,d2 are
+nonnegative, the least remaining point m is the smaller of the two translated
+template minima. Hence p is either m − min(A1,A2) or s − m + min(0,q).
+Set A3 = s − p and test the exact multiset for both candidates. Signed
+translations and repeated values require no extra hypotheses. This proof
+covers all normalized placements satisfying the interval premise, independently
+of which step directions were sampled in the prior experiment.
+
+The published startup check passed. The proof used Lean 4.27.0 and the
+unchanged manifest (mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900).
+`lake build ScholzBrauer.Clift109RemainderBlocks` succeeded and all five
+new audit entries depended only on propext, Classical.choice and Quot.sound.
+The 12 December weekly literature handoff was reviewed. The primary inputs
+inspected 16 December UTC were the [formal residual decomposition](https://github.com/solresol/scholz-brauer/blob/5188fe4be3dd2a70fcea4bc672f24611ec301a4c/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+and the [bounded Python reconstruction](https://github.com/solresol/scholz-brauer/blob/5188fe4be3dd2a70fcea4bc672f24611ec301a4c/scripts/experiment_clift109_residual_anchors.py).
+The proof needs no published chain data or external classification.
+
+Next enumerate all legal large-block starts on the remaining directions,
+recover q and A2 from the octets, and dispatch the checker outputs to the
+216 fixtures up to w/d3 exchange. The formal necessary domain still has
+228 ordered pairs. Excluding all 108-doubling labellings remains open.
+
 ## 2026-12-15 UTC / 16 December Sydney — recovering the residual singleton
 
 After disjoint placement of the 16+8+8 blocks, the 13-point residual
