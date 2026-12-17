@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-16 UTC / 17 December (Thursday, Australia/Sydney).
+Updated 2026-12-17 UTC / 18 December (Friday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -348,6 +348,11 @@ Fin cases to remove the previous reduction bottleneck.
   or its swap. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
   gives the target for this step.
+- [x] Recover the second octet start from the first and at most eleven
+  singleton choices for each box, role assignment and core start.
+  `interval_octet_start_choices` computes the candidate residue from the
+  box complement before placing either octet. The outstanding coverage
+  checker can test the forced start for containment and disjointness.
 - [x] Kernel-check reconstruction of p and A3 from the residual 13 weights.
   `interval_residualAnchorPairs` covers the actual anchors of every normalized
   interval after the common box and three actual large blocks are removed.

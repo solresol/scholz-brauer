@@ -1,0 +1,25 @@
+{
+  "directions": [
+    [
+      1,
+      51
+    ],
+    [
+      51,
+      1
+    ],
+    [
+      1,
+      58
+    ],
+    [
+      58,
+      1
+    ]
+  ],
+  "core_placements": 117532,
+  "disjoint_placements": 66764,
+  "moment_placements": 1988,
+  "python": "3.12.14",
+  "seconds": 5.797890706999993
+}

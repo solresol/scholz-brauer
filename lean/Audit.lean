@@ -600,6 +600,9 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.contained_rectangle_representative
 #print axioms ScholzBrauer.Clift109.coordinateRemainder_blocks
 #print axioms ScholzBrauer.Clift109.residual_singleton_sum
+#print axioms ScholzBrauer.Clift109.remainder_octet_moment
+#print axioms ScholzBrauer.Clift109.octet_start_recovery
+#print axioms ScholzBrauer.Clift109.interval_octet_start_choices
 #print axioms ScholzBrauer.Clift109.residual_least_candidates
 #print axioms ScholzBrauer.Clift109.residualAnchorPairs_sound
 #print axioms ScholzBrauer.Clift109.interval_residualAnchorPairs

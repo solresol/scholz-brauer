@@ -44,6 +44,49 @@ theorem residual_singleton_sum (c : GaugeCoordinates) :
   simp [smallRemainderBlocks, zSS, zbranch, zshift]
   ring
 
+/-- Subtract the core origin and the axis contributions from the first moment
+of the 45-point complement. The two octet origins now have equal coefficients. -/
+def octetMoment (c : GaugeCoordinates) (total : ℤ) : ℤ :=
+  total - 18*c.A1 - 19*(c.u+c.d1) - 14*(c.v+c.d2)
+
+theorem remainder_octet_moment (c : GaugeCoordinates) :
+    octetMoment c (coordinateRemainder c).sum =
+      10*(c.A2 + (c.A1+c.q)) + 7*(c.A3+c.p) := by
+  rw [coordinateRemainder_blocks, Multiset.sum_add]
+  have hs := residual_singleton_sum c
+  simp [octetMoment, largeRemainderBlocks, zSS, zbranch, zshift]
+  omega
+
+/-- Before placing either octet, the singleton lies in one residue class.
+Once one octet start and the singleton are chosen, the other start is forced. -/
+theorem octet_start_recovery (c : GaugeCoordinates) :
+    let m := octetMoment c (coordinateRemainder c).sum
+    (c.A3+c.p) % 10 = (3*m) % 10 ∧
+      c.A1+c.q = (m - 7*(c.A3+c.p)) / 10 - c.A2 := by
+  simp only [remainder_octet_moment]
+  constructor <;> omega
+
+/-- At a fixed box and core origin, at most eleven singleton values need
+testing. The sum used here is computed from the box complement alone. -/
+theorem interval_octet_start_choices (c : GaugeCoordinates)
+    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) :
+    let total := ((Multiset.range 109).map Int.ofNat - coordinateBox c).sum
+    let m := octetMoment c total
+    ∃ k ∈ Finset.range 11, c.A3+c.p = (3*m) % 10 + 10*(k : ℤ) ∧
+      c.A1+c.q = (m - 7*(c.A3+c.p)) / 10 - c.A2 := by
+  have hr := (interval_remainder_blocks c hi).1
+  rw [← coordinateRemainder_blocks] at hr
+  simp only [← hr]
+  obtain ⟨hmod, hstart⟩ := octet_start_recovery c
+  have hm : c.A3+c.p ∈ coordinateWeights c := by
+    simp [coordinateWeights, coordinateRemainder_blocks, smallRemainderBlocks]
+  rw [hi] at hm
+  obtain ⟨n, hn, he⟩ := Multiset.mem_map.mp hm
+  have hn' := Multiset.mem_range.mp hn
+  refine ⟨n / 10, Finset.mem_range.mpr (by omega), ?_, hstart⟩
+  change (n : ℤ) = c.A3+c.p at he
+  omega
+
 /-- For normalized axes the two translated templates attain their minima at
 one of their rectangle or pair origins. Erasing one singleton preserves this
 identity even when some of the thirteen weights coincide. -/

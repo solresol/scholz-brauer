@@ -1,5 +1,44 @@
 # Research log
 
+## 2026-12-17 UTC / 18 December Sydney — forcing the second octet start
+
+For a normalized interval, fix the common box, the roles and the 16-block
+origin A1. Let T be the sum of the box complement and put
+M = T − 18A1 − 19(u+d1) − 14(v+d2). The new Lean identity is
+M = 10(x+y) + 7s, where x=A2 and y=A1+q are the two octet origins and
+s=A3+p is the actual singleton. Thus s ≡ 3M (mod 10), and
+y = (M−7s)/10 − x. The interval bounds give eleven possible quotients
+0 through 10 for s, irrespective of the signs of q,p,A3. The theorem
+`interval_octet_start_choices` uses only the interval premise. For each
+core origin the checker may now scan one octet start, compute the second,
+and check the blocks and singleton for containment and disjointness.
+
+On the four ordered directions (1,51), (51,1), (1,58), (58,1), the bounded
+replay checked the exact set of (s,x,y) for **each** of 117,532 role/core
+placements. The comparison enumerated disjoint octets without a moment
+filter, then tested the residual sum and membership on its thirteen points.
+There were 66,764 disjoint placements and both algorithms retained the same
+1,988 triples counted across cores. This checks the search transformation;
+it supplies no new pair removal. The 228-pair formal domain remains open.
+
+Command: `python3 scripts/experiment_clift109_octet_moment.py`, Python 3.12.14
+standard library, 5.80 s, no seed. All six positive dissociated dimensions of
+span ≤108 containing the prescribed directions, translations 0 through
+108−span, both odd-run counts ≤7, every ordered choice of v,d2 and every
+core start were included; w,d3 are unused except in the symmetric common box.
+The published startup gate passed. The pinned Lean 4.27.0 module build
+(`lake build ScholzBrauer.Clift109RemainderBlocks`) passed all 1094 jobs,
+and the three new audit entries reported propext, Classical.choice and
+Quot.sound only.
+
+Reviewed the 12 December weekly handoff. This run uses the primary
+[block definitions and residual identity at 5fd5140](https://github.com/solresol/scholz-brauer/blob/5fd514059227c6907e3cf5cd70433d204218c0d6/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+and [disjoint-start reference at the same revision](https://github.com/solresol/scholz-brauer/blob/5fd514059227c6907e3cf5cd70433d204218c0d6/scripts/experiment_clift109_remainder_blocks.py),
+inspected 17 December UTC. No literature theorem or published chain data
+enters the calculation. Next integrate the forced octet starts into a
+complete placement checker and discharge coverage of the 216 fixtures up
+to w/d3 exchange.
+
 ## 2026-12-16 UTC / 17 December Sydney — kernel recovery of both residual anchors
 
 For a normalized interval on Clift's selected 109 graph, subtract the common box
