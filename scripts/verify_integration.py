@@ -289,6 +289,7 @@ def main():
     if small["exhaustive_star_prefixes"]["count"] != 842:
         raise ValueError("small-check family changed; review its scope")
     run(["lake", "build"], ROOT / "lean")
+    run(["lake", "env", "lean", "FixtureCoreReplay.lean"], ROOT / "lean")
     audit = run(["lake", "env", "lean", "Audit.lean"], ROOT / "lean")
     expected = re.findall(r"^#print axioms (\S+)$",
                           (ROOT / "lean/Audit.lean").read_text(), re.MULTILINE)

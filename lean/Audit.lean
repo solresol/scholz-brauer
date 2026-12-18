@@ -603,6 +603,12 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.remainder_octet_moment
 #print axioms ScholzBrauer.Clift109.octet_start_recovery
 #print axioms ScholzBrauer.Clift109.interval_octet_start_choices
+#print axioms ScholzBrauer.Clift109.coreIntervalPlacements_sound
+#print axioms ScholzBrauer.Clift109.coreIntervalPlacements_complete
+#print axioms ScholzBrauer.Clift109.coreIntervalPlacements_at_core
+#print axioms ScholzBrauer.Clift109.boxIntervalPlacements_sound
+#print axioms ScholzBrauer.Clift109.boxIntervalPlacements_complete
+#print axioms ScholzBrauer.Clift109.boxIntervalPlacements_at_box
 #print axioms ScholzBrauer.Clift109.residual_least_candidates
 #print axioms ScholzBrauer.Clift109.residualAnchorPairs_sound
 #print axioms ScholzBrauer.Clift109.interval_residualAnchorPairs
@@ -620,3 +626,7 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.card_largeBlockStepPairs
 #print axioms ScholzBrauer.Clift109.large_block_pairs_of_budget
 #print axioms ScholzBrauer.Clift109.card_largeBlockRepresentatives
+
+#print axioms ScholzBrauer.Clift109.fixture_placements_recovered
+#print axioms ScholzBrauer.Clift109.translated5_interval_covered
+#print axioms ScholzBrauer.Clift109.translated5_box_no_budget

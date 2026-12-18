@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-17 UTC / 18 December (Friday, Australia/Sydney).
+Updated 2026-12-18 UTC / 19 December (Saturday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -343,16 +343,24 @@ Fin cases to remove the previous reduction bottleneck.
   and the [budget theorem](lean/ScholzBrauer/Clift109PlacementDomain.lean).
 - [ ] Prove that every budget-108 interval reaches one of the 216 listed
   tuples or its w/d3 swap. Extend the disjoint-block coverage to the
-  remaining directions. Recover q and A2 from the two octet starts,
-  run the verified residual checker, and dispatch each output to a fixture
-  or its swap. Compose coverage with `interval_fixture_caps_excluded`
+  remaining directions. Evaluate the complete fixed-box placement checker
+  on the remaining outer inputs and dispatch its outputs to the listed fixtures
+  or their swaps. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
   gives the target for this step.
 - [x] Recover the second octet start from the first and at most eleven
   singleton choices for each box, role assignment and core start.
   `interval_octet_start_choices` computes the candidate residue from the
-  box complement before placing either octet. The outstanding coverage
-  checker can test the forced start for containment and disjointness.
+  box complement before placing either octet.
+- [x] Integrate the forced octet start and residual-anchor rules in
+  `boxIntervalPlacements`. For a fixed box the checker ranges over every
+  contained core, retains octet starts inside its complement, reconstructs
+  the signed anchors and checks exact interval equality. Kernel-check coverage
+  at (u,v,w,d1,d2,d3,t) = (1,2,4,51,23,8,5) and apply the cap theorem
+  there and after exchanging w and d3. Prove all 216 witnesses and all
+  their swaps are generated at their box inputs. The executable comparison at all
+  48 saved box inputs and their swaps returned exactly the listed intervals.
+  Outer inputs beyond these boxes still require coverage.
 - [x] Kernel-check reconstruction of p and A3 from the residual 13 weights.
   `interval_residualAnchorPairs` covers the actual anchors of every normalized
   interval after the common box and three actual large blocks are removed.

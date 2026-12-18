@@ -2,6 +2,8 @@ import ScholzBrauer.Clift109TranslatedExceptions
 
 namespace ScholzBrauer.Clift109
 
+deriving instance DecidableEq for GaugeCoordinates
+
 /-- The 216 interval tuples in the October graph certificate, using w < d3.
 The remainder-block experiment checks the coordinates against both sources. -/
 def intervalFixtureRows : List GaugeCoordinates :=

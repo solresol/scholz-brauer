@@ -1,5 +1,59 @@
 # Research log
 
+## 2026-12-18 UTC / 19 December Sydney — fixed-box interval placement and cap exclusion at translation five
+
+At fixed box roles and translation, the Lean checker enumerates the admissible
+16-point core origins. For each core it tests up to eleven singleton values
+in a single residue class,
+scans the first octet origin and tests the forced second origin against the
+other octet's allowed starts. The residual checker recovers p and A3. Final
+multiset equality detects overlap or an out-of-range weight even when
+truncated subtraction erased an excess occurrence. Soundness is unconditional.
+Completeness requires the interval equation and nonnegative u, v, d1, d2.
+The seven box inputs determine the list independently of the five input anchors.
+
+For (u,v,w,d1,d2,d3,t) = (1,2,4,51,23,8,5), the kernel checked that the
+complete list of core origins is [0,1,21,22,23,24]. At each origin every
+interval output belongs to the cap-excluded fixture list. Together with
+normalization and the existing cap theorem, this rules out an original
+budget-108 labelling at these box inputs and at their w/d3 exchange, with
+arbitrary signed anchors. This extends the earlier translation-zero result.
+The (1,51) ordered step pair elsewhere is still open.
+
+For every one of the 216 listed rows the kernel checked the interval equation
+and the four axis signs in batches of twelve. Completeness then puts the row
+in the checker output for its box. Weight invariance under exchange of w and
+d3 gives the same conclusion for the swapped row. This proves witness
+recovery for all rows. It does not require the converse for the other boxes.
+
+A separate executable Lean comparison ran the new checker on every one
+of the 48 distinct saved box inputs, then on their 48 swaps. It compared
+the distinct full output tuples to the fixture rows per box, with no
+fixture anchors supplied. The two lists agree up to permutation at all
+96 inputs, giving 432 distinct intervals (216 in each role order).
+The bounds are core and octet origins 0 through 108 and singleton
+quotients 0 through 10. From `lean/`, `lake env lean FixtureCoreReplay.lean`
+took 6.17 s including guarded runner startup, with Lean 4.27.0, mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`, two threads and no random seed.
+
+The guarded `lake build ScholzBrauer.Clift109MomentFixtures` kernel-checked
+the fixture module in 271 s. The full `lake build` passed 1,207 jobs.
+`python3 scripts/verify_integration.py --output .integration.json` passed
+33 commands in 321.40 s, including the graph certificate checks and
+`lake env lean Audit.lean`. All 579 declarations passed the axiom allowlist;
+the nine new entries use only propext, Classical.choice and Quot.sound.
+
+The published startup check passed. Read the [12 December handoff](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint);
+no 19 December checkpoint was present at live main. No external literature
+theorem or published chain data enters this increment. Primary inputs inspected
+18 December UTC at revision `8ef5c01` were the
+[moment and residual hypotheses](https://github.com/solresol/scholz-brauer/blob/8ef5c0160a2debe445b6f6cdc12737eeac20b5b2/lean/ScholzBrauer/Clift109RemainderBlocks.lean),
+[fixture coordinates](https://github.com/solresol/scholz-brauer/blob/8ef5c0160a2debe445b6f6cdc12737eeac20b5b2/lean/ScholzBrauer/Clift109IntervalFixtures.lean)
+and [original-role cap theorem](https://github.com/solresol/scholz-brauer/blob/8ef5c0160a2debe445b6f6cdc12737eeac20b5b2/lean/ScholzBrauer/Clift109FixtureCaps.lean).
+The next obligation is converse coverage on the remaining outer box inputs,
+including inputs absent from the fixtures. The formal necessary domain still
+has 228 ordered pairs. The fixed graph's previously computed minimum is 109.
+
 ## 2026-12-17 UTC / 18 December Sydney — forcing the second octet start
 
 For a normalized interval, fix the common box, the roles and the 16-block
