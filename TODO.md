@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-18 UTC / 19 December (Saturday, Australia/Sydney).
+Updated 2026-12-19 UTC / 20 December (Sunday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -347,7 +347,9 @@ Fin cases to remove the previous reduction bottleneck.
   on the remaining outer inputs and dispatch its outputs to the listed fixtures
   or their swaps. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
-  gives the target for this step.
+  gives the target for this step. The [translation reflection replay](results/2026-12-20-reflected-boxes.json)
+  recovers the four fixture directions from lower-half translations. Prove
+  interval reflection and fixture closure to reduce kernel coverage to that half.
 - [x] Recover the second octet start from the first and at most eleven
   singleton choices for each box, role assignment and core start.
   `interval_octet_start_choices` computes the candidate residue from the

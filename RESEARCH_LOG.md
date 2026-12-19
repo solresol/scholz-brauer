@@ -1,5 +1,48 @@
 # Research log
 
+## 2026-12-19 UTC / 20 December Sydney — translation reflection for interval coverage
+
+The outer checker currently treats translations independently. On the four
+ordered directions containing fixtures, checking just the lower translation
+from each reflected pair recovers the entire saved list. This includes boxes
+absent from the fixture list. Midpoint translations must be included.
+
+For the interval 0..108 put D=d1+d2. Keep all six dimensions and replace
+(t,p,q,A1,A2,A3) by (108−sum(dimensions)−t, D−p, d2−q,
+108−u−v−D−A1, 108−u−D−A2, 108−D−A3). The formula comes from the actual
+multiset factors: reflection about D/2 sends each subset sum of d1,d2 to
+its complementary subset sum, p to D−p, and the q,q+d1 pair to the pair
+starting at d2−q. Complementing the u,v factors on the 28-block and the u
+factor on the 10-block gives the displayed anchor shifts; the seven-block
+uses only the reflected terminal offsets. The box uses complementary subsets
+of all six axes. Applying the coordinate substitution twice restores every
+input. This argument concerns interval weights; the original cap readout
+must still be applied in the original roles.
+
+**Exact replay.** Starting from all dissociated positive six-axis lists of
+sum at most 108, retain (u,d1)=(1,51),(51,1),(1,58),(58,1). Write
+L=108−sum(dimensions). Of 16,674 ordered box/translation inputs before
+free-role assignment, the run tested 8,846 with 0≤t≤floor(L/2). Both odd-run
+bounds retained 4,540. For each, enumerate the twelve ordered choices of
+v,d2, put w<d3, and reuse the exact disjoint-block and residual checker.
+There were 120 direct rows, including 24 at midpoint translations. Closing
+under reflection produced exactly the 216 distinct canonical fixture
+tuples. The script checked all 109 reflected weights and involution on
+each direct output. This is a computational replay, not kernel coverage.
+No step-pair count or cap theorem changes.
+
+Command: `python3 scripts/experiment_clift109_reflected_boxes.py`. Python
+3.12.14, standard library, no random seed, 3.38 seconds.
+[Output](results/2026-12-20-reflected-boxes.json).
+Primary sources inspected 19 December UTC at
+[7eb38f5, normalized weight factors](https://github.com/solresol/scholz-brauer/blob/7eb38f5f707fab1fec9c0f42d2543e15a82a18e3/lean/ScholzBrauer/Clift109Normalize.lean)
+and [exact placement checker](https://github.com/solresol/scholz-brauer/blob/7eb38f5f707fab1fec9c0f42d2543e15a82a18e3/scripts/experiment_clift109_remainder_blocks.py).
+The published startup gate passed. The latest weekly handoff on main
+was still the [12 December checkpoint](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+No external theorem or published chain data enters this replay.
+Next: prove the weight reflection and fixture closure in Lean, then
+transport lower-half interval coverage to all translations before cap dispatch.
+
 ## 2026-12-18 UTC / 19 December Sydney — fixed-box interval placement and cap exclusion at translation five
 
 At fixed box roles and translation, the Lean checker enumerates the admissible
