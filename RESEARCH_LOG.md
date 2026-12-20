@@ -1,5 +1,31 @@
 # Research log
 
+## 2026-12-20 UTC / 21 December Sydney — joint symmetry on the fixture directions
+
+On the selected Clift 109 graph, 54 canonical rows suffice to generate the 216
+saved interval tuples by transposition and translation reflection. The exact
+search starts with every dissociated sorted positive six-axis list of sum at
+most 108 containing (1,51) or (1,58). It tests 4,423 lower-half translated
+boxes, including midpoints. Both odd-run bounds retain 2,270. For each box it
+tries all twelve ordered choices of v,d2 and keeps w < d3. Exact placement
+returns 60 rows. At a midpoint, keeping the lexicographically smaller of a row
+and its reflection selects six representatives from twelve midpoint rows.
+The resulting 54 four-element orbits are disjoint. Their union agrees exactly
+with the Lean fixture literals. For every member the run checked all 109
+weights, both involutions and commutation. This is finite computational
+evidence on the four fixture directions. It does not certify outer coverage
+in Lean or reduce the 228-pair formal domain.
+
+Command: `python3 scripts/experiment_clift109_fixture_orbits.py`, Python
+3.12.14, standard library, deterministic with no seed, 5.93 s.
+[Recorded counts](results/2026-12-21-fixture-orbits.json).
+The published startup checks passed. Primary sources accessed 20 December UTC
+at main 65e9302: [transposition, including its unconditional weight identity](https://github.com/solresol/scholz-brauer/blob/65e930251ffeba8873bc28ad3c6f60ced97f0967/lean/ScholzBrauer/Clift109IntervalTranspose.lean),
+[translation reflection](https://github.com/solresol/scholz-brauer/blob/65e930251ffeba8873bc28ad3c6f60ced97f0967/scripts/experiment_clift109_reflected_boxes.py)
+and [fixture literals](https://github.com/solresol/scholz-brauer/blob/65e930251ffeba8873bc28ad3c6f60ced97f0967/lean/ScholzBrauer/Clift109IntervalFixtures.lean).
+The latest weekly handoff on main was still the 12 December checkpoint.
+No external theorem or published chain data enters this check.
+
 ## 2026-12-19 UTC / 20 December Sydney — translation reflection for interval coverage
 
 The outer checker currently treats translations independently. On the four

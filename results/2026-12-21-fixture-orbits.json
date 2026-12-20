@@ -1,0 +1,11 @@
+{
+  "box_translations": 4423,
+  "pass_runs": 2270,
+  "direct_rows": 60,
+  "representatives": 54,
+  "midpoint_representatives": 6,
+  "orbit_size_4": 54,
+  "recovered_rows": 216,
+  "python": "3.12.14",
+  "seconds": 5.933972582999999
+}
