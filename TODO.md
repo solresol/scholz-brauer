@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-20 UTC / 21 December (Monday, Australia/Sydney).
+Updated 2026-12-21 UTC / 22 December (Tuesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -348,8 +348,10 @@ Fin cases to remove the previous reduction bottleneck.
   or their swaps. Compose coverage with `interval_fixture_caps_excluded`
   in the original graph roles. The [full computational classification](results/2026-12-10-remainder-blocks.json)
   gives the target for this step. The [translation reflection replay](results/2026-12-20-reflected-boxes.json)
-  recovers the four fixture directions from lower-half translations. Prove
-  interval reflection and fixture closure to reduce kernel coverage to that half.
+  recovers the four fixture directions from lower-half translations.
+  [Lean reflection and fixture closure](lean/ScholzBrauer/Clift109IntervalReflection.lean)
+  now reduce interval classification to the lower translation, including equality.
+  Apply the fixed-box checker over the remaining outer inputs in that half.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.

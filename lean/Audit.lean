@@ -630,3 +630,9 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.fixture_placements_recovered
 #print axioms ScholzBrauer.Clift109.translated5_interval_covered
 #print axioms ScholzBrauer.Clift109.translated5_box_no_budget
+#print axioms ScholzBrauer.Clift109.reflectInterval_involutive
+#print axioms ScholzBrauer.Clift109.reflectInterval_swapBoxOnly
+#print axioms ScholzBrauer.Clift109.coordinateWeights_reflect
+#print axioms ScholzBrauer.Clift109.reflectInterval_interval
+#print axioms ScholzBrauer.Clift109.reflectInterval_fixture
+#print axioms ScholzBrauer.Clift109.interval_lower_translation

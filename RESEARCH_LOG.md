@@ -1,5 +1,38 @@
 # Research log
 
+## 2026-12-21 UTC / 22 December Sydney — interval reflection in Lean
+
+For arbitrary signed gauge coordinates on the selected 109 graph,
+`coordinateWeights_reflect` maps the entire weight multiset by `x ↦ 108 - x`.
+Complementing the selected axes of a translated subset-sum block of span S
+takes its start a to 108 − S − a. Applying this identity to the common box
+and the eight remainder blocks gives the result with multiplicities.
+Reflection is an involution and commutes with exchanging w and d3.
+
+Lean checks closure on all 216 fixture literals by ordinary `decide`.
+`interval_lower_translation` now permits checking the smaller of t and
+108 − (u+v+w+d1+d2+d3) − t, including their midpoint. A fixture obtained
+there, in either box-only assignment, transports back to the original
+coordinates, where the existing cap exclusion applies. No cap inequalities
+are required of the reflected coordinates. Exhaustiveness over the remaining
+outer inputs is open; the formal domain still has 228 ordered step pairs.
+
+Primary repository sources read 21 December UTC at d90f1e2:
+[reflection formulas](https://github.com/solresol/scholz-brauer/blob/d90f1e2e12690e87e5269be04a68b16a86ae705d/scripts/experiment_clift109_reflected_boxes.py),
+[block decomposition](https://github.com/solresol/scholz-brauer/blob/d90f1e2e12690e87e5269be04a68b16a86ae705d/lean/ScholzBrauer/Clift109RemainderBlocks.lean),
+and [fixture literals](https://github.com/solresol/scholz-brauer/blob/d90f1e2e12690e87e5269be04a68b16a86ae705d/lean/ScholzBrauer/Clift109IntervalFixtures.lean).
+The latest literature handoff is still the 12 December Sydney checkpoint.
+This proof uses no external theorem from the handoff or published chain data.
+
+Verification used Lean 4.27.0 and mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900.
+The reflection module built in 20 s. Two overlapping-build attempts reached
+the 12 GiB group limit. Building the expensive existing certificate modules
+sequentially under that limit allowed `lake build` to finish all 1,208 jobs.
+`python3 scripts/verify_integration.py --output lean/.lake/reflection-integration.json`
+passed all 33 commands in 290.52 s. Its `lake env lean Audit.lean` run
+checked 585 declarations, including the six new ones, in 35.87 s using
+only the permitted standard axioms.
+
 ## 2026-12-20 UTC / 21 December Sydney — joint symmetry on the fixture directions
 
 On the selected Clift 109 graph, 54 canonical rows suffice to generate the 216
