@@ -1,5 +1,42 @@
 # Research log
 
+## 2026-12-22 UTC / 23 December Sydney — full translation coverage at one span-103 box
+
+Lean proves `span103_fixture_coverage` for ordered axes
+`(u,v,w,d1,d2,d3)=(1,2,4,58,23,15)` and their w/d3 exchange.
+The five signed anchors and translation are unrestricted in the statement.
+Membership of the box origin in the interval gives t ≥ 0. Reflection
+pairs t with 5−t, so the lower translations are exactly the candidates
+0, 1 and 2. At each, Lean computes the four possible core origins
+8+t through 11+t. At each of these twelve inputs ordinary kernel
+reduction checks that every output of the complete moment placement
+checker is a fixture. Reflection and the box-only exchange transport
+the result back to the original roles for the existing fixture cap theorem.
+
+Independent exact replay used Python 3.12, no seed. For t=0,…,5, call
+`classify(FULL ^ (support((1,2,4,58,23,15)) << t),1,2,58,23,Counter())`
+from `scripts/experiment_clift109_remainder_blocks.py`. Prepend the six axes
+and t to each returned anchor tuple. The counts were 4,0,0,0,0,4.
+All eight decompositions gave 0,…,108 and their set matched the fixture
+literals restricted to these ordered axes (0.002 s or less in process).
+
+The full published startup check passed. Base main was 438c474;
+Lean 4.27.0, mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900.
+Under the published resource guard, `lake build ScholzBrauer.Clift109Span103`
+completed 1,102 jobs with the new module taking 60 s. The first attempt
+timed out in tactic simplification after the finite checks; explicit
+rewrites fixed it. A targeted `lake env lean` audit imported the new
+module and printed the theorem's axioms: propext, Classical.choice,
+Quot.sound. The full integration suite was not replayed for this slice.
+
+The 12 December weekly handoff in TODO was reviewed. The full weekly
+review output was unavailable. No external mathematical result was used.
+The optional (8,27) branch is already closed by
+`sparse827_interval_excluded`. The new proof covers two assignments in
+one six-axis family. All other assignments still require coverage unless
+separately certified. The domain remains at 228 ordered step pairs;
+the exact selected-graph minimum of 109 remains computational.
+
 ## 2026-12-21 UTC / 22 December Sydney — interval reflection in Lean
 
 For arbitrary signed gauge coordinates on the selected 109 graph,

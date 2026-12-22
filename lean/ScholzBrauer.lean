@@ -53,3 +53,4 @@ import ScholzBrauer.Clift109FixtureCaps
 import ScholzBrauer.Clift109PlacementDomain
 import ScholzBrauer.Clift109MomentFixtures
 import ScholzBrauer.Clift109IntervalReflection
+import ScholzBrauer.Clift109Span103

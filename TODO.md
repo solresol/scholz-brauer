@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-21 UTC / 22 December (Tuesday, Australia/Sydney).
+Updated 2026-12-22 UTC / 23 December (Wednesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -351,7 +351,10 @@ Fin cases to remove the previous reduction bottleneck.
   recovers the four fixture directions from lower-half translations.
   [Lean reflection and fixture closure](lean/ScholzBrauer/Clift109IntervalReflection.lean)
   now reduce interval classification to the lower translation, including equality.
-  Apply the fixed-box checker over the remaining outer inputs in that half.
+  [Span-103 coverage](lean/ScholzBrauer/Clift109Span103.lean) discharges
+  all translations for the ordered roles (1,2,4,58,23,15) and their w/d3
+  swap. Apply the checker to other lower-half inputs, including the other
+  assignments of those same six dimensions.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.
