@@ -637,3 +637,4 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.reflectInterval_fixture
 #print axioms ScholzBrauer.Clift109.interval_lower_translation
 #print axioms ScholzBrauer.Clift109.span103_fixture_coverage
+#print axioms ScholzBrauer.Clift109.span103_crossed_zero_no_interval

@@ -1,0 +1,79 @@
+{
+  "axes": [
+    1,
+    2,
+    4,
+    15,
+    23,
+    58
+  ],
+  "counts": {
+    "box_inputs": 1080,
+    "no_disjoint_octets": 320,
+    "no_core": 744,
+    "moment_triples": 24,
+    "passes_moment": 4,
+    "no_moment_singleton": 12
+  },
+  "moment_boxes": [
+    {
+      "roles": [
+        1,
+        2,
+        4,
+        58,
+        23,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 4
+    },
+    {
+      "roles": [
+        1,
+        23,
+        4,
+        58,
+        2,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        58,
+        2,
+        4,
+        1,
+        23,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        58,
+        23,
+        4,
+        1,
+        2,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 4
+    }
+  ],
+  "exact_rows": 8,
+  "python": "3.12.14",
+  "seconds": 0.005408278999993854
+}

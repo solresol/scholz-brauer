@@ -1,5 +1,44 @@
 # Research log
 
+## 2026-12-23 UTC / 24 December Sydney — crossed roles in the span-103 shape
+
+Lean proves `span103_crossed_zero_no_interval` for axes
+`(u,v,w,d1,d2,d3)=(1,23,4,58,2,15)`, translation zero and all five signed
+anchors. The complete core-origin list is 8,9,10,11. For each origin the
+existing moment placement checker returns the empty list by kernel reduction.
+Its completeness transfers this finite check to every interval at that box.
+The normalized interval necessity thus rules out budget 108 there.
+
+Bounded exact experiment: run
+`python3 scripts/experiment_clift109_span103_roles.py` (Python 3.12.14,
+standard library and repository modules, deterministic, 0.0054 s). With
+axes 1,2,4,15,23,58, enumerate every permutation with w<d3 and every t=0,1,2,
+without an odd-run prefilter. Of 1,080 inputs, 744 lack a contained core,
+320 more lack two disjoint octets after the core, and 12 more fail the
+singleton first-moment test. The four remaining inputs are all at t=0,
+with 24 surviving core/octet triples in total. Exact completion returns
+4,0,0,4 rows respectively in the order in
+[the report](results/2026-12-24-span103-roles.json), exactly the restricted
+fixture literals. As a cross-check, using `classify` without moment
+filtering on all 720 permutations and all six translations recovered
+32 distinct rows in 0.015 s, exactly the fixtures and their w/d3 swaps
+at these axes. This projection and its stage counts are computational.
+
+Startup checks passed. Base main 2bd5e7a; Lean 4.27.0, pinned mathlib
+a3a10db0e9d66acbebf76c5e6a135066525ac900. Under the published resource
+guard, `lake build ScholzBrauer.Clift109Span103Crossed` passed 1,096 jobs
+(new module 25 s). A targeted `lake env lean` audit reported propext,
+Classical.choice and Quot.sound. No full integration replay. The first build
+needed explicit simplification of the numerical axis projections.
+
+Reviewed the 12 December literature handoff. It is older than a week;
+no later handoff was linked. No external theorem or published chain data
+was used. Definitions, checker hypotheses and fixture data were read from
+[the base revision](https://github.com/solresol/scholz-brauer/tree/2bd5e7a5067989135dbe542a1693aac7d5098de5)
+on 24 December Sydney. Next: certify the staged projection and transport
+the direct cases to their transposes. The formal domain remains 228 ordered
+pairs. The selected-graph minimum of 109 remains computational.
+
 ## 2026-12-22 UTC / 23 December Sydney — full translation coverage at one span-103 box
 
 Lean proves `span103_fixture_coverage` for ordered axes
