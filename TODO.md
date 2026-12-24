@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-23 UTC / 24 December (Thursday, Australia/Sydney).
+Updated 2026-12-24 UTC / 25 December (Friday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -358,9 +358,12 @@ Fin cases to remove the previous reduction bottleneck.
   The [role replay](results/2026-12-24-span103-roles.json) reduces 1,080
   canonical lower-half inputs to four moment-compatible boxes. All four
   have t=0. [Crossed-role exclusion](lean/ScholzBrauer/Clift109Span103Crossed.lean)
-  rules out (1,23,4,58,2,15) there at arbitrary signed anchors. Certify the
-  1,076 rejected inputs and transport the two direct t=0 classifications
-  by transposition, box-only exchange and reflection in the original roles.
+  rules out (1,23,4,58,2,15) there at arbitrary signed anchors.
+  [Transposed coverage](lean/ScholzBrauer/Clift109Span103Transpose.lean)
+  covers (58,23,4,1,2,15) and its w/d3 swap at every translation, and
+  excludes both crossed assignments and their swaps at t=0 and t=5.
+  All four moment-compatible inputs now have Lean classifications. Certify
+  the staged projection for the other 1,076 canonical lower-half inputs.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.

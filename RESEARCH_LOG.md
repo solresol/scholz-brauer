@@ -1,5 +1,42 @@
 # Research log
 
+## 2026-12-24 UTC / 25 December Sydney — transposition of the span-103 classifications
+
+Lean proves closure of the 216 interval fixture rows under `transposeInterval`.
+Transposing the signed coordinates sends an interval at ordered axes
+`(58,23,4,1,2,15)` to the previously classified `(1,2,4,58,23,15)` box.
+Involutivity and closure return the result to the original graph roles.
+The coverage includes every translation and the w/d3 exchange. For the
+crossed assignment `(1,23,4,58,2,15)` and its transpose
+`(58,2,4,1,23,15)`, reflection sends t=5 to t=0. Both endpoints are
+excluded for both w/d3 orders and all five signed anchors.
+
+This classifies the four inputs retained by the previous computational
+first-moment projection. The next obligation is a completeness proof for
+that projection on the remaining 1,076 canonical lower-half inputs.
+The formal domain remains 228 ordered pairs. The selected-graph minimum
+of 109 remains an exact computational result.
+
+The startup gate passed with Lean 4.27.0 and mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900`. The guarded
+`lake build ScholzBrauer.Clift109Span103Transpose` passed (1,154 jobs,
+12 s for the new module). An initial elaboration timeout in the endpoint
+proof was resolved by supplying the transformed coordinates explicitly.
+Two full-build attempts hit the 12 GiB process-group guard while compiling
+existing modules concurrently. Building the outstanding modules sequentially
+under the same guard allowed `lake build` to pass all 1,211 jobs.
+`python3 scripts/verify_integration.py --output .git/integration.json`
+passed in 192.48 s, including the fixture replay and the axiom audit of 590
+declarations. The three new public results use only the standard axioms
+`propext`, `Quot.sound` and, for the two classification results,
+`Classical.choice`.
+
+Read the fixture literals, the two direct classifications, the symmetry
+identities and their actual interval hypotheses at
+[79c936b](https://github.com/solresol/scholz-brauer/tree/79c936b0aa2a11050f112869d6b2e7228494b50d/lean/ScholzBrauer)
+on 25 December Sydney. The linked 12 December literature handoff is stale.
+This proof uses no external theorem or published chain data.
+
 ## 2026-12-23 UTC / 24 December Sydney — crossed roles in the span-103 shape
 
 Lean proves `span103_crossed_zero_no_interval` for axes

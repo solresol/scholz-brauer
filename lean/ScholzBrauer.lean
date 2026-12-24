@@ -55,3 +55,4 @@ import ScholzBrauer.Clift109MomentFixtures
 import ScholzBrauer.Clift109IntervalReflection
 import ScholzBrauer.Clift109Span103
 import ScholzBrauer.Clift109Span103Crossed
+import ScholzBrauer.Clift109Span103Transpose
