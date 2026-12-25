@@ -1,5 +1,81 @@
 # Research log
 
+## 2026-12-25 UTC / 26 December Sydney — all roles of the {1,2,4,15,23,58} shape
+
+Lean excludes this entire dimension multiset from a budget-108 labelling
+of Clift's selected 109 graph. The hypothesis specifies the axes by
+permutation. It leaves the translation, five signed anchors, graph roles
+and natural cap allocation unrestricted. This closes yesterday's 1,076
+canonical lower-half inputs. Other dimension multisets still need coverage.
+The formal necessary domain has 228 ordered step pairs. The graph-wide
+minimum of 109 doublings remains an exact computational result.
+
+`blockMomentTest_complete` applies to any six natural axes and natural
+translation that admit an interval. It places the actual 16-, 8- and
+8-point blocks in successive residual masks. The box complement has sum
+`109·108/2 − 64t − 32·(sum of the six axes)`. Once the three starts are
+fixed, the existing first-moment identity determines seven times the
+singleton. The proof requires that this is a nonnegative multiple of seven
+and that the singleton's bit remains after all three removals. It reuses
+the block-removal and marked-start lemmas from the {6,8} exclusion.
+
+For {1,2,4,15,23,58}, the kernel checked the necessary projection over all
+720 permutations at each of t=0,1,2, including both orders of w and d3.
+Only the four previously classified canonical inputs or their w/d3 swaps
+can admit an interval, all at t=0. The two crossed assignments are
+impossible. The others reach fixtures. Reflection transfers coverage to
+t=3,4,5 and returns the fixture in the original roles for
+`interval_fixture_caps_excluded`. The computation uses mathlib's
+structurally recursive `List.permutations'` and its membership theorem.
+The initial `List.permutations` expression did not reduce in the kernel.
+
+The published startup check passed on the clean fast-forward from c7a9a07
+to 542ef87. Lean 4.27.0 and mathlib
+`a3a10db0e9d66acbebf76c5e6a135066525ac900` matched the recorded pins.
+The guarded `lake build ScholzBrauer.Clift109Span103Roles` passed 1,158
+jobs in 23.03 s, including 20 s for the new module. The full `lake build`
+passed 1,214 jobs. Sequential preparation and the full build took
+3,072.65 s under the published two-thread and 12 GiB settings.
+The integration verifier passed all 33 commands in 402.13 s, including
+the 216-row reconstruction, fixture replay and `lake env lean Audit.lean`.
+All 596 declarations passed the axiom allowlist. The six added audit
+entries use only `propext`, `Classical.choice` and `Quot.sound`.
+The command was `python3 scripts/verify_integration.py --output .git/integration.json`.
+
+The 12 December literature handoff linked from TODO.md was stale. Read
+the primary block identities, mask lemmas, reflection theorem, role
+classifications and fixture cap hypotheses at the verified base on
+26 December Sydney. The proof uses the project's interval decomposition
+and fixture data and needs no external theorem or published chain list.
+[Lean source at 542ef87](https://github.com/solresol/scholz-brauer/tree/542ef8707fdc45092531c59b7371f82c347ae1c8/lean/ScholzBrauer)
+and [12 December handoff](https://github.com/solresol/scholz-brauer/blob/542ef8707fdc45092531c59b7371f82c347ae1c8/results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+
+For the next shape, {1,2,4,15,28,58}, the span is 108 and only t=0 fits.
+An exact Python replay of all 360 assignments with w<d3 rejected 240 at
+core containment, 96 at disjoint octets and 16 at the singleton test.
+Eight assignments passed the moment test. Exact completion returned four
+rows for (1,2,4,58,28,15), four for its transpose and zero for the other
+six. The replay checked equality with the restricted fixture literals.
+These are computational counts. The next obligation is kernel coverage
+of these eight assignments and exact classification of their completions.
+[Replay output](results/2026-12-26-span108-roles.json).
+
+Both deterministic replays used Python 3.12.14, standard-library and
+repository code, with no random seed. Replaying the existing span-103
+experiment took 0.0073 s. The span-108 replay took 0.00465 s.
+Run from the repository root with the following commands.
+
+```sh
+python3 scripts/experiment_clift109_span103_roles.py
+PYTHONPATH=scripts python3 - <<'PY'
+import json
+import experiment_clift109_span103_roles as r
+
+r.AXES = (1, 2, 4, 15, 28, 58)
+print(json.dumps(r.run(), indent=2))
+PY
+```
+
 ## 2026-12-24 UTC / 25 December Sydney — transposition of the span-103 classifications
 
 Lean proves closure of the 216 interval fixture rows under `transposeInterval`.

@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-24 UTC / 25 December (Friday, Australia/Sydney).
+Updated 2026-12-25 UTC / 26 December (Saturday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -353,8 +353,7 @@ Fin cases to remove the previous reduction bottleneck.
   now reduce interval classification to the lower translation, including equality.
   [Span-103 coverage](lean/ScholzBrauer/Clift109Span103.lean) discharges
   all translations for the ordered roles (1,2,4,58,23,15) and their w/d3
-  swap. Apply the checker to other lower-half inputs, including the other
-  assignments of those same six dimensions.
+  swap.
   The [role replay](results/2026-12-24-span103-roles.json) reduces 1,080
   canonical lower-half inputs to four moment-compatible boxes. All four
   have t=0. [Crossed-role exclusion](lean/ScholzBrauer/Clift109Span103Crossed.lean)
@@ -362,8 +361,13 @@ Fin cases to remove the previous reduction bottleneck.
   [Transposed coverage](lean/ScholzBrauer/Clift109Span103Transpose.lean)
   covers (58,23,4,1,2,15) and its w/d3 swap at every translation, and
   excludes both crossed assignments and their swaps at t=0 and t=5.
-  All four moment-compatible inputs now have Lean classifications. Certify
-  the staged projection for the other 1,076 canonical lower-half inputs.
+  [All-role coverage and cap exclusion](lean/ScholzBrauer/Clift109Span103Roles.lean)
+  now close this six-dimension shape. The complete block and singleton
+  moment test rejects the other 1,076 canonical lower-half inputs.
+  Next apply the test to {1,2,4,15,28,58}. Its only translation is zero.
+  The [bounded replay](results/2026-12-26-span108-roles.json) leaves eight
+  canonical assignments for exact completion. Certify their coverage and
+  dispatch their completions to the fixture cap theorem.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.

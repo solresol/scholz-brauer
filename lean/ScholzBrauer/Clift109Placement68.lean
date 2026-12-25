@@ -1,32 +1,6 @@
-import ScholzBrauer.Clift109Projected827
-import ScholzBrauer.Clift109RemainderBlocks
+import ScholzBrauer.Clift109BlockMasks
 
 namespace ScholzBrauer.Clift109
-
-/-- Test an anchor predicate only at marked positions, scanning from the
-least significant bit. The fuel bounds the ambient interval. -/
-def anyBlockStart (p : ℕ → Bool) : ℕ → ℕ → ℕ → Bool
-  | 0, _, _ => false
-  | n+1, m, i => m != 0 &&
-      ((m.testBit 0 && p i) || anyBlockStart p n (m >>> 1) (i+1))
-
-theorem anyBlockStart_complete {p : ℕ → Bool} {n m i j : ℕ}
-    (hj : j < n) (hm : m.testBit j = true) (hp : p (i+j) = true) :
-    anyBlockStart p n m i = true := by
-  induction n generalizing m i j with
-  | zero => omega
-  | succ n ih =>
-    have hne : m ≠ 0 := by rintro rfl; simp at hm
-    simp only [anyBlockStart, bne_iff_ne,
-      Bool.or_eq_true, Bool.and_eq_true]
-    refine ⟨hne, ?_⟩
-    cases j with
-    | zero => exact Or.inl ⟨hm, by simpa using hp⟩
-    | succ j =>
-      right
-      apply ih (by omega : j < n)
-      · simpa [Nat.testBit_shiftRight, Nat.add_comm] using hm
-      · simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hp
 
 /-- Place a core, erase it, place the first octet and test the second
 octet against the remaining points. Each removal is at a marked start. -/
@@ -134,32 +108,6 @@ theorem projected68_no_placement {row : List ℕ × ℕ} (hr : row ∈ projected
     next => simp at hs
   next => simp at h
 
-private def block (ds : List ℕ) (a : ℕ) := zshift (zSS (ds.map Int.ofNat)) a
-
-/-- Removing a nodup translated block by XOR leaves exactly the remaining
-multiset, and its translation was a marked start in the original mask. -/
-private theorem peel_block {ds : List ℕ} {a m : ℕ} {rest : Multiset ℤ}
-    (hn : (block ds a + rest).Nodup)
-    (hm : ∀ i : ℕ, m.testBit i = true ↔ (i : ℤ) ∈ block ds a + rest) :
-    (blockStarts m ds).testBit a = true ∧
-    ∀ i : ℕ, (m ^^^ (subsetMask ds <<< a)).testBit i = true ↔ (i : ℤ) ∈ rest := by
-  constructor
-  · apply (blockStarts_bit ..).mpr
-    intro k hk
-    apply (hm _).mpr
-    apply Multiset.mem_add.mpr ∘ Or.inl
-    apply (translatedMask_bit ..).mp
-    simp [Nat.testBit_shiftLeft, subsetMask_bit, hk]
-  · intro i
-    have hbit := translatedMask_bit ds a i
-    change _ ↔ (i : ℤ) ∈ block ds a at hbit
-    rw [Nat.testBit_xor]
-    by_cases h : (i : ℤ) ∈ block ds a
-    · have hm' := (hm i).mpr (Multiset.mem_add.mpr (.inl h))
-      simp [hm', hbit.mpr h, Multiset.disjoint_left.mp (Multiset.nodup_add.mp hn).2.2 h]
-    · have hbit' := Bool.eq_false_iff.mpr (fun hb => h (hbit.mp hb))
-      simp [hbit', hm, Multiset.mem_add, h]
-
 /-- In this orientation the actual core and octets provide starts in
 successively smaller masks, contradicting the projected coverage check. -/
 theorem interval68_excluded (c : GaugeCoordinates) (hu : c.u = 6) (hd : c.d1 = 8)
@@ -169,9 +117,9 @@ theorem interval68_excluded (c : GaugeCoordinates) (hu : c.u = 6) (hd : c.d1 = 8
     hu hd hv hw hd₂ hd₃ ht hi
   obtain ⟨v,hv',hvc⟩ := List.mem_map.mp (hp.mem_iff.mp (show c.v ∈ _ by simp))
   obtain ⟨d₂,hd₂',hd₂c⟩ := List.mem_map.mp (hp.mem_iff.mp (show c.d2 ∈ _ by simp))
-  have hbox : coordinateBox c = block (row.1 ++ [6,8]) row.2 := by
+  have hbox : coordinateBox c = natShiftBlock (row.1 ++ [6,8]) row.2 := by
     rw [coordinateBox, zSS_perm (projected_full_roles c row.1 hp (u := 6) (d := 8) hu hd), ht']
-    simp [block]
+    simp [natShiftBlock]
   let core := zSS [c.v,c.u,c.d1,c.d2]
   let left := zSS [c.v,c.u,c.d1]
   let right := zSS [c.u,c.d1,c.d2]
@@ -186,30 +134,24 @@ theorem interval68_excluded (c : GaugeCoordinates) (hu : c.u = 6) (hd : c.d1 = 8
   obtain ⟨a,ha,he₁⟩ := anchors c.A1 (by rw [← hpart]; simp [core,zshift,zSS,zbranch])
   obtain ⟨b,hb,he₂⟩ := anchors (c.A1+c.q) (by rw [← hpart]; simp [left,zshift,zSS,zbranch])
   obtain ⟨e,_,he₃⟩ := anchors c.A2 (by rw [← hpart]; simp [right,zshift,zSS,zbranch])
-  have hc : zshift core c.A1 = block [6,8,v,d₂] a := by
-    rw [← he₁, block]; congr 1
+  have hc : zshift core c.A1 = natShiftBlock [6,8,v,d₂] a := by
+    rw [← he₁, natShiftBlock]; congr 1
     apply zSS_perm
     simpa [hu,hd,←hvc,←hd₂c] using
       (List.perm_middle (l₁ := [6,8]) (a := (v : ℤ)) (l₂ := [d₂])).symm
-  have hl : zshift left (c.A1+c.q) = block [6,8,v] b := by
-    rw [← he₂, block]; congr 1
+  have hl : zshift left (c.A1+c.q) = natShiftBlock [6,8,v] b := by
+    rw [← he₂, natShiftBlock]; congr 1
     apply zSS_perm
     simpa [hu,hd,←hvc] using
       (List.perm_middle (l₁ := [6,8]) (a := (v : ℤ)) (l₂ := [])).symm
-  have hrr : zshift right c.A2 = block [6,8,d₂] e := by
-    simp [right,block,hu,hd,←hd₂c,←he₃]
+  have hrr : zshift right c.A2 = natShiftBlock [6,8,d₂] e := by
+    simp [right,natShiftBlock,hu,hd,←hd₂c,←he₃]
   rw [hbox,hc,hl,hrr] at hpart
   have hn := (Multiset.nodup_range 109).map Int.ofNat_injective
   change full.Nodup at hn
   rw [← hpart] at hn
-  have hm (i : ℕ) : (2^109-1).testBit i = true ↔ (i : ℤ) ∈ full := by
-    rw [Nat.testBit_two_pow_sub_one, decide_eq_true_eq]
-    constructor
-    · intro h
-      exact Multiset.mem_map.mpr ⟨i,Multiset.mem_range.mpr h,rfl⟩
-    · intro h
-      obtain ⟨j,hj,he⟩ := Multiset.mem_map.mp h
-      exact Int.ofNat_inj.mp he ▸ Multiset.mem_range.mp hj
+  have hm := fullIntervalMask_bit
+  change ∀ i : ℕ, (2^109-1).testBit i = true ↔ (i : ℤ) ∈ full at hm
   simp_rw [← hpart] at hm
   obtain ⟨_, m₁⟩ := peel_block hn hm
   have hn₁ := (Multiset.nodup_add.mp hn).2.1

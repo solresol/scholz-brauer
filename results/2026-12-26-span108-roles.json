@@ -1,0 +1,135 @@
+{
+  "axes": [
+    1,
+    2,
+    4,
+    15,
+    28,
+    58
+  ],
+  "counts": {
+    "box_inputs": 360,
+    "no_disjoint_octets": 96,
+    "moment_triples": 32,
+    "passes_moment": 8,
+    "no_moment_singleton": 16,
+    "no_core": 240
+  },
+  "moment_boxes": [
+    {
+      "roles": [
+        1,
+        2,
+        4,
+        28,
+        15,
+        58
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        1,
+        2,
+        4,
+        58,
+        28,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 4
+    },
+    {
+      "roles": [
+        1,
+        15,
+        4,
+        28,
+        2,
+        58
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        1,
+        28,
+        4,
+        58,
+        2,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        28,
+        2,
+        4,
+        1,
+        15,
+        58
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        28,
+        15,
+        4,
+        1,
+        2,
+        58
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        58,
+        2,
+        4,
+        1,
+        28,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 0
+    },
+    {
+      "roles": [
+        58,
+        28,
+        4,
+        1,
+        2,
+        15
+      ],
+      "translations": [
+        0
+      ],
+      "exact_rows": 4
+    }
+  ],
+  "exact_rows": 8,
+  "python": "3.12.14",
+  "seconds": 0.0046495269999695665
+}

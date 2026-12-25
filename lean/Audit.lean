@@ -641,3 +641,9 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.transposeInterval_fixture
 #print axioms ScholzBrauer.Clift109.span103_transposed_fixture_coverage
 #print axioms ScholzBrauer.Clift109.span103_crossed_endpoints_no_interval
+#print axioms ScholzBrauer.Clift109.peel_block
+#print axioms ScholzBrauer.Clift109.fullIntervalMask_bit
+#print axioms ScholzBrauer.Clift109.blockMomentTest_complete
+#print axioms ScholzBrauer.Clift109.span103_lower_roles
+#print axioms ScholzBrauer.Clift109.span103_all_roles_coverage
+#print axioms ScholzBrauer.Clift109.span103_axes_excluded_of_budget
