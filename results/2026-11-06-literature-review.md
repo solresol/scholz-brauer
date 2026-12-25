@@ -1,6 +1,6 @@
 # Weekly human-literature checkpoint — 6 November 2026 UTC
 
-Latest checkpoint: [12 December 2026 Sydney](#12-december-2026-sydney-checkpoint).
+Latest checkpoint: [26 December 2026 Sydney](#26-december-2026-sydney-checkpoint).
 
 Scheduled 23:00 UTC / 7 November Sydney. Sources accessed **6 November UTC**;
 previous successful review [30 October](2026-10-30-literature-review.md).
@@ -184,3 +184,37 @@ Springer, Elsevier and HAL. Fiege et al.'s December preprint deals with
 constant hardware circuits with shifts and subtraction. Its hardness
 results concern a different operation set and prescribed target sets.
 [Shift-addition/subtraction preprint](https://arxiv.org/abs/2612.02080v1).
+
+## 26 December 2026 Sydney checkpoint
+
+### Outside the human literature review — unverified counterexample claim
+
+Qiyuan (Alex) Gu, [A counterexample to the Scholz conjecture on addition chains](https://hexagonmath.org/2612.02444v1),
+Hexagon 2612.02444v1, posted 15 December, accessed 26 December 2026.
+Hexagon classifies the text as primarily AI-generated. The [paper’s AI
+declaration](https://hexagonmath.org/pdf/2612.02444v1) credits GPT-6.3 Astra
+with the construction and proof under Gu’s direction and Claude Opus 5.5
+with writing the manuscript and Lean formalisation.
+
+[Theorem 1.2](https://hexagonmath.org/pdf/2612.02444v1#page=2) claims that
+the explicit projective-plane incidence integer n in (1.2), with the
+parameters of §2, satisfies both `ℓ(n) ≤ c + K` and
+`ℓ(2^n − 1) > n − 1 + c + K`. Together these would contradict the
+unrestricted Scholz inequality.
+
+The public [Main.lean](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/main/scholz-conjecture/lean/Scholz/Main.lean)
+states an unconditional negation in `Scholz.not_scholz`. The definitions in
+[Challenge](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/main/scholz-conjecture/lean/Challenge.lean)
+and [Solution](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/main/scholz-conjecture/lean/Solution.lean)
+match on inspection. The challenge contains a placeholder and the solution
+is separate. The authors’ [CI run](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/actions/runs/50534836180)
+passed at `2273d1c`. At that revision the [workflow](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/2273d1c/.github/workflows/lean.yml)
+checked axioms for both solution theorems and enabled the statement
+comparator only for sphere packing. The [repository](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment)
+warns of possible gaps or differences between formal and written results.
+
+No independent build or validation was performed here. This record establishes
+neither a proof nor priority. Decide whether to seek independent validation
+before calling the general conjecture open. The project’s proved milestones
+and finite Clift exclusion retain their stated scope. The fixed-graph target
+and formal candidate counts are unchanged.

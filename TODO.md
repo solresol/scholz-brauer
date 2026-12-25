@@ -30,7 +30,9 @@ reusing the prepared runtime after its separate repair. This research invocation
 does not repair shared state. The earlier missing-receipt failure remains in
 the research log as historical evidence.
 
-Latest weekly handoff: [12 December literature checkpoint](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+Latest weekly handoff: [26 December Sydney](results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint).
+Gu’s AI-generated counterexample claim remains unverified here. Decide whether
+to seek independent validation before describing the general conjecture as open.
 Continue the fixed-graph coverage proof. The handoff records Masierak v1
 for future work on shortest-chain search.
 
