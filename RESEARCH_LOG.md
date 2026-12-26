@@ -1,5 +1,54 @@
 # Research log
 
+## 2026-12-26 UTC / 27 December Sydney — span-108 role projection and residual rectangles
+
+The shape is {1,2,4,15,28,58} in Clift's selected 109 graph. The first
+and reflected interval translations are both nonnegative and sum to zero.
+At translation zero, `span108_interval_roles` applies the existing necessary
+block moment test to all 720 permutations. Sorting just w and d3 in the
+conclusion gives the eight explicit canonical roles in `span108MomentRoles`.
+The hypothesis allows arbitrary signed anchors. This projection alone
+does not exclude any of the eight assignments.
+
+The [tail replay](results/2026-12-27-span108-tail.json) tests a smaller
+remaining proof obligation than full anchor enumeration. For every canonical
+ordering (w<d3), it places the core and two octets disjointly in 0..108.
+Their starts (a,x,y) determine the singleton s by the existing first-moment
+identity. Remove s before testing a translated {u,v} rectangle. Each viable
+rectangle origin h forces p=h−a and A3=s−p. Remove the rectangle and test
+the {d1,d2} rectangle at A3. Across 360 orderings, 32 moment-compatible
+triples give 20 first-rectangle placements in four roles. Just eight placements
+in two roles admit the second rectangle. Both remaining pairs fit at their
+forced starts in all eight cases. Exact weight replay and literal fixture
+set equality agree. No arbitrary search cutoff or random seed was used.
+The rectangle counts are executable evidence. The next Lean obligation is
+to certify this tail reduction and apply fixture cap exclusion in the
+original roles. The graph-wide minimum 109 remains computational and the
+formal 228 ordered-pair domain is unchanged.
+
+Ran `python3 scripts/experiment_clift109_span108_tail.py` with Python
+3.12.14. The JSON records enumeration time. Reviewed the [26 December
+literature handoff](https://github.com/solresol/scholz-brauer/blob/94fc1de76cddb76cc354d9ebd080648b8aa7eb80/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+on 27 December Sydney. The separate counterexample claim was not used or
+independently validated. No published chain data or outside result enters
+the argument. The primary [block-moment theorem](https://github.com/solresol/scholz-brauer/blob/94fc1de76cddb76cc354d9ebd080648b8aa7eb80/lean/ScholzBrauer/Clift109BlockMoment.lean)
+requires natural axes, a natural translation and exact interval equality.
+The [small remainder decomposition](https://github.com/solresol/scholz-brauer/blob/94fc1de76cddb76cc354d9ebd080648b8aa7eb80/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+supplies the signed block origins. Both were inspected at 94fc1de on the
+same date. The published startup gate passed with Lean 4.27.0 and mathlib
+a3a10db0e9d66acbebf76c5e6a135066525ac900.
+
+The first full build hit the published 12 GiB process-group guard while
+compiling pre-existing prerequisites together. With the same limits, the
+guarded `lake build ScholzBrauer.Clift109Span108Roles` passed (18 s for
+the new module). Built `ScholzBrauer.Clift109ProjectionBlocks` and
+`ScholzBrauer.Clift109RectangleCases` sequentially, then `lake build`
+passed all 1,215 jobs. The full
+`python3 scripts/verify_integration.py --output .git/sunday-integration.json`
+passed 33 commands in 441.60 s, including 432 fixture intervals across
+96 box inputs. The axiom audit passed all 597 declarations. The new
+theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
 ## 2026-12-25 UTC / 26 December Sydney — all roles of the {1,2,4,15,23,58} shape
 
 Lean excludes this entire dimension multiset from a budget-108 labelling

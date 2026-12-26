@@ -79,4 +79,14 @@ theorem interval_lower_translation (c : GaugeCoordinates)
       · exact Or.inr (by simpa [reflectInterval_involutive, reflectInterval_swapBoxOnly]
                             using congrArg reflectInterval he)
 
+theorem interval_translation_nonneg (c : GaugeCoordinates)
+    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) : 0 ≤ c.t := by
+  have hm : c.t ∈ coordinateWeights c := by
+    apply Multiset.mem_add.mpr ∘ Or.inl
+    unfold coordinateBox zshift
+    exact Multiset.mem_map.mpr ⟨0,by simp [zSS,zbranch],zero_add _⟩
+  rw [hi] at hm
+  obtain ⟨n,_,he⟩ := Multiset.mem_map.mp hm
+  exact he ▸ Int.natCast_nonneg n
+
 end ScholzBrauer.Clift109

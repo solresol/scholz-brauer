@@ -647,3 +647,4 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.span103_lower_roles
 #print axioms ScholzBrauer.Clift109.span103_all_roles_coverage
 #print axioms ScholzBrauer.Clift109.span103_axes_excluded_of_budget
+#print axioms ScholzBrauer.Clift109.span108_interval_roles

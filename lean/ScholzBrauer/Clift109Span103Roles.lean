@@ -25,16 +25,6 @@ private theorem lower_checked (t : ℕ) (ht : t < 3) :
     ([1,2,4,15,23,58] : List ℤ).permutations'.all (checkRoles t) = true := by
   interval_cases t <;> as_aux_lemma => decide +kernel
 
-private theorem interval_translation_nonneg (c : GaugeCoordinates)
-    (hi : coordinateWeights c = (Multiset.range 109).map Int.ofNat) : 0 ≤ c.t := by
-  have hm : c.t ∈ coordinateWeights c := by
-    apply Multiset.mem_add.mpr ∘ Or.inl
-    unfold coordinateBox zshift
-    exact Multiset.mem_map.mpr ⟨0,by simp [zSS,zbranch],zero_add _⟩
-  rw [hi] at hm
-  obtain ⟨n,_,he⟩ := Multiset.mem_map.mp hm
-  exact he ▸ Int.natCast_nonneg n
-
 /-- Across all assignments of this six-axis shape, either order of the parallel
 inputs is allowed. At the lower translation only four canonical inputs survive. -/
 theorem span103_lower_roles (c : GaugeCoordinates)

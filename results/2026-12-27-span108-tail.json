@@ -1,0 +1,138 @@
+{
+  "dimensions": [
+    1,
+    2,
+    4,
+    15,
+    28,
+    58
+  ],
+  "translation": 0,
+  "counts": {
+    "canonical_roles": 360,
+    "moment_triples": 32,
+    "first_rectangles": 20,
+    "second_rectangles": 8,
+    "first_pairs": 8,
+    "second_pairs": 8
+  },
+  "by_role": [
+    {
+      "roles": [
+        1,
+        2,
+        4,
+        28,
+        15,
+        58
+      ],
+      "counts": {
+        "moment_triples": 2
+      }
+    },
+    {
+      "roles": [
+        1,
+        2,
+        4,
+        58,
+        28,
+        15
+      ],
+      "counts": {
+        "moment_triples": 6,
+        "first_rectangles": 10,
+        "second_rectangles": 4,
+        "first_pairs": 4,
+        "second_pairs": 4
+      }
+    },
+    {
+      "roles": [
+        1,
+        15,
+        4,
+        28,
+        2,
+        58
+      ],
+      "counts": {
+        "moment_triples": 2
+      }
+    },
+    {
+      "roles": [
+        1,
+        28,
+        4,
+        58,
+        2,
+        15
+      ],
+      "counts": {
+        "moment_triples": 6
+      }
+    },
+    {
+      "roles": [
+        28,
+        2,
+        4,
+        1,
+        15,
+        58
+      ],
+      "counts": {
+        "moment_triples": 2,
+        "first_rectangles": 2
+      }
+    },
+    {
+      "roles": [
+        28,
+        15,
+        4,
+        1,
+        2,
+        58
+      ],
+      "counts": {
+        "moment_triples": 2,
+        "first_rectangles": 2
+      }
+    },
+    {
+      "roles": [
+        58,
+        2,
+        4,
+        1,
+        28,
+        15
+      ],
+      "counts": {
+        "moment_triples": 6
+      }
+    },
+    {
+      "roles": [
+        58,
+        28,
+        4,
+        1,
+        2,
+        15
+      ],
+      "counts": {
+        "moment_triples": 6,
+        "first_rectangles": 6,
+        "second_rectangles": 4,
+        "first_pairs": 4,
+        "second_pairs": 4
+      }
+    }
+  ],
+  "distinct_rows": 8,
+  "python": "3.12.14",
+  "seconds": 0.0041003160000059324
+}

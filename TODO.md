@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 2026-12-25 UTC / 26 December (Saturday, Australia/Sydney).
+Updated 2026-12-26 UTC / 27 December (Sunday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -366,10 +366,13 @@ Fin cases to remove the previous reduction bottleneck.
   [All-role coverage and cap exclusion](lean/ScholzBrauer/Clift109Span103Roles.lean)
   now close this six-dimension shape. The complete block and singleton
   moment test rejects the other 1,076 canonical lower-half inputs.
-  Next apply the test to {1,2,4,15,28,58}. Its only translation is zero.
-  The [bounded replay](results/2026-12-26-span108-roles.json) leaves eight
-  canonical assignments for exact completion. Certify their coverage and
-  dispatch their completions to the fixture cap theorem.
+  For {1,2,4,15,28,58}, the [role projection](lean/ScholzBrauer/Clift109Span108Roles.lean)
+  reduces any interval to translation zero and eight canonical assignments.
+  Next certify the [two-rectangle tail test](results/2026-12-27-span108-tail.json):
+  remove the forced singleton, place the first rectangle at A1+p, and test
+  the second rectangle at the forced A3. These two disjoint blocks alone
+  remove all six nonfixture roles in the bounded replay. Dispatch the
+  completions in the other two roles and their swaps to the fixture cap theorem.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.
