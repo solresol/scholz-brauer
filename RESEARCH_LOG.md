@@ -1,5 +1,46 @@
 # Research log
 
+## 28 December 2026 Sydney — linear recovery of the span-108 tail
+
+At translation zero with axes {1,2,4,15,28,58}, the second and third
+residual moments together determine the signed offset without scanning
+rectangle starts. This is a bounded computational result for this shape.
+
+For core and octet starts a, x and a+q, write L = [a,a+u,a+v,a+u+v,x,x+u]
+and R = [0,d,d2,d+d2,q,q+d], where d = d1. With singleton s = A3+p,
+the 13 residual weights are L+p, (R+s)−p and s (elementwise shifts).
+The first moment fixes s. Match the second and third power sums to those
+of the actual complement. The resulting equations are
+12p² + Bp + C = 0 and Dp² + Ep + F = 0. The two six-element groups have
+opposite shifts, so their cubic terms cancel. Subtracting D times the
+first equation from 12 times the second yields
+(12E−DB)p + (12F−DC) = 0.
+
+Across all 360 orderings with w<d3, the existing core/octet classifier
+places disjoint blocks within 0..108. Exactly 32 triples admit the forced
+singleton in the residual. The linear slope is nonzero at all 32. Only
+eight have an integral solution. Their full signed coordinates agree as
+a set with the eight fixture literals for these ordered axes, and all eight
+replay to the exact interval. Independent integer discriminant evaluation
+of the second-moment equation alone yields 16 rows, eight spurious.
+The [result](results/2026-12-28-span108-moments.json) lists these false
+positives. No bound on p, random seed or numerical approximation is used.
+
+Ran `python3 scripts/experiment_clift109_span108_moments.py` with Python
+3.12.14, standard library and the repository's exact mask, decomposition
+and fixture readers (0.0034 s). Startup checks passed for the published
+environment with the existing pins. Reviewed the
+[26 December handoff](https://github.com/solresol/scholz-brauer/blob/21725c102e6f0ae6cf7adfcdb2c7e0b1eb6f9386/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+and inspected the primary
+[remainder identity](https://github.com/solresol/scholz-brauer/blob/21725c102e6f0ae6cf7adfcdb2c7e0b1eb6f9386/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+and [role projection](https://github.com/solresol/scholz-brauer/blob/21725c102e6f0ae6cf7adfcdb2c7e0b1eb6f9386/lean/ScholzBrauer/Clift109Span108Roles.lean)
+at 21725c1 on 28 December Sydney. The complement identity assumes exact
+interval equality. The projection additionally requires a permutation of
+the specified axes. No external theorem, counterexample claim or published
+chain data enters this experiment. The linear identity and eight-row
+coverage still require Lean certification before applying the fixture cap
+theorem in the original roles. The formal 228-pair domain is unchanged.
+
 ## 2026-12-26 UTC / 27 December Sydney — span-108 role projection and residual rectangles
 
 The shape is {1,2,4,15,28,58} in Clift's selected 109 graph. The first
