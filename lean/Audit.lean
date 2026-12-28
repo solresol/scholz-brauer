@@ -600,6 +600,7 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.contained_rectangle_representative
 #print axioms ScholzBrauer.Clift109.coordinateRemainder_blocks
 #print axioms ScholzBrauer.Clift109.residual_singleton_sum
+#print axioms ScholzBrauer.Clift109.residual_linear_offset
 #print axioms ScholzBrauer.Clift109.remainder_octet_moment
 #print axioms ScholzBrauer.Clift109.octet_start_recovery
 #print axioms ScholzBrauer.Clift109.interval_octet_start_choices
@@ -648,3 +649,6 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.span103_all_roles_coverage
 #print axioms ScholzBrauer.Clift109.span103_axes_excluded_of_budget
 #print axioms ScholzBrauer.Clift109.span108_interval_roles
+#print axioms ScholzBrauer.Clift109.span108_fixture_count
+#print axioms ScholzBrauer.Clift109.span108_all_roles_coverage
+#print axioms ScholzBrauer.Clift109.span108_axes_excluded_of_budget

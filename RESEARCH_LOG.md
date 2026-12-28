@@ -1,5 +1,49 @@
 # Research log
 
+## 29 December 2026 Sydney — signed residual offset and span-108 cap exclusion
+
+Lean proves the signed offset equation for the actual 13-weight residual of
+any gauge coordinates. Writing the singleton as s = A3+p, the two six-weight
+templates contribute with shifts +p and −p. Expanding their power sums in
+the existing multiset decomposition gives the quadratic and cubic moment
+equations. Eliminating the quadratic term gives (12E−DB)p + (12F−DC) = 0
+with the coefficients from the 28 December experiment. The proof allows
+repeated weights, arbitrary signed anchors and a zero slope.
+
+Read the [26 December handoff](https://github.com/solresol/scholz-brauer/blob/b78311370b2471370f0732ea849d6c8ebbc3f718/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+on 29 December Sydney. The argument uses the repository's primary
+[block identities](https://github.com/solresol/scholz-brauer/blob/b78311370b2471370f0732ea849d6c8ebbc3f718/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+at b783113, inspected on that date. It needs no external chain data or
+claim about the unrestricted conjecture. The published startup checks passed
+with Lean 4.27.0 and mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900.
+
+For axes {1,2,4,15,28,58}, the existing role projection requires an exact
+109-weight interval and a permutation of these six axes. It forces t=0
+and eight canonical role assignments. The existing complete multiset
+placement checker suffices after splitting each role by its 16-point
+core origin. Four roles have eight possible core starts each and four have
+four. For every one of these 48 cases the kernel checks that every returned
+placement belongs to the fixture list. Exactly eight stored rows have these
+canonical roles. Swapping w and d3 preserves interval weights. The existing
+cap exclusion accepts this swap in the original coordinates. Hence the
+selected graph admits no budget-108 labelling with this dimension multiset.
+Coverage uses exact multiset placement independently of the linear identity.
+The global interval coverage and cap exclusion remain open.
+
+Primary sources inspected on 29 December Sydney at b783113 include the
+[role projection](https://github.com/solresol/scholz-brauer/blob/b78311370b2471370f0732ea849d6c8ebbc3f718/lean/ScholzBrauer/Clift109Span108Roles.lean),
+[placement completeness](https://github.com/solresol/scholz-brauer/blob/b78311370b2471370f0732ea849d6c8ebbc3f718/lean/ScholzBrauer/Clift109MomentPlacements.lean)
+and [fixture cap theorem](https://github.com/solresol/scholz-brauer/blob/b78311370b2471370f0732ea849d6c8ebbc3f718/lean/ScholzBrauer/Clift109FixtureCaps.lean).
+The first unsplit kernel evaluation reached the 12 GiB guard and was
+inconclusive. The split build and audit used the guarded pinned Lake/Lean
+binaries and two threads. The first successful coverage build took 272 s
+for its new module. The target commands were
+`lake build ScholzBrauer.Clift109ResidualMoments ScholzBrauer.Clift109Span108Coverage`
+and `lake env lean .Audit29.lean`, with the latter importing those two
+modules and checking the four new public theorems with `#print axioms`.
+Their dependencies are confined to propext, Classical.choice and Quot.sound.
+No random seed or new external data was used.
+
 ## 28 December 2026 Sydney — linear recovery of the span-108 tail
 
 At translation zero with axes {1,2,4,15,28,58}, the second and third

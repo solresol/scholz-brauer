@@ -49,6 +49,7 @@ import ScholzBrauer.Clift109Exclude827
 import ScholzBrauer.Clift109Rectangle
 import ScholzBrauer.Clift109EmptyProjections
 import ScholzBrauer.Clift109RemainderBlocks
+import ScholzBrauer.Clift109ResidualMoments
 import ScholzBrauer.Clift109FixtureCaps
 import ScholzBrauer.Clift109PlacementDomain
 import ScholzBrauer.Clift109MomentFixtures
@@ -58,3 +59,4 @@ import ScholzBrauer.Clift109Span103Crossed
 import ScholzBrauer.Clift109Span103Transpose
 import ScholzBrauer.Clift109Span103Roles
 import ScholzBrauer.Clift109Span108Roles
+import ScholzBrauer.Clift109Span108Coverage
