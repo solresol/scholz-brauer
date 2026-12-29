@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 29 December 2026 (Tuesday, Australia/Sydney).
+Updated 30 December 2026 (Wednesday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -375,6 +375,11 @@ Fin cases to remove the previous reduction bottleneck.
   with the existing complete checker, recovering membership in the fixture
   list and treating both orders of the box-only roles. Continue with the
   remaining outer boxes in the full interval-coverage obligation above.
+  For the other six fixture shapes, [exact replay](results/2026-12-30-rectangle-bounds.json)
+  shows that linear recovery needs a further test on the span-94 shape.
+  Formalise the two rectangle endpoint bounds and combine them with
+  signed recovery after the singleton test. Handle zero slope separately
+  outside this sample.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.

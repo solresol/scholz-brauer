@@ -1,0 +1,190 @@
+{
+  "shapes": [
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        8,
+        23,
+        51
+      ],
+      "max_translation": 9,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 32,
+        "canonical_roles": 3600,
+        "first_moment_triples": 156,
+        "square_discriminants": 64,
+        "fixture_rows": 32,
+        "integer_root_rows": 80
+      }
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        8,
+        23,
+        58
+      ],
+      "max_translation": 6,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 16,
+        "canonical_roles": 2520,
+        "first_moment_triples": 64,
+        "square_discriminants": 32,
+        "fixture_rows": 16,
+        "integer_root_rows": 20
+      }
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        8,
+        28,
+        51
+      ],
+      "max_translation": 7,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 28,
+        "canonical_roles": 2880,
+        "first_moment_triples": 120,
+        "square_discriminants": 48,
+        "fixture_rows": 24,
+        "integer_root_rows": 60
+      }
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        8,
+        28,
+        58
+      ],
+      "max_translation": 3,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 8,
+        "canonical_roles": 1440,
+        "first_moment_triples": 68,
+        "square_discriminants": 20,
+        "fixture_rows": 8,
+        "integer_root_rows": 12
+      }
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        15,
+        23,
+        51
+      ],
+      "max_translation": 6,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 16,
+        "canonical_roles": 2520,
+        "first_moment_triples": 56,
+        "square_discriminants": 32,
+        "fixture_rows": 16,
+        "integer_root_rows": 48
+      }
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        15,
+        28,
+        51
+      ],
+      "max_translation": 3,
+      "counts": {
+        "zero_slopes": 0,
+        "undetermined_offsets": 0,
+        "integral_linear_offsets": 8,
+        "canonical_roles": 1440,
+        "first_moment_triples": 28,
+        "square_discriminants": 16,
+        "fixture_rows": 8,
+        "integer_root_rows": 24
+      }
+    }
+  ],
+  "rejected_by_rectangle_bounds": [
+    [
+      1,
+      28,
+      4,
+      51,
+      2,
+      8,
+      7,
+      -51,
+      -3,
+      26,
+      31,
+      53
+    ],
+    [
+      1,
+      28,
+      4,
+      51,
+      2,
+      8,
+      7,
+      104,
+      5,
+      0,
+      23,
+      2
+    ],
+    [
+      51,
+      2,
+      4,
+      1,
+      28,
+      8,
+      7,
+      2,
+      23,
+      0,
+      5,
+      104
+    ],
+    [
+      51,
+      2,
+      4,
+      1,
+      28,
+      8,
+      7,
+      27,
+      5,
+      26,
+      23,
+      -25
+    ]
+  ],
+  "python": "3.12.14",
+  "seconds": 0.08834026100001324
+}

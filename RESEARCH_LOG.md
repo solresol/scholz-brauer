@@ -1,5 +1,38 @@
 # Research log
 
+## 30 December 2026 Sydney — four false positives in signed recovery
+
+The linear identity alone admits spurious integral offsets. For the six
+fixture shapes still awaiting all-role coverage, endpoint bounds suffice
+to repair the projection computationally. Take axes 1,2,4 and one each
+from {8,15}, {23,28}, {51,58}, omitting spans 103 and 108. For each
+translation from 0 through floor((108−span)/2), test all 360 permutations
+with w < d3. Of 14,400 role/translation inputs, the disjoint core and
+octet search yields 492 triples passing the first moment and singleton
+membership. None has zero slope. Of 108 integral linear solutions, four
+at axes {1,2,4,8,28,51}, t=7 violate at least one of
+
+    0 ≤ A1+p ≤ 108−u−v
+    0 ≤ A3   ≤ 108−d1−d2.
+
+These follow from the extreme vertices of the two residual rectangles
+for positive axes. The remaining 104 rows equal the corresponding fixture
+subset. Independently solving the quadratic then checking the cubic gives
+the same rows, verified by full weight replay. This does not cover other
+outer boxes or prove a new Lean exclusion. Candidate counts are unchanged.
+
+Run `python3 scripts/experiment_clift109_span108_moments.py --remaining`
+with Python 3.12.14, standard library and existing local block, box and
+fixture helpers, no seed. [Output](results/2026-12-30-rectangle-bounds.json)
+includes all four rejected rows and timing (0.088 s). Default replay
+matches 28 December except timing. Published startup checks passed.
+
+Read the [26 December handoff](https://github.com/solresol/scholz-brauer/blob/84d9bdb/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+and checked the [signed identity](https://github.com/solresol/scholz-brauer/blob/84d9bdb/lean/ScholzBrauer/Clift109ResidualMoments.lean)
+for the actual residual and singleton A3+p against the
+[block definitions](https://github.com/solresol/scholz-brauer/blob/84d9bdb/lean/ScholzBrauer/Clift109RemainderBlocks.lean)
+at 84d9bdb on 30 December Sydney. No external claims or chain data used.
+
 ## 29 December 2026 Sydney — signed residual offset and span-108 cap exclusion
 
 Lean proves the signed offset equation for the actual 13-weight residual of
