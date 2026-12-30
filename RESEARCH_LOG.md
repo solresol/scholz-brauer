@@ -1,5 +1,25 @@
 # Research log
 
+## 31 December 2026 Sydney — bounded signed recovery in Lean
+
+The empty and full subsets of each residual rectangle force the four
+endpoint inequalities below, even without axis sign assumptions.
+For nonnegative u, v, d1, d2, `intervalResidualPairs_complete` proves
+that any actual interval labelling retains (p,A3) after subtracting the
+box and large blocks, testing singleton divisibility and membership,
+and solving the signed linear equation with endpoint checks. Zero slope
+uses the existing exact two-anchor search. This proves necessity only.
+Full replay and all-role coverage of the six shapes remain open. Neither
+the 226 computational nor the 278 formal candidate count changes.
+
+Checked with the published startup gate, pinned Lean 4.27.0 and mathlib
+a3a10db0. From lean/, `lake build ScholzBrauer.Clift109ResidualMoments`
+passed (11 s module time). A focused `lake env lean` audit importing that
+module and running the four Audit.lean entries from residual_linear_offset
+through intervalResidualPairs_complete reported only propext, Classical.choice
+and Quot.sound. Reviewed the [26 December handoff](https://github.com/solresol/scholz-brauer/blob/7c7d3a99d493966794364cb3002d22cf40c51b99/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+on 31 December. No external claim or published chain data is used.
+
 ## 30 December 2026 Sydney — four false positives in signed recovery
 
 The linear identity alone admits spurious integral offsets. For the six

@@ -601,6 +601,9 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.coordinateRemainder_blocks
 #print axioms ScholzBrauer.Clift109.residual_singleton_sum
 #print axioms ScholzBrauer.Clift109.residual_linear_offset
+#print axioms ScholzBrauer.Clift109.interval_rectangle_bounds
+#print axioms ScholzBrauer.Clift109.boundedResidualPairs_complete
+#print axioms ScholzBrauer.Clift109.intervalResidualPairs_complete
 #print axioms ScholzBrauer.Clift109.remainder_octet_moment
 #print axioms ScholzBrauer.Clift109.octet_start_recovery
 #print axioms ScholzBrauer.Clift109.interval_octet_start_choices

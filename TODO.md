@@ -23,7 +23,7 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
-Updated 30 December 2026 (Wednesday, Australia/Sydney).
+Updated 31 December 2026 (Thursday, Australia/Sydney).
 
 The full published startup gate passes on 17 November UTC / 18 November Sydney,
 reusing the prepared runtime after its separate repair. This research invocation
@@ -377,9 +377,10 @@ Fin cases to remove the previous reduction bottleneck.
   remaining outer boxes in the full interval-coverage obligation above.
   For the other six fixture shapes, [exact replay](results/2026-12-30-rectangle-bounds.json)
   shows that linear recovery needs a further test on the span-94 shape.
-  Formalise the two rectangle endpoint bounds and combine them with
-  signed recovery after the singleton test. Handle zero slope separately
-  outside this sample.
+  Lean now proves both endpoint bounds and `intervalResidualPairs_complete`,
+  including the singleton test and exact zero-slope fallback. Next apply
+  this filter to all roles and lower translations of the six shapes,
+  starting with span 94, and certify surviving rows against the fixtures.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.
