@@ -1,5 +1,25 @@
 # Research log
 
+## 1 January 2027 Sydney — span 94 role coverage
+
+For axes 1,2,4,8,28,51, `span94_interval_roles` proves that every interval
+labelling reaches the first-moment table after reflection to the lower
+translation and sorting the two box-only roles. The kernel checks all
+720 permutations at each translation 0 through 7 with blockMomentTest.
+The lists contain 4,4,4,0,4,8,12,4 entries respectively. In particular
+`span94_translation_exclusion` rules out 3 and 11. The 40 entries are
+necessary possibilities only. Next certify signed recovery and fixture
+membership for their core/octet placements. The 108-doubling exclusion
+remains open and the computational 226 and formal 278 counts are unchanged.
+
+Published startup check passed. From lean/ with Lean 4.27.0 and mathlib
+a3a10db0, `lake build ScholzBrauer.Clift109Span94Roles` passed (169 s
+module time). A focused `lake env lean` audit importing this module and
+running both new Audit.lean lines reported only propext, Classical.choice
+and Quot.sound. Deterministic kernel checks use no seed. Reviewed the
+[26 December handoff](https://github.com/solresol/scholz-brauer/blob/0fb433597eed9b9cbc6f4f0a16eb54a9a2bb8839/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+on 1 January. No external result or published chain data is used.
+
 ## 31 December 2026 Sydney — bounded signed recovery in Lean
 
 The empty and full subsets of each residual rectangle force the four

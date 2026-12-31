@@ -652,6 +652,8 @@ import ScholzBrauer
 #print axioms ScholzBrauer.Clift109.span103_all_roles_coverage
 #print axioms ScholzBrauer.Clift109.span103_axes_excluded_of_budget
 #print axioms ScholzBrauer.Clift109.span108_interval_roles
+#print axioms ScholzBrauer.Clift109.span94_interval_roles
+#print axioms ScholzBrauer.Clift109.span94_translation_exclusion
 #print axioms ScholzBrauer.Clift109.span108_fixture_count
 #print axioms ScholzBrauer.Clift109.span108_all_roles_coverage
 #print axioms ScholzBrauer.Clift109.span108_axes_excluded_of_budget

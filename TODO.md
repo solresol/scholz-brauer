@@ -378,9 +378,11 @@ Fin cases to remove the previous reduction bottleneck.
   For the other six fixture shapes, [exact replay](results/2026-12-30-rectangle-bounds.json)
   shows that linear recovery needs a further test on the span-94 shape.
   Lean now proves both endpoint bounds and `intervalResidualPairs_complete`,
-  including the singleton test and exact zero-slope fallback. Next apply
-  this filter to all roles and lower translations of the six shapes,
-  starting with span 94, and certify surviving rows against the fixtures.
+  including the singleton test and exact zero-slope fallback. For span 94,
+  `span94_interval_roles` reduces all translations and orders to 40
+  canonical role/translation entries. Next apply signed recovery to the
+  core and octet placements for these entries and certify the surviving
+  rows against the fixtures. Five further shapes still need both stages.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.
