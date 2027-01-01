@@ -382,7 +382,10 @@ Fin cases to remove the previous reduction bottleneck.
   `span94_interval_roles` reduces all translations and orders to 40
   canonical role/translation entries. Next apply signed recovery to the
   core and octet placements for these entries and certify the surviving
-  rows against the fixtures. Five further shapes still need both stages.
+  rows against the fixtures. The [mask replay](results/2027-01-02-anchor-masks.json)
+  suggests removing singleton s, scanning remaining bits b = A1+p and
+  checking A2+p, s−p+d1 and s−p+q for span 94. Prove necessity and
+  check fixture containment in Lean. Five further shapes need both stages.
   The [joint symmetry replay](results/2026-12-21-fixture-orbits.json) checks
   54 disjoint four-row orbits across those directions, including six midpoint
   representatives. The full outer coverage obligation remains open.

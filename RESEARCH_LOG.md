@@ -1,5 +1,34 @@
 # Research log
 
+## 2 January 2027 Sydney — residual mask tests for signed recovery
+
+The [exact replay](results/2027-01-02-anchor-masks.json) gives a shorter
+candidate checker for the six remaining fixture shapes. For each lower
+translation from 0 through floor((108−span)/2) and all 360 orders with
+w < d3, place the disjoint core and octets using classify. Retain the
+singleton s by the blockMomentTest formula and remove it from the 13
+residual bits. For each of the 12 remaining bits b, set p = b−A1 and
+z = s−p. Test membership in those same 12 bits at **b+u, A2+p, z, z+q**.
+These necessary conditions give exactly the 104 canonical fixture rows.
+Full decomposition independently checked equality to 0 through 108.
+For span 94 the 40 role/translation entries give 120 triples and 24 rows.
+Here A2+p, z+d1 and z+q alone suffice after choosing b.
+
+For minimality within this test family, record which of the twelve
+vertices in script order are missing for each rejected candidate. Search
+index subsets by size for one hitting every missing set. There are twelve
+minimum common choices of size four and one span-94 choice of size three.
+This does not measure kernel runtime. Next prove the tests necessary
+using peel_block and check fixture containment for each table entry.
+No Lean coverage or exclusion follows yet. Counts 226 and 278 are unchanged.
+
+From repository root at [c0ce858](https://github.com/solresol/scholz-brauer/tree/c0ce858f4e969afaebd5c8dd8b2a88b767533414),
+run `python3 scripts/experiment_clift109_anchor_masks.py` (Python 3.12.14,
+standard library and repository imports, 0.367 s, deterministic, no seed).
+Reviewed the [26 December handoff](https://github.com/solresol/scholz-brauer/blob/c0ce858f4e969afaebd5c8dd8b2a88b767533414/results/2026-11-06-literature-review.md#26-december-2026-sydney-checkpoint)
+on 2 January Sydney. It is a week old with no newer handoff in main.
+No external claim or published chain data was used.
+
 ## 1 January 2027 Sydney — span 94 role coverage
 
 For axes 1,2,4,8,28,51, `span94_interval_roles` proves that every interval
